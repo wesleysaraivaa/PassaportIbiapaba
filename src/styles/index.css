@@ -1,0 +1,232 @@
+@import "tailwindcss" source(none);
+@source "../../src";
+@import "@fontsource/fraunces/400.css";
+@import "@fontsource/fraunces/400-italic.css";
+@import "@fontsource/fraunces/600.css";
+@import "@fontsource-variable/inter";
+@import "@fontsource/geist-mono/400.css";
+@import "@fontsource/geist-mono/500.css";
+
+@theme inline {
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
+  --color-forest: var(--forest);
+  --color-mineral: var(--mineral);
+  --color-fog: var(--fog);
+  --color-forest-mat: var(--forest-mat);
+  --color-forest-deep: var(--forest-deep);
+  --color-petrol: var(--petrol);
+  --color-sage-text: var(--sage-text);
+  --color-cream: var(--paper);
+  --font-serif: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+}
+
+:root {
+  --radius: 0px;
+  --ink: oklch(0.18 0.025 155);
+  --paper: oklch(0.965 0.018 85);
+  --gold: oklch(0.76 0.09 75);
+  --gold-deep: oklch(0.62 0.11 60);
+  --forest: oklch(0.38 0.06 150);
+  --mineral: #f5f6f2;
+  --fog: #e4ede7;
+  --forest-mat: #1b5144;
+  --forest-deep: #123c33;
+  --petrol: #173239;
+  --sage-text: #4c605b;
+
+  --background: var(--mineral);
+  --foreground: var(--petrol);
+  --card: #ffffff;
+  --card-foreground: var(--petrol);
+  --popover: #ffffff;
+  --popover-foreground: var(--petrol);
+  --primary: var(--forest-mat);
+  --primary-foreground: #ffffff;
+  --secondary: var(--fog);
+  --secondary-foreground: var(--forest-deep);
+  --muted: var(--fog);
+  --muted-foreground: var(--sage-text);
+  --accent: var(--forest-mat);
+  --accent-foreground: #ffffff;
+  --destructive: oklch(0.55 0.2 27);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.88 0.015 155);
+  --input: oklch(0.88 0.015 155);
+  --ring: var(--forest-mat);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    background: var(--color-forest-mat);
+    color: #fff;
+  }
+}
+
+@utility container-editorial {
+  max-width: 88rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-forest-mat);
+}
+
+@utility display-serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+}
+
+@utility grain-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.09;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.9'/></svg>");
+  background-size: 160px 160px;
+}
+
+@keyframes wa-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--forest-mat) 55%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 16px transparent;
+  }
+}
+@utility wa-pulse {
+  animation: wa-pulse 2.4s ease-in-out infinite;
+}
+
+[data-bondinho-section] {
+  position: relative;
+}
+
+/* Editorial chapters: distinct compositions, shared rhythm. */
+.chapter-kicker {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  color: var(--forest-mat);
+}
+.chapter-title {
+  font-family: var(--font-serif);
+  font-size: 3.25rem;
+  line-height: 1.04;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+.chapter-link {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 0.4rem;
+  border-radius: 0;
+  text-decoration: none;
+  white-space: normal;
+  text-align: left;
+}
+.chapter-link:hover {
+  text-decoration: none;
+}
+
+@media (min-width: 640px) {
+  .chapter-title {
+    font-size: 4.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .chapter-title {
+    font-size: 5.5rem;
+  }
+}
+
+/* Máscaras do revelador de títulos (SplitHeading): o SplitText aplica
+   overflow: clip no wrapper "-mask", o que cortaria descendentes em
+   line-heights apertados. O padding/negative-margin devolve o respiro. */
+.split-linha-mask {
+  display: block;
+  overflow: clip;
+  padding-bottom: 0.18em;
+  margin-bottom: -0.18em;
+}
+
+.split-linha {
+  display: block;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-pulse {
+    animation: none !important;
+  }
+  .partner-logo-grid * {
+    transition: none !important;
+  }
+}
