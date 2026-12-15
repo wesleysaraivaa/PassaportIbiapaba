@@ -807,13 +807,13 @@ export function HeroSection() {
 
           {/* HUD Atmosférico nos cantos */}
           <div className="hud hud--esq">
-            <p>03° 51′ S · Ubajara, CE · Elev. 900m</p>
+            <p>03° 51′ S · Ubajara, CE · Elev. 847,5m</p>
             <p>Parque Nacional · Gruta e Mirantes</p>
           </div>
 
           <div className="hud hud--dir text-right">
             <p>{horaTexto} · Teleférico Aberto</p>
-            <p>Desnível ≈ 535m no Cânion</p>
+            <p>Percurso ≈ 550m · Desnível 220m</p>
           </div>
 
           {/* Texto Principal da Hero */}

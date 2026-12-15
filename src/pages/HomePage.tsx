@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { PageShell } from "@/components/layout/PageShell";
 import { HeroSection } from "@/components/hero/HeroSection";
 import { ExpedicoesSection } from "@/components/sections/ExpedicoesSection";
+import { RoteirosProntosSection } from "@/components/sections/RoteirosProntosSection";
 import { SerraSection } from "@/components/sections/SerraSection";
 import { PasseiosSection } from "@/components/sections/PasseiosSection";
 import { DiferenciaisSection } from "@/components/sections/DiferenciaisSection";
@@ -24,6 +25,7 @@ export function HomePage() {
     <PageShell>
       <HeroSection />
       <ExpedicoesSection />
+      <RoteirosProntosSection />
       <SerraSection />
       <PasseiosSection />
       <DiferenciaisSection />

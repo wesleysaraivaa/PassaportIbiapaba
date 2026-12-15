@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Instagram, Mail, MessageCircle, Mountain, ArrowUpRight } from "lucide-react";
 import { SITE, WHATSAPP_LINK, CITIES } from "@/data/site";
-import { smoothScrollToHash } from "@/utils/smooth-scroll";
+import { handleHashLinkClick, smoothScrollToHash } from "@/utils/smooth-scroll";
 
 export function Footer() {
   return (
@@ -43,6 +43,15 @@ export function Footer() {
               <li>
                 <Link to="/" className="hover:text-fog transition-colors">
                   Início
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/#roteiros-prontos"
+                  onClick={handleHashLinkClick("roteiros-prontos")}
+                  className="hover:text-fog transition-colors"
+                >
+                  Roteiros prontos
                 </Link>
               </li>
               <li>

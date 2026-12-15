@@ -20,7 +20,7 @@ export type Tour = {
 
 export function getTourWhatsAppLink(tourTitle: string) {
   const text = `Olá! Quero consultar disponibilidade e detalhes do passeio "${tourTitle}" com o Passaport Ibiapaba.`;
-  return `https://wa.me/5588000000000?text=${encodeURIComponent(text)}`;
+  return `${WHATSAPP_LINK.split("?")[0]}?text=${encodeURIComponent(text)}`;
 }
 
 export const FEATURED_TOURS: Tour[] = [

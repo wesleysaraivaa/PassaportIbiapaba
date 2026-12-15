@@ -6,6 +6,7 @@ import { handleHashLinkClick } from "@/utils/smooth-scroll";
 
 const NAV = [
   { to: "/", label: "Início", num: "01", hash: undefined },
+  { to: "/", label: "Roteiros prontos", num: undefined, hash: "roteiros-prontos" },
   { to: "/", label: "O Destino", num: "02", hash: "serra" },
   { to: "/", label: "Passeios", num: "03", hash: "passeios" },
   { to: "/", label: "Diferenciais", num: "04", hash: "diferenciais" },
@@ -109,7 +110,7 @@ export function Header() {
         </Link>
 
         {/* Navegação Desktop */}
-        <nav className="hidden xl:flex items-center gap-8">
+        <nav className="hidden xl:flex items-center gap-5 2xl:gap-8">
           {NAV.map((item) => {
             const active = isActive(item);
             return (
@@ -118,7 +119,7 @@ export function Header() {
                 to={item.hash ? `${item.to}#${item.hash}` : item.to}
                 onClick={handleHashLinkClick(item.hash)}
                 aria-current={active ? "page" : undefined}
-                className={`group/nav flex items-baseline gap-1 text-[13px] font-medium tracking-wide transition-colors ${
+                className={`group/nav flex items-baseline gap-1 whitespace-nowrap text-[13px] font-medium tracking-wide transition-colors ${
                   active ? "text-fog" : "text-white/80 hover:text-white"
                 }`}
               >
@@ -176,7 +177,7 @@ export function Header() {
                 }}
                 className="flex items-baseline gap-3 py-3.5 text-2xl font-serif text-white hover:text-fog border-b border-white/10 transition-colors"
               >
-                <span className="font-mono text-xs text-fog/70">{item.num}</span>
+                {item.num && <span className="font-mono text-xs text-fog/70">{item.num}</span>}
                 <span>{item.label}</span>
               </Link>
             ))}
