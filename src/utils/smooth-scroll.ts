@@ -9,13 +9,19 @@ function getScrollOffset() {
   return headerHeight + gap;
 }
 
-export function smoothScrollToHash(hash: string, offset = getScrollOffset()) {
+export function scrollToHash(hash: string, behavior: ScrollBehavior, offset = getScrollOffset()) {
   const id = hash.replace(/^#/, "");
   const el = document.getElementById(id);
   if (!el) return false;
 
   const top = el.getBoundingClientRect().top + window.scrollY - offset;
-  window.scrollTo({ top, behavior: "smooth" });
+  window.scrollTo({ top, behavior });
+  return true;
+}
+
+export function smoothScrollToHash(hash: string, offset = getScrollOffset()) {
+  const id = hash.replace(/^#/, "");
+  if (!scrollToHash(id, "smooth", offset)) return false;
 
   // Atualiza a URL sem recarregar a rota
   if (window.history.pushState) {

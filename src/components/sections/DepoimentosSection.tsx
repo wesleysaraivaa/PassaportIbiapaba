@@ -39,7 +39,7 @@ export function DepoimentosSection() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-12 border-b border-white/15">
           <div>
             <Reveal variante="fade">
-              <p className="eyebrow text-fog mb-3">04 — Avaliações Reais</p>
+              <p className="eyebrow text-fog mb-3">05 — Avaliações Reais</p>
             </Reveal>
             <SplitHeading
               className="font-serif text-4xl sm:text-5xl lg:text-6xl tracking-tight text-white"

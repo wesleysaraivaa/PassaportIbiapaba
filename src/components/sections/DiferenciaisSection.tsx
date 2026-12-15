@@ -82,7 +82,7 @@ export function DiferenciaisSection() {
           <div className="lg:col-span-8">
             <Reveal variante="fade">
               <p className="eyebrow text-forest-mat mb-3">
-                03 — Por Que Escolher o Passaport Ibiapaba
+                04 — Por Que Escolher o Passaport Ibiapaba
               </p>
             </Reveal>
             <SplitHeading

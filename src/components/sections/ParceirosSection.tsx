@@ -26,7 +26,7 @@ export function ParceirosSection() {
       data-bondinho-section
       data-bondinho="show"
       data-bondinho-tone="paper"
-      data-section-number="05"
+      data-section-number="06"
       data-section-label="Conexões locais"
       aria-labelledby="parceiros-titulo"
       className="bg-fog text-petrol"
@@ -34,7 +34,7 @@ export function ParceirosSection() {
       <div className="container-editorial py-20 lg:py-28">
         <Reveal variante="fade">
           <div className="chapter-kicker text-forest-mat">
-            <span>05 / Conexões locais</span>
+            <span>06 / Conexões locais</span>
             <span className="hidden sm:block">Quem faz a serra acontecer</span>
           </div>
         </Reveal>

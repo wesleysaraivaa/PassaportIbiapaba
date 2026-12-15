@@ -6,15 +6,15 @@ import { handleHashLinkClick } from "@/utils/smooth-scroll";
 
 const NAV = [
   { to: "/", label: "Início", num: "01", hash: undefined },
-  { to: "/", label: "Passeios", num: "02", hash: "passeios" },
-  { to: "/", label: "O Destino", num: "03", hash: "serra" },
+  { to: "/", label: "O Destino", num: "02", hash: "serra" },
+  { to: "/", label: "Passeios", num: "03", hash: "passeios" },
   { to: "/", label: "Diferenciais", num: "04", hash: "diferenciais" },
   { to: "/roteiros", label: "Roteiros", num: "05", hash: undefined },
   { to: "/", label: "Depoimentos", num: "06", hash: "depoimentos" },
   { to: "/", label: "Contato", num: "07", hash: "contato" },
 ] as const;
 
-const SPY_IDS = ["passeios", "serra", "diferenciais", "depoimentos", "contato"] as const;
+const SPY_IDS = NAV.flatMap(({ hash }) => (hash ? [hash] : []));
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);

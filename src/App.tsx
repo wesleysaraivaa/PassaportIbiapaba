@@ -6,14 +6,14 @@ import { CidadePage } from "@/pages/CidadePage";
 import { HomePage } from "@/pages/HomePage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 import { RoteirosPage } from "@/pages/RoteirosPage";
-import { smoothScrollToHash } from "@/utils/smooth-scroll";
+import { scrollToHash } from "@/utils/smooth-scroll";
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
     if (hash) {
-      const attempt = () => smoothScrollToHash(hash);
+      const attempt = () => scrollToHash(hash, "instant");
       if (attempt()) return;
 
       const raf = requestAnimationFrame(attempt);

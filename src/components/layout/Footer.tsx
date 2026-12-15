@@ -47,18 +47,6 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="#passeios"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    smoothScrollToHash("passeios");
-                  }}
-                  className="hover:text-fog transition-colors"
-                >
-                  Passeios confirmados
-                </a>
-              </li>
-              <li>
-                <a
                   href="#serra"
                   onClick={(e) => {
                     e.preventDefault();
@@ -67,6 +55,18 @@ export function Footer() {
                   className="hover:text-fog transition-colors"
                 >
                   O Destino (Cidades)
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#passeios"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    smoothScrollToHash("passeios");
+                  }}
+                  className="hover:text-fog transition-colors"
+                >
+                  Passeios confirmados
                 </a>
               </li>
               <li>

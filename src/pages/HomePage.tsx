@@ -1,8 +1,9 @@
 import { useEffect } from "react";
 import { PageShell } from "@/components/layout/PageShell";
 import { HeroSection } from "@/components/hero/HeroSection";
-import { PasseiosSection } from "@/components/sections/PasseiosSection";
+import { ExpedicoesSection } from "@/components/sections/ExpedicoesSection";
 import { SerraSection } from "@/components/sections/SerraSection";
+import { PasseiosSection } from "@/components/sections/PasseiosSection";
 import { DiferenciaisSection } from "@/components/sections/DiferenciaisSection";
 import { DepoimentosSection } from "@/components/sections/DepoimentosSection";
 import { ParceirosSection } from "@/components/sections/ParceirosSection";
@@ -21,25 +22,13 @@ export function HomePage() {
 
   return (
     <PageShell>
-      {/* 1. Hero Interativo com Bondinho 3D descendo a serra no scroll */}
       <HeroSection />
-
-      {/* 2. Passeios Reais da Empresa (Destino direto do botão 'Ver passeios') */}
-      <PasseiosSection />
-
-      {/* 3. O Destino: As 4 Cidades da Ibiapaba e seus atrativos */}
+      <ExpedicoesSection />
       <SerraSection />
-
-      {/* 4. Diferenciais da Empresa (Guia Nativo, 11 anos, 30k viajantes) e Como Funciona */}
+      <PasseiosSection />
       <DiferenciaisSection />
-
-      {/* 5. Depoimentos Reais de Viajantes */}
       <DepoimentosSection />
-
-      {/* 6. Conexões Locais & Parceiros da Serra */}
       <ParceirosSection />
-
-      {/* 7. Chamada Final para Ação e Contato */}
       <CtaFinalSection />
     </PageShell>
   );
