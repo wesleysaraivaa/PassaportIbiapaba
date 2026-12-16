@@ -8,7 +8,7 @@ const NAV = [
   { to: "/", label: "Início", num: "01", hash: undefined },
   { to: "/", label: "Roteiros prontos", num: undefined, hash: "roteiros-prontos" },
   { to: "/", label: "O Destino", num: "02", hash: "serra" },
-  { to: "/", label: "Passeios", num: "03", hash: "passeios" },
+  { to: "/", label: "Passeios", num: undefined, hash: "passeios" },
   { to: "/", label: "Diferenciais", num: "04", hash: "diferenciais" },
   { to: "/roteiros", label: "Roteiros", num: "05", hash: undefined },
   { to: "/", label: "Depoimentos", num: "06", hash: "depoimentos" },

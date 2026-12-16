@@ -1,11 +1,16 @@
-import { useEffect } from "react";
-import { Link } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
+import { useEffect, useRef } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { PageShell } from "@/components/layout/PageShell";
+import { Button } from "@/components/ui/button";
 import { Parallax, Reveal, SplitHeading } from "@/animations";
 import { CITIES } from "@/data/site";
+import { FEATURED_TOURS, getTourWhatsAppLink } from "@/data/tours";
 
 export function RoteirosPage() {
+  const { hash } = useLocation();
+  const passeiosTitulo = useRef<HTMLHeadingElement>(null);
+
   useEffect(() => {
     document.title = "Roteiros — Passaport Ibiapaba";
     document
@@ -15,6 +20,12 @@ export function RoteirosPage() {
         "Roteiros turísticos guiados na Serra da Ibiapaba: Ubajara, Tianguá, Viçosa e São Benedito.",
       );
   }, []);
+
+  useEffect(() => {
+    if (hash === "#passeios-guiados") {
+      passeiosTitulo.current?.focus({ preventScroll: true });
+    }
+  }, [hash]);
 
   return (
     <PageShell>
@@ -36,10 +47,87 @@ export function RoteirosPage() {
           </SplitHeading>
           <Reveal variante="up" delay={0.3} className="lg:col-span-5 lg:justify-self-end">
             <p className="max-w-md leading-relaxed text-muted-foreground">
-              Cada destino traz uma paisagem, uma história e um sabor diferente. Role para descobrir
-              onde a sua viagem começa.
+              Escolha um passeio guiado ou explore as atrações por cidade.
             </p>
           </Reveal>
+        </div>
+      </section>
+
+      <section
+        id="passeios-guiados"
+        aria-labelledby="passeios-guiados-titulo"
+        className="scroll-mt-24 border-t border-border bg-paper/60"
+      >
+        <div className="container-editorial grid gap-8 py-12 lg:grid-cols-12 lg:gap-12 lg:py-16">
+          <div className="lg:col-span-4">
+            <h2
+              id="passeios-guiados-titulo"
+              ref={passeiosTitulo}
+              tabIndex={-1}
+              className="font-serif text-4xl leading-tight text-petrol focus:outline-none sm:text-5xl"
+            >
+              Passeios guiados
+            </h2>
+            <p className="mt-3 max-w-xs leading-relaxed text-sage-text">
+              Abra um passeio para conferir as paradas e o nível de dificuldade.
+            </p>
+          </div>
+
+          <div className="divide-y divide-petrol/15 border-y border-petrol/15 lg:col-span-8">
+            {FEATURED_TOURS.map((tour) => (
+              <details key={tour.id} name="passeios-guiados" className="group">
+                <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 px-3 py-3 text-petrol hover:bg-fog focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-forest-mat group-open:bg-fog [&::-webkit-details-marker]:hidden">
+                  <span>
+                    <span className="block text-base font-medium">{tour.title}</span>
+                    <span className="mt-1 block text-sm text-sage-text">
+                      {tour.cityName} · {tour.duration}
+                    </span>
+                  </span>
+                  <ChevronDown
+                    aria-hidden="true"
+                    strokeWidth={1.5}
+                    className="size-4 shrink-0 group-open:rotate-180 motion-safe:transition-transform motion-safe:duration-150"
+                  />
+                </summary>
+                <div className="space-y-4 px-3 py-5 text-sm leading-relaxed text-sage-text">
+                  <p className="max-w-prose">{tour.description}</p>
+                  <dl className="flex flex-wrap gap-x-6 gap-y-2">
+                    <div>
+                      <dt className="font-medium text-petrol">Dificuldade</dt>
+                      <dd>{tour.difficulty}</dd>
+                    </div>
+                    <div>
+                      <dt className="font-medium text-petrol">Altitude</dt>
+                      <dd>{tour.altitude}</dd>
+                    </div>
+                  </dl>
+                  <ul className="list-disc space-y-1 pl-5">
+                    {tour.highlights.map((highlight) => (
+                      <li key={highlight}>{highlight}</li>
+                    ))}
+                  </ul>
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                    <Button asChild className="h-auto min-h-11 whitespace-normal">
+                      <a
+                        href={getTourWhatsAppLink(tour.title)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Reservar no WhatsApp
+                      </a>
+                    </Button>
+                    <Button
+                      asChild
+                      variant="link"
+                      className="h-auto min-h-11 px-0 whitespace-normal"
+                    >
+                      <Link to={`/roteiros/${tour.routeSlug}`}>Ver atrações do destino</Link>
+                    </Button>
+                  </div>
+                </div>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
 

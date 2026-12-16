@@ -67,16 +67,13 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <a
-                  href="#passeios"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    smoothScrollToHash("passeios");
-                  }}
+                <Link
+                  to="/#passeios"
+                  onClick={handleHashLinkClick("passeios")}
                   className="hover:text-fog transition-colors"
                 >
-                  Passeios confirmados
-                </a>
+                  Passeios na serra
+                </Link>
               </li>
               <li>
                 <a
