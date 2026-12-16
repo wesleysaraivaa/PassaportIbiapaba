@@ -1,3 +1,5 @@
+import passaporte from "@/assets/diferenciais/passaport-ibiapaba.jpg";
+
 export const SITE = {
   name: "Passaport Ibiapaba",
   tagline: "Tudo para sua melhor viagem",
@@ -281,8 +283,7 @@ export const CITIES: City[] = [
   },
 ];
 
-export const ABOUT_IMAGE =
-  "https://passaportibiapaba.com.br/wp-content/uploads/2023/03/QUEM-SOMOS-OTIMIZADA.jpg";
+export const ABOUT_IMAGE = passaporte;
 
 export const BONDINHO_INFO = {
   eyebrow: "Parque Nacional de Ubajara",
