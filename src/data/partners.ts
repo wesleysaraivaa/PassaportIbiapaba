@@ -1,24 +1,48 @@
-export type Partner = { label: string; image: string };
+import cafe from "@/assets/parceiros/cafe-com-rosas.jpg";
+import licores from "@/assets/parceiros/casa-dos-licores.jpg";
+import sitio from "@/assets/parceiros/sitio-do-bosco.jpg";
+import serra from "@/assets/parceiros/serra-de-tiangua.jpg";
+
+export type Partner = {
+  label: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+  imageLabel: string;
+  imagePosition: string;
+};
 
 export const PARTNERS: Partner[] = [
   {
     label: "Restaurantes",
-    image:
-      "https://passaportibiapaba.com.br/wp-content/uploads/2023/03/CAFE-COM-ROSAS-SAO-BENEDITO-CE-Comprimidas-10.jpg",
+    description: "Encontre cafés, comida regional e lugares para almoçar entre os passeios.",
+    image: cafe,
+    imageAlt: "Pratos e bebidas servidos à mesa no Café com Rosas",
+    imageLabel: "Café com Rosas, São Benedito",
+    imagePosition: "50% 64%",
   },
   {
     label: "Barzinhos",
-    image:
-      "https://passaportibiapaba.com.br/wp-content/uploads/2023/03/Casa-dos-Licores-Vicosa-CE-Comprimida-11.jpg",
+    description: "Descubra onde passar o fim do dia e experimentar os licores e cachaças da serra.",
+    image: licores,
+    imageAlt: "Garrafas artesanais sobre uma mesa e uma fotografia antiga emoldurada",
+    imageLabel: "Casa dos Licores, Viçosa do Ceará",
+    imagePosition: "50% 48%",
   },
   {
     label: "Hotéis & Pousadas",
-    image:
-      "https://passaportibiapaba.com.br/wp-content/uploads/2023/03/SITIO-DO-BOSCO-TIANGUA-CE-Comprimida-26.jpg",
+    description: "Encontre uma estadia perto das paradas que você quer incluir no roteiro.",
+    image: sitio,
+    imageAlt: "Uma bebida numa mesa ao ar livre, com o terraço do Sítio do Bosco ao fundo",
+    imageLabel: "Sítio do Bosco, Tianguá",
+    imagePosition: "50% 58%",
   },
   {
     label: "Locomoção",
-    image:
-      "https://passaportibiapaba.com.br/wp-content/uploads/2023/03/TIANGUA-PHOTOSHOP-OTIMIZADA.jpg",
+    description: "Saiba como chegar à serra e se deslocar entre as cidades e os passeios.",
+    image: serra,
+    imageAlt: "Pessoa caminhando na grama com vista para as encostas de Tianguá",
+    imageLabel: "Serra da Ibiapaba, Tianguá",
+    imagePosition: "50% 54%",
   },
 ];
