@@ -1,0 +1,280 @@
+.depoimentos {
+  --depoimentos-floresta: #142e25;
+  --depoimentos-areia: #efd7a4;
+  --depoimentos-tinta: #20382c;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-block: clamp(3.5rem, 7vw, 6.5rem);
+  background: var(--depoimentos-floresta);
+  color: var(--paper);
+}
+
+.depoimentos::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(0deg, var(--depoimentos-floresta) 4%, transparent 64%),
+    linear-gradient(103deg, var(--depoimentos-floresta) 26%, #142e257d 70%, #142e25b3),
+    url("/img/1parqueNacional.jpeg") center 49% / cover;
+  opacity: 0.48;
+  content: "";
+}
+
+.depoimentos-titulo {
+  max-width: 18ch;
+  margin-block-end: clamp(1.5rem, 4vw, 3rem);
+  font-size: clamp(2.625rem, 6.25vw, 5.75rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.depoimentos-titulo em {
+  color: var(--depoimentos-areia);
+}
+
+.depoimentos-montagem {
+  display: grid;
+  align-items: center;
+}
+
+.depoimentos-papel {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  border-inline-start: 3px solid #c5a76b;
+  padding: clamp(1rem, 4vw, 3.25rem);
+  background: linear-gradient(125deg, #f9f4e8, #eee6d5);
+  box-shadow:
+    0 20px 38px -18px rgb(5 22 15 / 0.6),
+    0 2px 8px rgb(5 22 15 / 0.22);
+  color: var(--depoimentos-tinta);
+}
+
+.depoimentos-nota {
+  color: #4a5d50;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.depoimentos-relatos {
+  display: grid;
+  margin-block-start: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.depoimentos-relato {
+  display: grid;
+  grid-area: 1 / 1;
+  align-content: space-between;
+  gap: clamp(1rem, 3vw, 2rem);
+  min-width: 0;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.depoimentos-relato[aria-hidden="false"] {
+  visibility: visible;
+  opacity: 1;
+}
+
+.depoimentos-relato blockquote {
+  font-family: var(--font-serif);
+  font-size: clamp(1.375rem, 2.65vw, 2.5rem);
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+}
+
+.depoimentos-relato figcaption {
+  display: grid;
+  gap: 0.125rem;
+  line-height: 1.4;
+}
+
+.depoimentos-relato strong {
+  font-weight: 600;
+}
+
+.depoimentos-relato figcaption span {
+  color: #4a5d50;
+  font-size: 0.875rem;
+}
+
+.depoimentos-controles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.375rem 0.5rem;
+  margin-block-start: clamp(1rem, 2.5vw, 1.75rem);
+  border-block-start: 1px solid rgb(32 56 44 / 0.24);
+  padding-block-start: 0.5rem;
+}
+
+.depoimentos-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.depoimentos-botoes + .depoimentos-botoes {
+  gap: 0.25rem;
+  margin-inline-start: auto;
+}
+
+.depoimentos-pagina,
+.depoimentos-botao {
+  display: grid;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  place-items: center;
+  color: var(--depoimentos-tinta);
+  cursor: pointer;
+}
+
+.depoimentos-pagina::before {
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  content: "";
+}
+
+.depoimentos-pagina[aria-pressed="true"]::before {
+  background: currentColor;
+}
+
+.depoimentos-botao {
+  border: 1px solid rgb(32 56 44 / 0.26);
+}
+
+.depoimentos-controles button:focus-visible {
+  outline: 2px solid var(--forest-mat);
+  outline-offset: -2px;
+}
+
+.depoimentos-vista {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  margin: -0.375rem 0.75rem 0;
+}
+
+.depoimentos-vista::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0.375rem -0.375rem -0.375rem 0.375rem;
+  border: 1px solid rgb(239 215 164 / 0.32);
+  background: #31473a;
+  transform: rotate(1.75deg);
+  content: "";
+}
+
+.depoimentos-moldura {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 5 / 3;
+  background: #30483b;
+  box-shadow: 0 14px 28px -18px rgb(0 0 0 / 0.55);
+}
+
+.depoimentos-moldura::after {
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(0deg, #0d251cf0, transparent);
+  pointer-events: none;
+  content: "";
+}
+
+.depoimentos-foto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 51%;
+  opacity: 0;
+}
+
+.depoimentos-foto[data-ativa="true"] {
+  opacity: 1;
+}
+
+.depoimentos-moldura figcaption {
+  position: absolute;
+  z-index: 1;
+  inset: auto 1rem 0.875rem auto;
+  max-width: 76%;
+  color: var(--paper);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  text-align: end;
+}
+
+@media (hover: hover) {
+  .depoimentos-botoes button:hover {
+    background: rgb(32 56 44 / 0.1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .depoimentos-relato {
+    transition: opacity 200ms ease-out;
+  }
+
+  .depoimentos-foto {
+    transition: opacity 340ms ease-out;
+  }
+
+  .depoimentos-botoes button {
+    transition: background-color 180ms ease-out;
+  }
+}
+
+@media (max-width: 23.5rem) {
+  .depoimentos-controles {
+    justify-content: center;
+  }
+
+  .depoimentos-botoes + .depoimentos-botoes {
+    margin-inline-start: 0;
+  }
+}
+
+@media (min-width: 48rem) {
+  .depoimentos-montagem {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .depoimentos-papel {
+    grid-area: 1 / 1 / 2 / 8;
+  }
+
+  .depoimentos-vista {
+    grid-area: 1 / 7 / 2 / -1;
+    margin: 0 0.5rem 0 0;
+  }
+
+  .depoimentos-moldura {
+    aspect-ratio: 5 / 6;
+  }
+}
+
+@media (min-width: 64rem) {
+  .depoimentos-papel {
+    grid-column: 1 / 7;
+  }
+
+  .depoimentos-vista {
+    grid-column: 6 / -1;
+  }
+
+  .depoimentos-moldura {
+    aspect-ratio: 4 / 3;
+  }
+
+  .depoimentos-moldura figcaption {
+    inset-inline-end: 1.5rem;
+    inset-block-end: 1.5rem;
+  }
+}
