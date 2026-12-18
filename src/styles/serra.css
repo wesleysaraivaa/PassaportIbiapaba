@@ -1,0 +1,220 @@
+.serra-destinos {
+  padding-block: clamp(3.5rem, 7vw, 6.5rem);
+  background: var(--mineral);
+  color: var(--petrol);
+}
+
+.serra-intro {
+  display: grid;
+  align-items: end;
+  gap: 1rem 2rem;
+  margin-block-end: clamp(1.75rem, 4vw, 3rem);
+  border-block-end: 1px solid rgb(23 50 57 / 0.17);
+  padding-block-end: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.serra-titulo {
+  font-size: clamp(2.625rem, 5.75vw, 5.25rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.serra-titulo em {
+  color: var(--forest-mat);
+}
+
+.serra-intro p {
+  max-width: 38ch;
+  color: var(--sage-text);
+  line-height: 1.65;
+}
+
+.serra-conteudo {
+  display: grid;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.serra-mapa {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 29rem);
+  min-width: 0;
+}
+
+.serra-desenho {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.serra-contorno {
+  fill: #86a697;
+}
+
+.serra-municipio path {
+  fill: #e5eee5;
+}
+
+.serra-municipio[data-destino="true"] path {
+  fill: #b5d6be;
+  cursor: pointer;
+}
+
+.serra-municipio[data-ativo="true"] path {
+  fill: #21644c;
+}
+
+.serra-municipio text {
+  fill: #264b3e;
+  font-family: var(--font-sans);
+  font-size: 26px;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+  user-select: none;
+}
+
+.serra-municipio[data-ativo="true"] text {
+  fill: #fff;
+}
+
+.serra-marcador {
+  position: absolute;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+
+.serra-pino {
+  width: clamp(0.75rem, 2.35vw, 1rem);
+  aspect-ratio: 1;
+  border: 2px solid #194f3b;
+  border-radius: 50%;
+  background: #fffaf0;
+}
+
+.serra-marcador[aria-pressed="true"] .serra-pino {
+  border-color: #1c4736;
+  background: #f6cc79;
+  box-shadow: 0 0 0 2px #fffaf0;
+}
+
+.serra-marcador:focus-visible {
+  outline: 2px solid var(--forest-deep);
+  outline-offset: -2px;
+  box-shadow: 0 0 0 1px #fff;
+}
+
+.serra-destino {
+  min-width: 0;
+  border-block-start: 2px solid var(--forest-mat);
+  padding: clamp(1.125rem, 3vw, 2.5rem);
+  background: #fff;
+}
+
+.serra-apelido {
+  margin-block-end: 0.375rem;
+  color: var(--forest-mat);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.serra-destino h3 {
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.serra-descricao {
+  max-width: 50ch;
+  margin-block-start: 0.875rem;
+  color: var(--sage-text);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+.serra-parada {
+  margin-block-start: 1.125rem;
+  border-block-start: 1px solid var(--border);
+  padding-block-start: 0.75rem;
+}
+
+.serra-parada p {
+  color: var(--sage-text);
+  font-size: 0.8125rem;
+}
+
+.serra-parada strong {
+  display: block;
+  margin-block-start: 0.1875rem;
+  font-family: var(--font-serif);
+  font-size: 1.1875rem;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.serra-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  max-width: 100%;
+  margin-block-start: 0.75rem;
+  color: var(--forest-mat);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}
+
+.serra-cta svg {
+  flex: none;
+}
+
+.serra-cta:focus-visible {
+  outline: 2px solid var(--forest-mat);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .serra-cta:hover {
+    color: var(--forest-deep);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .serra-municipio path,
+  .serra-municipio text {
+    transition: fill 180ms ease-out;
+  }
+
+  .serra-pino {
+    transition: background-color 180ms ease-out;
+  }
+}
+
+@media (max-width: 30rem) {
+  .serra-municipio text {
+    font-size: 29px;
+  }
+}
+
+@media (min-width: 48rem) {
+  .serra-conteudo {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 64rem) {
+  .serra-intro {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  }
+}
