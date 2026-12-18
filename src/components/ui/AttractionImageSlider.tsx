@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { GRUTA_UBAJARA_IMAGE } from "@/data/site";
 
 interface AttractionImageSliderProps {
   images: string[];
@@ -20,7 +21,7 @@ export function AttractionImageSlider({
   const [isHovered, setIsHovered] = useState(false);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
 
-  const safeImages = images && images.length > 0 ? images : ["/img/parqueNacional.jpeg"];
+  const safeImages = images && images.length > 0 ? images : [GRUTA_UBAJARA_IMAGE];
   const total = safeImages.length;
 
   // Auto-play suave com rotação contínua

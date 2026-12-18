@@ -1,5 +1,7 @@
 import passaporte from "@/assets/diferenciais/passaport-ibiapaba.jpg";
 
+export const GRUTA_UBAJARA_IMAGE = "/img/GrutaParqueNacionalUbajara.jpeg";
+
 export const SITE = {
   name: "Passaport Ibiapaba",
   tagline: "Tudo para sua melhor viagem",
@@ -46,7 +48,7 @@ export const CITIES: City[] = [
           "https://passaportibiapaba.com.br/wp-content/uploads/2023/03/Gruta-Parque-Nacional-de-Ubajara-Ceara-Brasil-Comprimida-12.jpg",
         images: [
           "https://passaportibiapaba.com.br/wp-content/uploads/2023/03/Gruta-Parque-Nacional-de-Ubajara-Ceara-Brasil-Comprimida-12.jpg",
-          "/img/parqueNacional.jpeg",
+          GRUTA_UBAJARA_IMAGE,
           "https://passaportibiapaba.com.br/wp-content/uploads/2023/03/UBAJARA-PHOTOSHOP-OTIMIZADA.jpg",
           "https://passaportibiapaba.com.br/wp-content/uploads/2023/03/Cachoeira-Pinguruta-Ubajara-CE-Comprimida-15.jpg",
         ],

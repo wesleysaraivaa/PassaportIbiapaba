@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Reveal } from "@/animations";
+import { GRUTA_UBAJARA_IMAGE } from "@/data/site";
 import paredoes from "@/assets/passeios/paredoes-de-janeiro.jpg";
 import flores from "@/assets/passeios/rota-das-flores.jpg";
 import "@/styles/passeios.css";
@@ -43,7 +44,7 @@ export function PasseiosSection() {
 
           <figure className="passeios-foto passeios-foto--gruta">
             <img
-              src="/img/parqueNacional.jpeg"
+              src={GRUTA_UBAJARA_IMAGE}
               alt="Formações rochosas iluminadas no interior da Gruta de Ubajara"
               width={2560}
               height={1707}
