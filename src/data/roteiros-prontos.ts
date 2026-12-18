@@ -1,7 +1,7 @@
-import ubajara from "@/assets/roteiros/ubajara-em-um-dia.jpg";
-import engenhos from "@/assets/roteiros/rota-dos-engenhos.jpg";
 import cachoeiras from "@/assets/roteiros/cachoeiras-da-ibiapaba.jpg";
+import engenhos from "@/assets/roteiros/rota-dos-engenhos.jpg";
 import pedal from "@/assets/roteiros/rota-do-pedal.jpg";
+import ubajara from "@/assets/roteiros/ubajara-em-um-dia.jpg";
 
 const transferServices = ["Guia", "Transfer", "Fotos", "Taxas de visitação"];
 
@@ -12,6 +12,7 @@ export type RoteiroPronto = {
   schedule: string;
   image: string;
   imagePosition: string;
+  imageScale?: number;
   summary: string;
   stops: { name: string; description: string }[];
   included: string[];
@@ -24,7 +25,7 @@ export const ROTEIROS_PRONTOS: RoteiroPronto[] = [
     location: "Ubajara",
     schedule: "Das 9h às 16h",
     image: ubajara,
-    imagePosition: "center 25%",
+    imagePosition: "center 29%",
     summary: "Bondinho, gruta, cachoeira e mirantes em um roteiro com saída de Ubajara.",
     stops: [
       {
@@ -49,7 +50,8 @@ export const ROTEIROS_PRONTOS: RoteiroPronto[] = [
     location: "Viçosa do Ceará",
     schedule: "Das 9h às 17h",
     image: engenhos,
-    imagePosition: "center 32%",
+    imagePosition: "center 29.5%",
+    imageScale: 1.08,
     summary: "Conheça as tradições dos engenhos e as cachaças produzidas na região de Viçosa.",
     stops: [
       {
@@ -73,7 +75,7 @@ export const ROTEIROS_PRONTOS: RoteiroPronto[] = [
     location: "Ubajara",
     schedule: "Horário a combinar",
     image: cachoeiras,
-    imagePosition: "center 30%",
+    imagePosition: "center 29%",
     summary: "Um percurso pela Pinguruta e pelas quedas d’água da trilha da Cachoeira do Frade.",
     stops: [
       {
@@ -97,7 +99,8 @@ export const ROTEIROS_PRONTOS: RoteiroPronto[] = [
     location: "Serra da Ibiapaba",
     schedule: "Horário a combinar",
     image: pedal,
-    imagePosition: "center 32%",
+    imagePosition: "center 34%",
+    imageScale: 1.15,
     summary: "Pedale pelas trilhas da serra com guia, com passagem por mirantes e cachoeiras.",
     stops: [
       {

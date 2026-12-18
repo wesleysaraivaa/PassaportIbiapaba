@@ -1,12 +1,23 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Check, Clock, MapPin, MessageCircle, X } from "lucide-react";
+import { Reveal } from "@/animations";
+import paisagem from "@/assets/parceiros/serra-de-tiangua.jpg";
 import { Button } from "@/components/ui/button";
 import { ROTEIROS_PRONTOS, type RoteiroPronto } from "@/data/roteiros-prontos";
 import { getTourWhatsAppLink } from "@/data/tours";
+import "@/styles/roteiros-prontos.css";
 
-function ReservaRoteiroLink({ title }: { title: string }) {
+function ReservaRoteiroLink({ title, compact = false }: { title: string; compact?: boolean }) {
   return (
-    <Button asChild size="lg" className="h-11 w-full bg-forest-mat text-white hover:bg-forest-deep">
+    <Button
+      asChild
+      variant={compact ? "outline" : "default"}
+      className={
+        compact
+          ? "h-11 border-forest-mat/25 bg-transparent px-3.5 text-forest-mat shadow-none hover:bg-fog hover:text-forest-deep focus-visible:ring-2"
+          : "h-11 w-full bg-forest-mat text-white hover:bg-forest-deep focus-visible:ring-2"
+      }
+    >
       <a
         href={getTourWhatsAppLink(title)}
         target="_blank"
@@ -14,7 +25,7 @@ function ReservaRoteiroLink({ title }: { title: string }) {
         aria-label={`Reservar ${title} no WhatsApp`}
       >
         <MessageCircle aria-hidden="true" />
-        Reservar no WhatsApp
+        {compact ? "Reservar" : "Reservar no WhatsApp"}
       </a>
     </Button>
   );
@@ -40,70 +51,72 @@ export function RoteirosProntosSection() {
     <section
       id="roteiros-prontos"
       aria-labelledby="roteiros-prontos-titulo"
-      className="relative z-1 scroll-mt-16 bg-paper py-16 text-petrol sm:py-20 lg:py-28"
+      className="roteiros-prontos scroll-mt-16"
     >
-      <div className="container-editorial">
-        <div className="grid items-end gap-5 border-b border-petrol/15 pb-8 lg:grid-cols-12 lg:gap-8 lg:pb-10">
-          <h2
-            id="roteiros-prontos-titulo"
-            className="font-serif text-[clamp(2.75rem,6vw,5.25rem)] leading-[1.03] lg:col-span-7"
-          >
-            Roteiros <em className="font-normal text-forest-mat">prontos</em>
-          </h2>
-          <p className="max-w-lg text-sm leading-relaxed text-sage-text sm:text-base lg:col-span-5">
-            Escolha como quer conhecer a Ibiapaba. Confira as paradas, veja o que está incluído e
-            reserve com o guia pelo WhatsApp.
-          </p>
-        </div>
+      <div className="roteiros-prontos-paisagem" aria-hidden="true">
+        <img src={paisagem} alt="" width={580} height={382} loading="lazy" decoding="async" />
+      </div>
 
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:mt-10 lg:gap-6 xl:grid-cols-4">
+      <div className="container-editorial roteiros-prontos-conteudo">
+        <Reveal className="roteiros-prontos-cabecalho" y={14} duration={0.6}>
+          <h2 id="roteiros-prontos-titulo">
+            Roteiros <em>prontos</em>
+          </h2>
+          <p>
+            Escolha como quer conhecer a Ibiapaba. Veja as paradas de cada roteiro e reserve com o
+            guia pelo WhatsApp.
+          </p>
+        </Reveal>
+
+        <div className="roteiros-prontos-grade">
           {ROTEIROS_PRONTOS.map((roteiro) => (
             <article
               key={roteiro.id}
               aria-labelledby={`${roteiro.id}-titulo`}
-              className="group flex min-w-0 flex-col border border-petrol/15 bg-mineral text-petrol shadow-sm transition-shadow hover:shadow-md"
+              className="roteiros-prontos-cartao"
             >
-              <div className="aspect-2/1 overflow-hidden bg-fog">
-                <img
-                  src={roteiro.image}
-                  alt=""
-                  loading="lazy"
-                  className="size-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
-                  style={{ objectPosition: roteiro.imagePosition }}
-                />
-              </div>
+              <Reveal y={10} duration={0.55} start="top 94%" aria-hidden="true">
+                <div className="roteiros-prontos-foto">
+                  <img
+                    src={roteiro.image}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    style={{ objectPosition: roteiro.imagePosition, scale: roteiro.imageScale }}
+                  />
+                </div>
+              </Reveal>
 
-              <div className="flex flex-1 flex-col p-5 sm:p-6 xl:p-5 2xl:p-6">
-                <p className="mb-4 flex items-center gap-2 font-mono text-xs uppercase tracking-wide text-forest-mat">
-                  <MapPin className="size-4 shrink-0" aria-hidden="true" />
-                  {roteiro.location}
-                </p>
-                <h3 id={`${roteiro.id}-titulo`} className="font-serif text-2xl leading-tight">
-                  {roteiro.title}
-                </h3>
-                <p className="mb-5 mt-3 text-sm leading-relaxed text-sage-text">
-                  {roteiro.summary}
-                </p>
-
-                <div className="mt-auto border-t border-petrol/15 pt-4">
-                  <p className="flex items-center gap-2 text-sm text-sage-text">
-                    <Clock className="size-4 shrink-0 text-forest-mat" aria-hidden="true" />
+              <div className="roteiros-prontos-ficha">
+                <div className="roteiros-prontos-meta">
+                  <p>
+                    <MapPin size={15} aria-hidden="true" />
+                    {roteiro.location}
+                  </p>
+                  <p>
+                    <Clock size={15} aria-hidden="true" />
                     {roteiro.schedule}
                   </p>
-                  <button
+                </div>
+                <h3 id={`${roteiro.id}-titulo`}>{roteiro.title}</h3>
+                <p className="roteiros-prontos-resumo">{roteiro.summary}</p>
+
+                <div className="roteiros-prontos-acoes">
+                  <Button
                     type="button"
                     onClick={(event) => {
                       triggerRef.current = event.currentTarget;
                       setSelected(roteiro);
                     }}
                     aria-haspopup="dialog"
-                    aria-label={`Ver detalhes de ${roteiro.title}`}
-                    className="my-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-forest-mat hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-mat"
+                    aria-controls="roteiro-pronto-detalhes"
+                    aria-label={`Ver roteiro ${roteiro.title}`}
+                    className="h-11 bg-forest-mat px-3.5 text-white hover:bg-forest-deep focus-visible:ring-2"
                   >
                     Ver roteiro
-                    <ArrowRight className="size-4" aria-hidden="true" />
-                  </button>
-                  <ReservaRoteiroLink title={roteiro.title} />
+                    <ArrowRight aria-hidden="true" />
+                  </Button>
+                  <ReservaRoteiroLink title={roteiro.title} compact />
                 </div>
               </div>
             </article>
@@ -112,9 +125,10 @@ export function RoteirosProntosSection() {
       </div>
 
       <dialog
+        id="roteiro-pronto-detalhes"
         ref={dialogRef}
         aria-labelledby="roteiro-pronto-detalhes-titulo"
-        className="m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto overscroll-contain border border-petrol/15 bg-mineral p-0 text-petrol shadow-2xl backdrop:bg-petrol/65"
+        className="roteiros-prontos-dialog m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto overscroll-contain border border-forest-mat/20 p-0 text-petrol shadow-2xl backdrop:bg-petrol/70"
         onCancel={(event) => {
           event.preventDefault();
           closeRoteiro();
@@ -125,7 +139,7 @@ export function RoteirosProntosSection() {
       >
         {selected && (
           <div>
-            <div className="flex items-start justify-between gap-3 border-b border-petrol/15 p-5 sm:p-8">
+            <div className="roteiros-prontos-dialog-cabecalho flex items-start justify-between gap-3 border-b border-petrol/15 p-5 sm:p-8">
               <div>
                 <p className="eyebrow mb-2">{selected.location}</p>
                 <h3 id="roteiro-pronto-detalhes-titulo" className="font-serif text-3xl sm:text-4xl">
@@ -140,7 +154,7 @@ export function RoteirosProntosSection() {
                 type="button"
                 variant="outline"
                 size="icon"
-                className="size-11 shrink-0"
+                className="size-11 shrink-0 focus-visible:ring-2"
                 aria-label="Fechar detalhes"
                 onClick={closeRoteiro}
               >
