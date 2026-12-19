@@ -3,45 +3,8 @@ import { Link, useLocation } from "react-router-dom";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { PageShell } from "@/components/layout/PageShell";
 import { Parallax, Reveal, SplitHeading } from "@/animations";
-import licores from "@/assets/parceiros/casa-dos-licores.jpg";
-import paredoes from "@/assets/passeios/paredoes-de-janeiro.jpg";
-import flores from "@/assets/passeios/rota-das-flores.jpg";
-import { CITIES, GRUTA_UBAJARA_IMAGE, type City } from "@/data/site";
+import { CITIES } from "@/data/site";
 import "@/styles/galeria-passeios.css";
-
-const FOTOS_DESTINOS = {
-  ubajara: {
-    src: GRUTA_UBAJARA_IMAGE,
-    alt: "Passarela entre as formações rochosas iluminadas no interior da gruta",
-    legenda: "Gruta de Ubajara",
-    width: 2560,
-    height: 1707,
-  },
-  tiangua: {
-    src: paredoes,
-    alt: "Visitante sobre um paredão de pedra com vista para o vale",
-    legenda: "Paredões de Janeiro",
-    width: 733,
-    height: 715,
-  },
-  vicosa: {
-    src: licores,
-    alt: "Garrafas e peças artesanais diante de um retrato na Casa dos Licores",
-    legenda: "Casa dos Licores",
-    width: 733,
-    height: 712,
-  },
-  "sao-benedito": {
-    src: flores,
-    alt: "Fileiras de orquídeas amarelas, brancas e roxas em uma estufa",
-    legenda: "Rota das Flores",
-    width: 733,
-    height: 715,
-  },
-} satisfies Record<
-  City["slug"],
-  { src: string; alt: string; legenda: string; width: number; height: number }
->;
 
 export function PasseiosPage() {
   const { hash } = useLocation();
@@ -112,7 +75,7 @@ export function PasseiosPage() {
 
         <div className="container-editorial galeria-passeios-lista">
           {CITIES.map((city) => {
-            const foto = FOTOS_DESTINOS[city.slug];
+            const foto = city.cover;
             const id = `destino-${city.slug}`;
             const tituloId = `${id}-titulo`;
 

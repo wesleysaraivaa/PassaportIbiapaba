@@ -1,130 +1,124 @@
-import { useState, useEffect, useRef } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { useInView, useReducedMotion } from "framer-motion";
+import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { GRUTA_UBAJARA_IMAGE } from "@/data/site";
 
 interface AttractionImageSliderProps {
   images: string[];
   alt: string;
-  aspectRatio?: string;
-  className?: string;
-  autoPlayInterval?: number;
 }
 
-export function AttractionImageSlider({
-  images,
-  alt,
-  aspectRatio = "aspect-[16/11]",
-  className = "",
-  autoPlayInterval = 3500,
-}: AttractionImageSliderProps) {
+export function AttractionImageSlider({ images, alt }: AttractionImageSliderProps) {
+  const sliderRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(sliderRef, { amount: 0.4 });
+  const reducedMotion = useReducedMotion();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
-  const timerRef = useRef<NodeJS.Timeout | null>(null);
+  const [isPaused, setIsPaused] = useState(false);
+  const [failedImages, setFailedImages] = useState<Set<string>>(() => new Set());
+  const slides = images.length ? images : [GRUTA_UBAJARA_IMAGE];
+  const total = slides.length;
+  const isPlaying = total > 1 && isInView && !reducedMotion && !isHovered && !isPaused;
 
-  const safeImages = images && images.length > 0 ? images : [GRUTA_UBAJARA_IMAGE];
-  const total = safeImages.length;
-
-  // Auto-play suave com rotação contínua
   useEffect(() => {
-    if (total <= 1 || isHovered) return;
+    if (!isPlaying) return;
 
-    timerRef.current = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % total);
-    }, autoPlayInterval);
+    const timer = window.setInterval(() => setCurrentIndex((index) => (index + 1) % total), 3500);
+    return () => window.clearInterval(timer);
+  }, [isPlaying, total]);
 
-    return () => {
-      if (timerRef.current) clearInterval(timerRef.current);
-    };
-  }, [total, isHovered, autoPlayInterval]);
-
-  const handlePrev = (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setCurrentIndex((prev) => (prev - 1 + total) % total);
-  };
-
-  const handleNext = (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setCurrentIndex((prev) => (prev + 1) % total);
-  };
-
-  const handleDotClick = (index: number, e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setCurrentIndex(index);
-  };
+  function moveSlide(step: number) {
+    setIsPaused(true);
+    setCurrentIndex((index) => (index + step + total) % total);
+  }
 
   return (
     <div
-      className={`relative overflow-hidden group select-none ${aspectRatio} ${className}`}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+      ref={sliderRef}
+      className="cidade-slider"
+      role="group"
+      aria-label={`Fotos de ${alt}`}
+      onPointerEnter={(event) => {
+        if (event.pointerType === "mouse") setIsHovered(true);
+      }}
+      onPointerLeave={() => setIsHovered(false)}
+      onFocusCapture={(event) => {
+        if (
+          event.target.matches(":focus-visible") &&
+          !event.currentTarget.contains(event.relatedTarget)
+        ) {
+          setIsPaused(true);
+        }
+      }}
     >
-      {/* Camadas de Imagens com Crossfade */}
-      {safeImages.map((imgSrc, idx) => {
-        const isActive = idx === currentIndex;
-        return (
-          <div
-            key={imgSrc + idx}
-            className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
-              isActive ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
-            }`}
-          >
+      {slides.map((src, i) => (
+        <div className="cidade-slider-slide" key={i} aria-hidden={i !== currentIndex}>
+          {failedImages.has(src) ? (
+            <span className="cidade-slider-indisponivel">Foto indisponível</span>
+          ) : (
             <img
-              src={imgSrc}
-              alt={`${alt} — foto ${idx + 1}`}
-              className="w-full h-full object-cover transition-transform duration-1400 group-hover:scale-105"
+              src={src}
+              alt={`${alt} — foto ${i + 1}`}
               loading="lazy"
+              decoding="async"
+              onError={() => setFailedImages((failed) => new Set(failed).add(src))}
             />
-          </div>
-        );
-      })}
+          )}
+        </div>
+      ))}
 
-      {/* Degradê de proteção de contraste inferior */}
-      <div className="pointer-events-none absolute inset-0 z-20 bg-linear-to-t from-petrol/80 via-transparent to-transparent" />
-
-      {/* Controles de Navegação (se tiver mais de 1 foto) */}
       {total > 1 && (
         <>
-          {/* Botão Anterior */}
+          <div className="cidade-slider-sombra" aria-hidden="true" />
           <button
             type="button"
-            onClick={handlePrev}
+            className="cidade-slider-seta cidade-slider-anterior"
+            onClick={() => moveSlide(-1)}
             aria-label="Foto anterior"
-            className="absolute left-2 top-1/2 -translate-y-1/2 z-30 size-8 bg-petrol/60 hover:bg-forest-mat text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 backdrop-blur-sm"
           >
-            <ChevronLeft className="size-4" />
+            <ChevronLeft size={19} aria-hidden="true" />
           </button>
-
-          {/* Botão Próximo */}
           <button
             type="button"
-            onClick={handleNext}
+            className="cidade-slider-seta cidade-slider-seguinte"
+            onClick={() => moveSlide(1)}
             aria-label="Próxima foto"
-            className="absolute right-2 top-1/2 -translate-y-1/2 z-30 size-8 bg-petrol/60 hover:bg-forest-mat text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 backdrop-blur-sm"
           >
-            <ChevronRight className="size-4" />
+            <ChevronRight size={19} aria-hidden="true" />
           </button>
 
-          {/* Indicador Numérico Discreto no Canto Superior Direito */}
-          <div className="absolute top-3 right-3 z-30 px-2 py-0.5 bg-petrol/70 backdrop-blur-sm font-mono text-[9px] text-white tracking-widest uppercase">
-            0{currentIndex + 1} / 0{total}
-          </div>
-
-          {/* Barrinhas / Dots de Paginação */}
-          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5">
-            {safeImages.map((_, i) => (
+          <div className="cidade-slider-barra">
+            {!reducedMotion && (
               <button
-                key={i}
                 type="button"
-                onClick={(e) => handleDotClick(i, e)}
-                aria-label={`Ver foto ${i + 1}`}
-                className={`h-1 transition-all duration-300 ${
-                  i === currentIndex ? "w-5 bg-paper" : "w-1.5 bg-paper/40 hover:bg-paper/70"
-                }`}
-              />
-            ))}
+                className="cidade-slider-pausa"
+                aria-label={isPaused ? "Iniciar rotação das fotos" : "Pausar rotação das fotos"}
+                onClick={() => setIsPaused((paused) => !paused)}
+              >
+                {isPaused ? (
+                  <Play size={14} aria-hidden="true" />
+                ) : (
+                  <Pause size={14} aria-hidden="true" />
+                )}
+              </button>
+            )}
+            <div className="cidade-slider-paginacao">
+              {slides.map((_, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  aria-label={`Ver foto ${i + 1}`}
+                  aria-pressed={i === currentIndex}
+                  onClick={() => {
+                    setIsPaused(true);
+                    setCurrentIndex(i);
+                  }}
+                />
+              ))}
+            </div>
+            <span className="cidade-slider-contagem" aria-live={isPlaying ? "off" : "polite"}>
+              {currentIndex + 1} / {total}
+            </span>
           </div>
         </>
       )}

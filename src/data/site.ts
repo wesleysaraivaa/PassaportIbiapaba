@@ -1,4 +1,7 @@
 import passaporte from "@/assets/diferenciais/passaport-ibiapaba.jpg";
+import licores from "@/assets/parceiros/casa-dos-licores.jpg";
+import paredoes from "@/assets/passeios/paredoes-de-janeiro.jpg";
+import flores from "@/assets/passeios/rota-das-flores.jpg";
 
 export const GRUTA_UBAJARA_IMAGE = "/img/GrutaParqueNacionalUbajara.jpeg";
 
@@ -24,7 +27,7 @@ export type City = {
   name: string;
   state: string;
   nickname: string;
-  cover: string;
+  cover: { src: string; alt: string; legenda: string; width: number; height: number };
   intro: string;
   attractions: {
     title: string;
@@ -40,8 +43,13 @@ export const CITIES: City[] = [
     name: "Ubajara",
     state: "CE",
     nickname: "Capital do Turismo",
-    cover:
-      "https://passaportibiapaba.com.br/wp-content/uploads/2023/03/UBAJARA-PHOTOSHOP-OTIMIZADA.jpg",
+    cover: {
+      src: GRUTA_UBAJARA_IMAGE,
+      alt: "Passarela entre as formações rochosas iluminadas no interior da gruta",
+      legenda: "Gruta de Ubajara",
+      width: 2560,
+      height: 1707,
+    },
     intro:
       "Esse município é repleto de belas paisagens e atrativos turísticos, é uma terra rica em histórias. Foi primeiramente habitada por índios tabajaras. É o local ideal pra quem procura tranquilidade e maior proximidade com a natureza.",
     attractions: [
@@ -89,8 +97,13 @@ export const CITIES: City[] = [
     name: "Tianguá",
     state: "CE",
     nickname: "Capital da Serra",
-    cover:
-      "https://passaportibiapaba.com.br/wp-content/uploads/2023/03/TIANGUA-PHOTOSHOP-OTIMIZADA.jpg",
+    cover: {
+      src: paredoes,
+      alt: "Visitante sobre um paredão de pedra com vista para o vale",
+      legenda: "Paredões de Janeiro",
+      width: 733,
+      height: 715,
+    },
     intro:
       "A cidade surgiu em torno de uma pequena capela católica feita de taipa e coberta com palhas de babaçu, erguida em louvor a Senhora Santana – padroeira da cidade.",
     attractions: [
@@ -149,8 +162,13 @@ export const CITIES: City[] = [
     name: "Viçosa",
     state: "CE",
     nickname: "Cidade Histórica",
-    cover:
-      "https://passaportibiapaba.com.br/wp-content/uploads/2023/03/VICOSA-PHOTOSHOP-OTIMIZADA.jpg",
+    cover: {
+      src: licores,
+      alt: "Garrafas e peças artesanais diante de um retrato na Casa dos Licores",
+      legenda: "Casa dos Licores",
+      width: 733,
+      height: 712,
+    },
     intro:
       "Primeiro município da Serra da Ibiapaba. Um dos marcos mais importantes da sua história foi a construção da igreja de Nossa Senhora da Assunção — moradores antigos dizem que existem túneis subterrâneos embaixo da igreja, usados por jesuítas para escapar de ataques indígenas.",
     attractions: [
@@ -221,8 +239,13 @@ export const CITIES: City[] = [
     name: "São Benedito",
     state: "CE",
     nickname: "Cidade das Flores",
-    cover:
-      "https://passaportibiapaba.com.br/wp-content/uploads/2023/03/SAO-BENEDITO-PHOTOSHOP-OTIMIZADA.jpg",
+    cover: {
+      src: flores,
+      alt: "Fileiras de orquídeas amarelas, brancas e roxas em uma estufa",
+      legenda: "Rota das Flores",
+      width: 733,
+      height: 715,
+    },
     intro:
       "Conhecida como a cidade da Fé e/ou cidade das flores. Sua toponímia é em homenagem ao santo padroeiro do município, ao qual o índio Jacó era devoto. Tem como sede urbana uma das mais elevadas do Nordeste brasileiro, a 903 metros de altitude.",
     attractions: [
