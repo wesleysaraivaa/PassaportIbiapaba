@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { ChevronRight, Menu, MessageCircle, Mountain, X } from "lucide-react";
+import { ChevronRight, Menu, MessageCircle, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
+import logo from "@/assets/logo_passaport_ibiapaba.png";
 import { SITE, WHATSAPP_LINK } from "@/data/site";
 import { handleHashLinkClick } from "@/utils/smooth-scroll";
 import "@/styles/header.css";
@@ -138,9 +139,7 @@ export function Header() {
     >
       <div className="site-header-row">
         <Link to="/#inicio" onClick={handleHashLinkClick("inicio")} className="site-brand">
-          <span className="site-brand-mark">
-            <Mountain size={18} strokeWidth={1.5} aria-hidden="true" />
-          </span>
+          <img src={logo} alt="" width={860} height={944} className="site-brand-logo" />
           <span className="site-brand-name">
             Passaport <em>Ibiapaba</em>
           </span>
