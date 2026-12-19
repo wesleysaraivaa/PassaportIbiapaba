@@ -1,11 +1,11 @@
 import { useEffect } from "react";
-import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes, useLocation, useParams } from "react-router-dom";
 import { BondinhoTrail } from "@/components/effects/BondinhoTrail";
 import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
 import { CidadePage } from "@/pages/CidadePage";
 import { HomePage } from "@/pages/HomePage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
-import { RoteirosPage } from "@/pages/RoteirosPage";
+import { PasseiosPage } from "@/pages/PasseiosPage";
 import { scrollToHash } from "@/utils/smooth-scroll";
 
 function ScrollManager() {
@@ -26,6 +26,14 @@ function ScrollManager() {
   return null;
 }
 
+function RedirecionarPasseios() {
+  const { cidade } = useParams();
+  const { search, hash } = useLocation();
+  const pathname = cidade ? `/passeios/${encodeURIComponent(cidade)}` : "/passeios";
+
+  return <Navigate to={{ pathname, search, hash }} replace />;
+}
+
 export function App() {
   return (
     <BrowserRouter>
@@ -33,8 +41,10 @@ export function App() {
       <BondinhoTrail />
       <Routes>
         <Route path="/" element={<HomePage />} />
-        <Route path="/roteiros" element={<RoteirosPage />} />
-        <Route path="/roteiros/:cidade" element={<CidadePage />} />
+        <Route path="/passeios" element={<PasseiosPage />} />
+        <Route path="/passeios/:cidade" element={<CidadePage />} />
+        <Route path="/roteiros" element={<RedirecionarPasseios />} />
+        <Route path="/roteiros/:cidade" element={<RedirecionarPasseios />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
       <WhatsAppFloat />

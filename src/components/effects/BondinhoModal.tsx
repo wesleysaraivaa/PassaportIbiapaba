@@ -116,12 +116,12 @@ export function BondinhoModal({ open, onOpenChange }: Props) {
 
                 <div className="mt-10 flex flex-col sm:flex-row gap-3">
                   <Link
-                    to="/roteiros/ubajara"
+                    to="/passeios/ubajara"
                     onClick={() => onOpenChange(false)}
                     className="group inline-flex items-center justify-center gap-3 bg-ink text-paper hover:bg-gold hover:text-ink px-6 py-4 transition-colors"
                   >
                     <span className="font-mono text-xs uppercase tracking-widest">
-                      Ver roteiro de Ubajara
+                      Ver passeios em Ubajara
                     </span>
                     <span className="transition-transform group-hover:translate-x-1">→</span>
                   </Link>

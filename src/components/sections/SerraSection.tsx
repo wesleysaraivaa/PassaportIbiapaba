@@ -34,14 +34,14 @@ export function SerraSection() {
           <h2 id="serra-titulo" className="serra-titulo">
             Uma serra, <em>quatro paisagens</em>
           </h2>
-          <p>Passe o cursor ou toque nas cidades destacadas para explorar os roteiros.</p>
+          <p>Passe o cursor ou toque nas cidades destacadas para explorar os passeios.</p>
         </header>
 
         <div className="serra-conteudo">
           <div
             className="serra-mapa"
             role="group"
-            aria-label="Cidades com roteiros no mapa da Ibiapaba"
+            aria-label="Cidades com passeios no mapa da Ibiapaba"
           >
             <svg
               className="serra-desenho"
@@ -127,7 +127,7 @@ export function SerraSection() {
               )}
             </div>
 
-            <Link to={`/roteiros/${activeCity.slug}`} className="serra-cta">
+            <Link to={`/passeios/${activeCity.slug}`} className="serra-cta">
               Explorar {activeName}
               <ArrowUpRight aria-hidden="true" size={18} strokeWidth={1.5} />
             </Link>

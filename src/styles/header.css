@@ -1,0 +1,405 @@
+.site-header {
+  --nav-paper: #fbf7eb;
+  --nav-accent: #e4cf9f;
+  --nav-gutter: clamp(1rem, 3vw, 2.8rem);
+  isolation: isolate;
+  color: var(--nav-paper);
+}
+
+.site-header::before,
+.site-header::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-bottom: 1px solid #f2e5c52b;
+  pointer-events: none;
+  content: "";
+}
+
+.site-header::before {
+  background:
+    radial-gradient(ellipse at 7% 0%, #b8cca329, transparent 48%),
+    linear-gradient(105deg, #173341e8, #1a3c38c9);
+  box-shadow:
+    inset 0 1px 0 #fff1,
+    0 5px 22px #122a3626;
+  backdrop-filter: blur(12px);
+}
+
+.site-header::after {
+  background:
+    radial-gradient(ellipse at 14% 0%, #b2bd8f1c, transparent 53%),
+    linear-gradient(110deg, #132d33, #1b3b34);
+  box-shadow: 0 8px 30px #142d2a38;
+  opacity: 0;
+}
+
+.site-header[data-solid="true"]::after {
+  opacity: 1;
+}
+
+.site-header-row {
+  display: grid;
+  min-height: 4.125rem;
+  max-width: 97rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(0.65rem, 1.5vw, 1.65rem);
+  margin-inline: auto;
+  padding-inline: var(--nav-gutter);
+}
+
+.site-header[data-scrolled="true"] .site-header-row {
+  min-height: 3.75rem;
+}
+
+.site-brand {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-self: start;
+  gap: 0.56rem;
+  border-radius: 0.35rem;
+}
+
+.site-brand-mark {
+  display: grid;
+  width: clamp(2rem, 3vw, 2.4rem);
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid #e9e4c34d;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 32% 18%, #d8dc9e35, transparent 75%),
+    linear-gradient(145deg, #32624f, #193b35);
+  box-shadow:
+    inset 0 1px 0 #fff2,
+    0 5px 12px #112c2980;
+  color: #f4e6c3;
+}
+
+.site-brand-name {
+  font-family: var(--font-serif);
+  font-size: clamp(1.16rem, 1.8vw, 1.55rem);
+  letter-spacing: -0.035em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.site-brand-local {
+  display: none;
+  color: var(--nav-accent);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+}
+
+.site-header-nav,
+.site-header-actions > .site-nav-contact,
+.site-header-menu-button span {
+  display: none;
+}
+
+.site-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.site-nav-contact,
+.site-header-menu-button,
+.site-menu-close {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border: 1px solid #f0e3bd48;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.site-nav-contact {
+  padding-inline: 0.95rem;
+  background: linear-gradient(145deg, #376554, #24483e);
+  box-shadow:
+    inset 0 1px 0 #fff2,
+    0 5px 14px #132d2b40;
+}
+
+.site-nav-contact svg,
+.site-nav-chevron {
+  flex-shrink: 0;
+}
+
+.site-header-menu-button,
+.site-menu-close {
+  min-width: 2.75rem;
+  padding-inline: 0.65rem;
+  cursor: pointer;
+}
+
+.site-header-menu-button {
+  background: linear-gradient(150deg, #f5f2e621, #f5f2e608);
+}
+
+.site-header :focus-visible {
+  outline: 2px solid var(--nav-accent);
+  outline-offset: 3px;
+}
+
+.site-header-nav ul {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.75rem, 1.35vw, 1.45rem);
+}
+
+.site-header-nav .site-nav-link {
+  position: relative;
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  color: #dbe5df;
+  font-size: 0.84rem;
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.site-header-nav .site-nav-link::after {
+  position: absolute;
+  inset: auto 0 0.38rem;
+  height: 1.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--nav-accent), #dbead5);
+  transform: scaleX(0);
+  transform-origin: left;
+  content: "";
+}
+
+.site-header-nav .site-nav-chevron {
+  display: none;
+}
+
+.site-header-nav .site-nav-link[aria-current] {
+  color: var(--nav-paper);
+}
+
+.site-header-nav .site-nav-link[aria-current]::after {
+  transform: scaleX(1);
+}
+
+.site-menu {
+  --menu-inset: clamp(0.65rem, 2vw, 1.5rem);
+  position: fixed;
+  inset: var(--menu-inset) var(--nav-gutter) auto auto;
+  width: min(34rem, calc(100% - 2 * var(--nav-gutter)));
+  max-width: none;
+  max-height: calc(100dvh - 2 * var(--menu-inset));
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #d1d7c8;
+  border-radius: 1.15rem 0.55rem 1.15rem 1.15rem;
+  background:
+    radial-gradient(ellipse at 95% 0%, #e8d7b682, transparent 44%),
+    linear-gradient(155deg, #fdf9ef, #e8eee3);
+  box-shadow:
+    0 4px 15px #112b2b29,
+    0 24px 70px #102b2a57;
+  color: var(--petrol);
+}
+
+.site-menu::backdrop {
+  background: #122b30a6;
+  backdrop-filter: blur(3px);
+}
+
+.site-menu-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1rem 0.45rem;
+}
+
+.site-menu-head h2 {
+  padding-left: 0.45rem;
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.site-menu-close {
+  border-color: #25483f38;
+  background: #fff9;
+  color: var(--forest-deep);
+}
+
+.site-menu-nav {
+  padding-inline: 1rem;
+}
+
+.site-menu-nav .site-nav-link {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem 0.55rem 0.45rem 0.7rem;
+  border-bottom: 1px solid #17323921;
+  border-radius: 0.35rem 0.35rem 0 0;
+  font-family: var(--font-serif);
+  font-size: 1.13rem;
+  line-height: 1.25;
+}
+
+.site-menu-nav .site-nav-link[aria-current] {
+  background: linear-gradient(90deg, #dce9dc, #eff1e5);
+  box-shadow: inset 2px 0 #557861;
+  color: var(--forest-deep);
+}
+
+.site-menu-nav .site-nav-chevron {
+  color: var(--forest-mat);
+}
+
+.site-menu-contact {
+  margin: 0.9rem 1rem 1rem;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid #2a4a4070;
+  border-radius: 0.62rem;
+  background:
+    linear-gradient(105deg, #193e37fa 14%, #204439dc 66%, #183a3391),
+    url("/img/1parqueNacional.jpeg") center 49% / cover;
+  box-shadow: 0 9px 23px #1a3a302e;
+  color: var(--nav-paper);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.site-menu-contact .site-nav-contact {
+  margin-bottom: 0.55rem;
+  border-color: #fff6;
+  background: #f3eddb;
+  color: var(--forest-deep);
+}
+
+.site-menu-contact > a:last-child {
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.site-menu :focus-visible {
+  outline-color: var(--forest-mat);
+}
+
+.site-menu-contact :focus-visible {
+  outline-color: var(--nav-accent);
+}
+
+@media (min-width: 40rem) {
+  .site-brand-local,
+  .site-header-menu-button span {
+    display: inline;
+  }
+
+  .site-header-actions > .site-nav-contact {
+    display: inline-flex;
+  }
+}
+
+@media (min-width: 48rem) {
+  .site-menu-nav ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.2rem 0.85rem;
+  }
+}
+
+@media (min-width: 80rem) {
+  .site-header-row {
+    min-height: 4.625rem;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .site-header[data-scrolled="true"] .site-header-row {
+    min-height: 4rem;
+  }
+
+  .site-header-nav {
+    display: block;
+  }
+
+  .site-header-menu-button {
+    display: none;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .site-brand:hover {
+    color: #fff;
+  }
+
+  .site-header-nav .site-nav-link:hover {
+    color: var(--nav-paper);
+  }
+
+  .site-header-nav .site-nav-link:hover::after {
+    transform: scaleX(1);
+  }
+
+  .site-nav-contact:hover,
+  .site-header-menu-button:hover {
+    border-color: var(--nav-accent);
+  }
+
+  .site-menu-close:hover,
+  .site-menu-nav .site-nav-link:hover {
+    background-color: #dfeadd;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-header::after {
+    transition: opacity 260ms ease;
+  }
+
+  .site-header-row {
+    transition: min-height 260ms ease;
+  }
+
+  .site-brand,
+  .site-nav-link,
+  .site-nav-contact,
+  .site-header-menu-button,
+  .site-menu-close {
+    transition:
+      color 200ms ease,
+      background-color 200ms ease,
+      border-color 200ms ease;
+  }
+
+  .site-header-nav .site-nav-link::after {
+    transition: transform 240ms cubic-bezier(0.2, 0.65, 0.3, 1);
+  }
+
+  .site-menu[open] {
+    animation: site-menu-entrar 230ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
+  }
+}
+
+@keyframes site-menu-entrar {
+  from {
+    opacity: 0;
+    transform: translateY(-7px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

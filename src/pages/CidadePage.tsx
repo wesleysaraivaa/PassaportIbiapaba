@@ -15,7 +15,7 @@ export function CidadePage() {
 
   useEffect(() => {
     if (!city) return;
-    document.title = `Roteiros de ${city.name} — Passaport Ibiapaba`;
+    document.title = `Passeios em ${city.name} — Passaport Ibiapaba`;
     document
       .querySelector('meta[name="description"]')
       ?.setAttribute("content", `${city.nickname}. ${city.intro.slice(0, 140)}`);
@@ -28,10 +28,10 @@ export function CidadePage() {
           <p className="eyebrow">Erro 404</p>
           <h1 className="mt-4 display-serif text-6xl text-petrol">Cidade não encontrada</h1>
           <Link
-            to="/roteiros"
+            to="/passeios"
             className="chapter-link mt-10 inline-flex items-center gap-2 text-forest-mat transition-colors hover:text-forest-deep"
           >
-            ← Voltar para roteiros
+            ← Voltar aos passeios
           </Link>
         </div>
       </PageShell>
@@ -90,7 +90,7 @@ export function CidadePage() {
                   Reservar
                 </p>
                 <p className="mt-3 font-serif text-2xl leading-tight">
-                  Monte este roteiro com a gente.
+                  Planeje seu passeio com a gente.
                 </p>
                 <a
                   href={WHATSAPP_LINK}
@@ -160,7 +160,7 @@ export function CidadePage() {
         className="border-t border-border"
       >
         <Link
-          to={`/roteiros/${next.slug}`}
+          to={`/passeios/${next.slug}`}
           className="group relative block h-[60vh] min-h-100 overflow-hidden"
         >
           <Parallax speed={16} scale={1.14} className="absolute inset-0">
@@ -189,7 +189,7 @@ export function CidadePage() {
             </SplitHeading>
             <Reveal variante="up" delay={0.2}>
               <span className="chapter-link mt-8 inline-flex w-fit items-center gap-2 text-paper">
-                Ver roteiro
+                Ver passeios
                 <ArrowUpRight className="size-3.5" />
               </span>
             </Reveal>

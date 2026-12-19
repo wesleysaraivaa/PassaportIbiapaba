@@ -89,10 +89,10 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  to="/roteiros"
+                  to="/passeios"
                   className="hover:text-fog transition-colors inline-flex items-center gap-1"
                 >
-                  <span>Galeria de Roteiros</span>
+                  <span>Todos os passeios</span>
                   <ArrowUpRight className="size-3" />
                 </Link>
               </li>
@@ -119,7 +119,7 @@ export function Footer() {
               {CITIES.map((c) => (
                 <li key={c.slug}>
                   <Link
-                    to={`/roteiros/${c.slug}`}
+                    to={`/passeios/${c.slug}`}
                     className="hover:text-fog transition-colors flex items-center justify-between"
                   >
                     <span>{c.name}</span>

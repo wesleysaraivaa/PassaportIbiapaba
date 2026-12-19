@@ -7,17 +7,17 @@ import { Parallax, Reveal, SplitHeading } from "@/animations";
 import { CITIES } from "@/data/site";
 import { FEATURED_TOURS, getTourWhatsAppLink } from "@/data/tours";
 
-export function RoteirosPage() {
+export function PasseiosPage() {
   const { hash } = useLocation();
   const passeiosTitulo = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
-    document.title = "Roteiros — Passaport Ibiapaba";
+    document.title = "Passeios — Passaport Ibiapaba";
     document
       .querySelector('meta[name="description"]')
       ?.setAttribute(
         "content",
-        "Roteiros turísticos guiados na Serra da Ibiapaba: Ubajara, Tianguá, Viçosa e São Benedito.",
+        "Passeios guiados e atrações em Ubajara, Tianguá, Viçosa do Ceará e São Benedito, na Serra da Ibiapaba.",
       );
   }, []);
 
@@ -33,7 +33,7 @@ export function RoteirosPage() {
       <section className="container-editorial pt-32 pb-16 lg:pt-44 lg:pb-24">
         <Reveal variante="fade">
           <div className="chapter-kicker">
-            <span>03 / Galeria de destinos</span>
+            <span>Galeria de destinos</span>
             <span className="hidden sm:block">A serra em quatro paisagens</span>
           </div>
         </Reveal>
@@ -43,7 +43,7 @@ export function RoteirosPage() {
             className="display-serif text-6xl text-petrol sm:text-7xl lg:col-span-7 lg:text-[8.5rem]"
             stagger={0.13}
           >
-            Diversos destinos, <em className="text-forest-mat">uma serra</em>.
+            Passeios na <em className="text-forest-mat">Ibiapaba</em>
           </SplitHeading>
           <Reveal variante="up" delay={0.3} className="lg:col-span-5 lg:justify-self-end">
             <p className="max-w-md leading-relaxed text-muted-foreground">
@@ -121,7 +121,7 @@ export function RoteirosPage() {
                       variant="link"
                       className="h-auto min-h-11 px-0 whitespace-normal"
                     >
-                      <Link to={`/roteiros/${tour.routeSlug}`}>Ver atrações do destino</Link>
+                      <Link to={`/passeios/${tour.routeSlug}`}>Ver atrações do destino</Link>
                     </Button>
                   </div>
                 </div>
@@ -207,10 +207,10 @@ export function RoteirosPage() {
                 </dl>
 
                 <Link
-                  to={`/roteiros/${city.slug}`}
+                  to={`/passeios/${city.slug}`}
                   className="chapter-link mt-10 inline-flex items-center gap-2 text-forest-mat transition-colors hover:text-forest-deep"
                 >
-                  Ver roteiro completo
+                  Ver passeios do destino
                   <ArrowUpRight className="size-3.5" />
                 </Link>
               </Reveal>
