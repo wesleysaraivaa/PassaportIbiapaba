@@ -1,11 +1,51 @@
 import { useEffect } from "react";
-import { Link } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { PageShell } from "@/components/layout/PageShell";
 import { Parallax, Reveal, SplitHeading } from "@/animations";
-import { CITIES } from "@/data/site";
+import licores from "@/assets/parceiros/casa-dos-licores.jpg";
+import paredoes from "@/assets/passeios/paredoes-de-janeiro.jpg";
+import flores from "@/assets/passeios/rota-das-flores.jpg";
+import { CITIES, GRUTA_UBAJARA_IMAGE, type City } from "@/data/site";
+import "@/styles/galeria-passeios.css";
+
+const FOTOS_DESTINOS = {
+  ubajara: {
+    src: GRUTA_UBAJARA_IMAGE,
+    alt: "Passarela entre as formações rochosas iluminadas no interior da gruta",
+    legenda: "Gruta de Ubajara",
+    width: 2560,
+    height: 1707,
+  },
+  tiangua: {
+    src: paredoes,
+    alt: "Visitante sobre um paredão de pedra com vista para o vale",
+    legenda: "Paredões de Janeiro",
+    width: 733,
+    height: 715,
+  },
+  vicosa: {
+    src: licores,
+    alt: "Garrafas e peças artesanais diante de um retrato na Casa dos Licores",
+    legenda: "Casa dos Licores",
+    width: 733,
+    height: 712,
+  },
+  "sao-benedito": {
+    src: flores,
+    alt: "Fileiras de orquídeas amarelas, brancas e roxas em uma estufa",
+    legenda: "Rota das Flores",
+    width: 733,
+    height: 715,
+  },
+} satisfies Record<
+  City["slug"],
+  { src: string; alt: string; legenda: string; width: number; height: number }
+>;
 
 export function PasseiosPage() {
+  const { hash } = useLocation();
+
   useEffect(() => {
     document.title = "Passeios — Passaport Ibiapaba";
     document
@@ -16,119 +56,120 @@ export function PasseiosPage() {
       );
   }, []);
 
+  useEffect(() => {
+    if (!hash.startsWith("#destino-")) return;
+
+    document.getElementById(`${hash.slice(1)}-titulo`)?.focus({ preventScroll: true });
+  }, [hash]);
+
   return (
     <PageShell>
-      {/* Introdução */}
-      <section className="container-editorial pt-32 pb-16 lg:pt-44 lg:pb-24">
-        <Reveal variante="fade">
-          <div className="chapter-kicker">
-            <span>Galeria de destinos</span>
-            <span className="hidden sm:block">A serra em quatro paisagens</span>
-          </div>
-        </Reveal>
-        <div className="mt-10 grid items-end gap-8 lg:grid-cols-12 lg:gap-12">
-          <SplitHeading
-            as="h1"
-            className="display-serif text-6xl text-petrol sm:text-7xl lg:col-span-7 lg:text-[8.5rem]"
-            stagger={0.13}
-          >
-            Passeios na <em className="text-forest-mat">Ibiapaba</em>
-          </SplitHeading>
-          <Reveal variante="up" delay={0.3} className="lg:col-span-5 lg:justify-self-end">
-            <p className="max-w-md leading-relaxed text-muted-foreground">
-              Explore as atrações da Serra da Ibiapaba por cidade.
-            </p>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Galeria vertical — cada cidade em destaque editorial */}
-      {CITIES.map((city, i) => (
-        <section
-          key={city.slug}
-          data-bondinho-section
-          data-bondinho="show"
-          data-bondinho-tone="paper"
-          className={`relative border-t border-border ${
-            i % 2 === 0 ? "bg-background" : "bg-secondary"
-          }`}
-        >
-          <div className="container-editorial grid items-center gap-8 py-20 lg:grid-cols-12 lg:gap-16 lg:py-28">
-            <Reveal
-              variante="up"
-              y={50}
-              className={`lg:col-span-7 ${i % 2 === 1 ? "lg:order-2" : ""}`}
-            >
-              <Parallax
-                speed={12}
-                scale={1.1}
-                className="relative aspect-4/5 overflow-hidden border border-border bg-white"
-              >
-                <div className="absolute inset-0">
-                  <img
-                    src={city.cover}
-                    alt={city.name}
-                    className="h-full w-full object-cover transition-transform duration-1400 hover:scale-105"
-                    loading="lazy"
-                  />
-                </div>
-                <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-ink/45 to-transparent" />
-                <div className="absolute inset-x-6 top-6 flex justify-between font-mono text-[10px] uppercase tracking-widest text-paper/85">
-                  <span>
-                    {String(i + 1).padStart(2, "0")} / 0{CITIES.length}
-                  </span>
-                  <span>Fig. {String(i + 1).padStart(2, "0")}</span>
-                </div>
-              </Parallax>
-            </Reveal>
-
-            <div className={`lg:col-span-5 ${i % 2 === 1 ? "lg:order-1" : ""}`}>
-              <Reveal variante="fade">
-                <p className="eyebrow">
-                  Destino {String(i + 1).padStart(2, "0")} — {city.nickname}
-                </p>
-              </Reveal>
+      <div className="galeria-passeios">
+        <section className="galeria-passeios-intro" aria-labelledby="galeria-passeios-titulo">
+          <Parallax className="galeria-passeios-paisagem" speed={5} scale={1.06}>
+            <img
+              src="/img/1parqueNacional.jpeg"
+              alt=""
+              width={960}
+              height={1280}
+              fetchPriority="high"
+              decoding="async"
+            />
+          </Parallax>
+          <div className="container-editorial galeria-passeios-abertura">
+            <div>
               <SplitHeading
-                className="mt-5 display-serif text-6xl text-petrol lg:text-8xl"
-                stagger={0.13}
+                as="h1"
+                id="galeria-passeios-titulo"
+                className="galeria-passeios-titulo"
+                duration={0.76}
               >
-                {city.name}
+                Passeios na
+                <br />
+                <em>Ibiapaba</em>
               </SplitHeading>
-              <Reveal variante="up" stagger={0.09}>
-                <p className="mt-4 font-mono text-xs uppercase tracking-widest text-muted-foreground">
-                  {city.state} · Serra da Ibiapaba
-                </p>
-                <p className="mt-8 max-w-md leading-relaxed text-muted-foreground">{city.intro}</p>
-
-                <dl className="mt-10 grid grid-cols-2 gap-6 border-t border-border pt-6">
-                  <div>
-                    <dt className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                      Atrações
-                    </dt>
-                    <dd className="mt-1.5 font-serif text-2xl text-petrol">
-                      {city.attractions.length}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                      Duração
-                    </dt>
-                    <dd className="mt-1.5 font-serif text-2xl text-petrol">1–3 dias</dd>
-                  </div>
-                </dl>
-
-                <Link
-                  to={`/passeios/${city.slug}`}
-                  className="chapter-link mt-10 inline-flex items-center gap-2 text-forest-mat transition-colors hover:text-forest-deep"
-                >
-                  Ver passeios do destino
-                  <ArrowUpRight className="size-3.5" />
-                </Link>
-              </Reveal>
+              <p>Explore as atrações da Serra da Ibiapaba por cidade.</p>
             </div>
+            <p className="galeria-passeios-local">Parque Nacional de Ubajara</p>
           </div>
         </section>
-      ))}
+
+        <nav
+          className="container-editorial galeria-passeios-indice"
+          aria-label="Destinos da galeria"
+        >
+          <ul>
+            {CITIES.map((city) => (
+              <li key={city.slug}>
+                <Link to={`/passeios#destino-${city.slug}`}>
+                  {city.name}
+                  <ArrowDown size={17} strokeWidth={1.6} aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="container-editorial galeria-passeios-lista">
+          {CITIES.map((city) => {
+            const foto = FOTOS_DESTINOS[city.slug];
+            const id = `destino-${city.slug}`;
+            const tituloId = `${id}-titulo`;
+
+            return (
+              <section
+                key={city.slug}
+                id={id}
+                aria-labelledby={tituloId}
+                data-bondinho-section
+                data-bondinho="show"
+                data-bondinho-tone="paper"
+                className="galeria-passeios-cidade"
+              >
+                <Reveal y={14} duration={0.6} start="top 94%" className="galeria-passeios-registro">
+                  <figure className="galeria-passeios-foto">
+                    <div className="galeria-passeios-moldura">
+                      <img
+                        src={foto.src}
+                        alt={foto.alt}
+                        width={foto.width}
+                        height={foto.height}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                    <figcaption>{foto.legenda}</figcaption>
+                  </figure>
+                </Reveal>
+
+                <div className="galeria-passeios-ficha">
+                  <p className="galeria-passeios-apelido">{city.nickname}</p>
+                  <h2 id={tituloId} tabIndex={-1}>
+                    {city.name}
+                  </h2>
+                  <p className="galeria-passeios-descricao">{city.intro}</p>
+
+                  <dl className="galeria-passeios-dados">
+                    <div>
+                      <dt>Atrações</dt>
+                      <dd>{city.attractions.length}</dd>
+                    </div>
+                    <div>
+                      <dt>Duração</dt>
+                      <dd>1–3 dias</dd>
+                    </div>
+                  </dl>
+
+                  <Link to={`/passeios/${city.slug}`} className="galeria-passeios-cta">
+                    <span>Ver passeios em {city.name}</span>
+                    <ArrowUpRight size={17} strokeWidth={1.7} aria-hidden="true" />
+                  </Link>
+                </div>
+              </section>
+            );
+          })}
+        </div>
+      </div>
     </PageShell>
   );
 }
