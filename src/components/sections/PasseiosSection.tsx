@@ -19,7 +19,7 @@ export function PasseiosSection() {
               Conheça a Ibiapaba com guias locais. Além do bondinho e das cachoeiras de Ubajara, há
               visitas à Viçosa histórica e às fazendas de flores de São Benedito.
             </p>
-            <Link to="/passeios#passeios-guiados" className="passeios-cta">
+            <Link to="/passeios" className="passeios-cta">
               Ver todos os passeios
               <ArrowRight aria-hidden="true" size={18} strokeWidth={1.5} />
             </Link>

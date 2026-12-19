@@ -4,7 +4,7 @@ import { Reveal } from "@/animations";
 import paisagem from "@/assets/parceiros/serra-de-tiangua.jpg";
 import { Button } from "@/components/ui/button";
 import { ROTEIROS_PRONTOS, type RoteiroPronto } from "@/data/roteiros-prontos";
-import { getTourWhatsAppLink } from "@/data/tours";
+import { getTourWhatsAppLink } from "@/data/site";
 import "@/styles/roteiros-prontos.css";
 
 function ReservaRoteiroLink({ title, compact = false }: { title: string; compact?: boolean }) {

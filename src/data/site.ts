@@ -14,6 +14,11 @@ export const WHATSAPP_LINK = `https://wa.me/${SITE.whatsapp}?text=${encodeURICom
   "Olá! Quero saber mais sobre os roteiros do Passaport Ibiapaba.",
 )}`;
 
+export function getTourWhatsAppLink(tourTitle: string) {
+  const text = `Olá! Quero consultar disponibilidade e detalhes do passeio "${tourTitle}" com o Passaport Ibiapaba.`;
+  return `${WHATSAPP_LINK.split("?")[0]}?text=${encodeURIComponent(text)}`;
+}
+
 export type City = {
   slug: "ubajara" | "tiangua" | "vicosa" | "sao-benedito";
   name: string;
