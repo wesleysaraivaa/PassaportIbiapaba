@@ -1,6 +1,6 @@
 import { ArrowUpRight, Compass, HeartHandshake, ShieldCheck, Users } from "lucide-react";
 import { Reveal } from "@/animations";
-import trilha from "@/assets/diferenciais/trilha-pinguruta.jpg";
+import bicaDoIpu from "@/assets/passeios/bicaDoIpu/bica_do_ipu.webp";
 import { ABOUT_IMAGE, WHATSAPP_LINK } from "@/data/site";
 import "@/styles/diferenciais.css";
 
@@ -69,10 +69,10 @@ export function DiferenciaisSection() {
           <Reveal y={16} duration={0.55} className="diferenciais-experiencia">
             <figure className="diferenciais-retrato">
               <img
-                src={trilha}
-                alt="Grupo de visitantes junto ao riacho, entre as pedras e a mata"
-                width={733}
-                height={715}
+                src={bicaDoIpu}
+                alt="Visitante sobre uma rocha com vista para o vale e o paredão da serra"
+                width={3024}
+                height={4032}
                 loading="lazy"
                 decoding="async"
                 className="diferenciais-foto"
@@ -86,7 +86,7 @@ export function DiferenciaisSection() {
                 decoding="async"
                 className="diferenciais-passaporte"
               />
-              <figcaption>Trilha da Pinguruta, Ubajara</figcaption>
+              <figcaption>Bica do Ipu</figcaption>
             </figure>
             <blockquote className="diferenciais-missao">
               <p>
