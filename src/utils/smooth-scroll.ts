@@ -1,4 +1,4 @@
-function getScrollOffset() {
+export function getScrollOffset() {
   // Lê a altura real do cabeçalho para adaptar o deslocamento dinamicamente.
   const header = document.querySelector("header.fixed");
   const headerHeight = header ? header.getBoundingClientRect().height : 64;

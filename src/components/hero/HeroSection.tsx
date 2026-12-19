@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrowDown, MessageCircle } from "lucide-react";
 import { gsap } from "gsap";
 import { WHATSAPP_LINK } from "@/data/site";
@@ -33,8 +33,24 @@ const suave = (a: number, b: number, v: number) => {
 export function HeroSection() {
   const heroRef = useRef<HTMLElement>(null);
   const palcoRef = useRef<HTMLDivElement>(null);
+  const chamadaRef = useRef<HTMLDivElement>(null);
   const [mounted, setMounted] = useState(false);
   const [horaTexto, setHoraTexto] = useState("10:40");
+
+  useLayoutEffect(() => {
+    const hero = heroRef.current;
+    const chamada = chamadaRef.current;
+    if (!hero || !chamada) return;
+
+    const medirChamada = () => {
+      hero.style.setProperty("--altura-chamada", `${chamada.offsetHeight}px`);
+    };
+
+    medirChamada();
+    const observer = new ResizeObserver(medirChamada);
+    observer.observe(chamada);
+    return () => observer.disconnect();
+  }, []);
 
   // Relógio vivo no HUD
   useEffect(() => {
@@ -220,7 +236,8 @@ export function HeroSection() {
 
     const ilhaElemento = palco.querySelector<HTMLElement>(".ilha");
     const muro = palco.querySelector<HTMLElement>('[data-camada="muro"]');
-    const texto = palco.querySelector<HTMLElement>(".texto");
+    const textos = hero.querySelectorAll<HTMLElement>(".texto");
+    const chamada = chamadaRef.current;
     const huds = palco.querySelectorAll<HTMLElement>(".hud");
     const veu = palco.querySelector<HTMLElement>(".veu");
     const sombra = palco.querySelector<HTMLElement>(".sombra");
@@ -292,11 +309,13 @@ export function HeroSection() {
         muro.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0)`;
       }
 
-      if (texto) {
-        const tOpac = 1 - suave(SAIDA.texto[0], SAIDA.texto[1], prog);
+      const tOpac = 1 - suave(SAIDA.texto[0], SAIDA.texto[1], prog);
+      const deslocamentoTexto = (-prog * SAIDA.textoSobe * H).toFixed(1);
+      textos.forEach((texto) => {
         texto.style.opacity = tOpac.toFixed(3);
-        texto.style.transform = `translate3d(0, ${(-prog * SAIDA.textoSobe * H).toFixed(1)}px, 0)`;
-      }
+        texto.style.transform = `translate3d(0, ${deslocamentoTexto}px, 0)`;
+      });
+      if (chamada) chamada.inert = tOpac <= 0.01;
 
       huds.forEach((h) => {
         h.style.opacity = (1 - suave(SAIDA.hud[0], SAIDA.hud[1], prog)).toFixed(3);
@@ -911,15 +930,23 @@ export function HeroSection() {
                 </span>
               </span>
             </h1>
+          </div>
 
-            <div className="chamada">
+          <div className="dica">[ role para descer a serra ]</div>
+        </div>
+
+        <div className="chamada-camada">
+          <div className="texto texto--chamada">
+            <div className="chamada" ref={chamadaRef}>
               <p className="chamada__texto">
                 <span className="linha">
                   <span>Roteiros guiados por quem</span>
-                </span>
+                </span>{" "}
                 <span className="linha">
-                  <span>nasceu em Ubajara. Cachoeiras,</span>
-                </span>
+                  <span>
+                    <strong>nasceu em Ubajara.</strong> Cachoeiras,
+                  </span>
+                </span>{" "}
                 <span className="linha">
                   <span>mirantes e a serra no seu ritmo.</span>
                 </span>
@@ -929,7 +956,7 @@ export function HeroSection() {
                 <a
                   href="#passeios"
                   onClick={handleVerPasseios}
-                  className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-forest-mat hover:bg-forest-deep text-white font-mono text-[0.8rem] uppercase tracking-widest font-semibold transition-all duration-300 ring-1 ring-white/30 shadow-[0_10px_30px_-6px_rgba(0,0,0,0.65)] focus-visible:outline-2 focus-visible:outline-white"
+                  className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-forest-mat hover:bg-forest-deep transition-all duration-300 ring-1 ring-white/30 shadow-[0_10px_30px_-6px_rgba(0,0,0,0.65)] focus-visible:outline-2 focus-visible:outline-white"
                 >
                   <span>Ver passeios</span>
                   <ArrowDown className="size-4" />
@@ -939,7 +966,7 @@ export function HeroSection() {
                   href={WHATSAPP_LINK}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-7 py-4 rounded-full bg-[#14233a]/95 hover:bg-[#14233a] border border-white/35 hover:border-white/55 text-white font-mono text-[0.8rem] uppercase tracking-wider backdrop-blur-md transition-all duration-300 shadow-[0_10px_30px_-8px_rgba(0,0,0,0.55)]"
+                  className="inline-flex items-center gap-2 px-7 py-4 rounded-full bg-[#14233a]/95 hover:bg-[#14233a] border border-white/35 hover:border-white/55 backdrop-blur-md transition-all duration-300 shadow-[0_10px_30px_-8px_rgba(0,0,0,0.55)]"
                 >
                   <MessageCircle className="size-4 text-fog" />
                   <span>WhatsApp</span>
@@ -947,8 +974,6 @@ export function HeroSection() {
               </div>
             </div>
           </div>
-
-          <div className="dica">[ role para descer a serra ]</div>
         </div>
       </header>
     </>

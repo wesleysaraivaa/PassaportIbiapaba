@@ -37,14 +37,13 @@
 
   --t-marca: min(12.5vw, 22svh);
   --t-titulo: clamp(2rem, 4.4vw, 4.6rem);
-  --t-texto: clamp(1.05rem, 1.5vw, 1.55rem);
+  --t-texto: clamp(1.07rem, 1.68vw, 1.65rem);
   --t-hud: 0.78rem;
   --t-micro: 0.72rem;
 
   --sombra-texto:
-    0 1px 2px color-mix(in srgb, var(--cor-tinta) 48%, transparent),
-    0 3px 16px color-mix(in srgb, var(--cor-tinta) 70%, transparent),
-    0 8px 36px color-mix(in srgb, var(--cor-tinta) 55%, transparent);
+    0 1px 2px color-mix(in srgb, var(--cor-tinta) 72%, transparent),
+    0 2px 5px color-mix(in srgb, var(--cor-tinta) 42%, transparent);
 
   --margem: clamp(16px, 3.5vw, 48px);
 }
@@ -52,7 +51,7 @@
 @media (max-width: 760px) {
   :root {
     --t-marca: 20.5vw;
-    --t-texto: 1.1rem;
+    --t-texto: 1.125rem;
     --t-hud: 0.75rem;
     --t-micro: 0.75rem;
   }
@@ -324,12 +323,28 @@
   position: absolute;
   inset: 0;
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: 1fr min(32vw, 460px);
   align-items: end;
   align-content: end;
   gap: 32px;
   padding: 0 var(--margem) 7.4svh;
   will-change: transform, opacity;
+}
+
+.chamada-camada {
+  position: sticky;
+  z-index: 3;
+  top: 0;
+  height: 100svh;
+  margin-top: -100svh;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.texto--chamada {
+  display: flex;
+  justify-content: flex-end;
+  pointer-events: none;
 }
 
 .marca {
@@ -387,13 +402,27 @@
 }
 
 .chamada__texto {
+  max-width: 100%;
   font-family: var(--grotesca);
   font-size: var(--t-texto);
-  font-weight: 560;
-  line-height: 1.3;
-  letter-spacing: -0.018em;
-  color: var(--cor-papel);
+  font-weight: 620;
+  line-height: 1.32;
+  letter-spacing: -0.012em;
+  color: #f3f5f4;
   text-shadow: var(--sombra-texto);
+}
+
+.chamada__texto strong {
+  font-weight: 680;
+}
+
+.chamada__botoes > a {
+  color: #fff;
+  font-family: var(--grotesca);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
 }
 
 .linha {
@@ -405,7 +434,6 @@
 
 .linha > span {
   display: block;
-  white-space: nowrap;
 }
 
 .dica {
@@ -467,6 +495,12 @@
     padding: 0 var(--margem) max(22px, env(safe-area-inset-bottom));
   }
 
+  .palco .texto {
+    padding-bottom: calc(
+      max(22px, env(safe-area-inset-bottom)) + var(--altura-chamada, 0px) + 18px
+    );
+  }
+
   .marca {
     margin-bottom: -0.1em;
   }
@@ -505,7 +539,8 @@
     height: auto;
   }
 
-  .palco {
+  .palco,
+  .chamada-camada {
     position: relative;
   }
 

@@ -1,7 +1,35 @@
+import { useLayoutEffect, useState } from "react";
 import { MessageCircle } from "lucide-react";
+import { useLocation } from "react-router-dom";
 import { WHATSAPP_LINK } from "@/data/site";
+import { getScrollOffset } from "@/utils/smooth-scroll";
 
 export function WhatsAppFloat() {
+  const inicio = useLocation().pathname === "/";
+  const [depoisDaHero, setDepoisDaHero] = useState(false);
+
+  useLayoutEffect(() => {
+    if (!inicio) return;
+
+    const expedicoes = document.getElementById("expedicoes");
+    if (!expedicoes) return;
+
+    const atualizar = () => {
+      setDepoisDaHero(expedicoes.getBoundingClientRect().top <= getScrollOffset() + 1);
+    };
+
+    atualizar();
+    window.addEventListener("scroll", atualizar, { passive: true });
+    window.addEventListener("resize", atualizar);
+
+    return () => {
+      window.removeEventListener("scroll", atualizar);
+      window.removeEventListener("resize", atualizar);
+    };
+  }, [inicio]);
+
+  if (inicio && !depoisDaHero) return null;
+
   return (
     <a
       href={WHATSAPP_LINK}
