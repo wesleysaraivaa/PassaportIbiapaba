@@ -193,7 +193,6 @@ export function HeroSection() {
     gsap.set('[data-camada="frente"] > .camada__in', { autoAlpha: 0, y: 130 });
     gsap.set(".sombra-in", { autoAlpha: 0 });
     gsap.set(".marca__letra", { yPercent: 115, visibility: "hidden" });
-    gsap.set(".marca__sol", { scale: 0, rotate: -140 });
     gsap.set(".linha > span", { yPercent: 115, visibility: "hidden" });
     gsap.set(".chamada__botoes", { autoAlpha: 0, y: 18 });
     gsap.set(".hud p", { autoAlpha: 0 });
@@ -215,7 +214,6 @@ export function HeroSection() {
       .to(".sombra-in", { autoAlpha: 1, duration: 1.6, ease: "power1.out" }, 0.9)
       .set(".marca__letra", { visibility: "visible" }, 1.15)
       .to(".marca__letra", { yPercent: 0, duration: 1.4, stagger: 0.05 }, 1.15)
-      .to(".marca__sol", { scale: 1, rotate: 0, duration: 1.6 }, 1.55)
       .set(".linha > span", { visibility: "visible" }, 1.4)
       .to(".linha > span", { yPercent: 0, duration: 1.2, stagger: 0.09 }, 1.4)
       .to(".chamada__botoes", { autoAlpha: 1, y: 0, duration: 1.1 }, 1.7)
@@ -837,8 +835,8 @@ export function HeroSection() {
 
           {/* Texto Principal da Hero */}
           <div className="texto">
-            <h1 className="marca">
-              <span className="marca__linha">
+            <h1 className="marca" aria-label="Passaport Ibiapaba">
+              <span className="marca__linha marca__linha--passaport">
                 {"Passaport".split("").map((letra, i) => (
                   <span key={i} className="marca__letra">
                     {letra}
@@ -851,88 +849,9 @@ export function HeroSection() {
                     {letra}
                   </span>
                 ))}
-                <span className="marca__sol" aria-hidden="true">
-                  <svg viewBox="0 0 100 100">
-                    <circle cx="50" cy="50" r="16" />
-                    <line
-                      x1="50"
-                      y1="12"
-                      x2="50"
-                      y2="28"
-                      stroke="currentColor"
-                      strokeWidth="12"
-                      strokeLinecap="round"
-                    />
-                    <line
-                      x1="50"
-                      y1="72"
-                      x2="50"
-                      y2="88"
-                      stroke="currentColor"
-                      strokeWidth="12"
-                      strokeLinecap="round"
-                    />
-                    <line
-                      x1="12"
-                      y1="50"
-                      x2="28"
-                      y2="50"
-                      stroke="currentColor"
-                      strokeWidth="12"
-                      strokeLinecap="round"
-                    />
-                    <line
-                      x1="72"
-                      y1="50"
-                      x2="88"
-                      y2="50"
-                      stroke="currentColor"
-                      strokeWidth="12"
-                      strokeLinecap="round"
-                    />
-                    <line
-                      x1="23"
-                      y1="23"
-                      x2="34"
-                      y2="34"
-                      stroke="currentColor"
-                      strokeWidth="12"
-                      strokeLinecap="round"
-                    />
-                    <line
-                      x1="66"
-                      y1="66"
-                      x2="77"
-                      y2="77"
-                      stroke="currentColor"
-                      strokeWidth="12"
-                      strokeLinecap="round"
-                    />
-                    <line
-                      x1="23"
-                      y1="77"
-                      x2="34"
-                      y2="66"
-                      stroke="currentColor"
-                      strokeWidth="12"
-                      strokeLinecap="round"
-                    />
-                    <line
-                      x1="66"
-                      y1="34"
-                      x2="77"
-                      y2="23"
-                      stroke="currentColor"
-                      strokeWidth="12"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                </span>
               </span>
             </h1>
           </div>
-
-          <div className="dica">[ role para descer a serra ]</div>
         </div>
 
         <div className="chamada-camada">

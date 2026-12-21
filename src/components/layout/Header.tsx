@@ -134,11 +134,17 @@ export function Header() {
     <header
       ref={headerRef}
       className="site-header fixed inset-x-0 top-0 z-50"
+      data-home={pathname === "/"}
       data-scrolled={scrolled}
       data-solid={scrolled || pathname !== "/"}
     >
       <div className="site-header-row">
-        <Link to="/#inicio" onClick={handleHashLinkClick("inicio")} className="site-brand">
+        <Link
+          to="/#inicio"
+          onClick={handleHashLinkClick("inicio")}
+          className="site-brand"
+          aria-label={SITE.name}
+        >
           <img src={logo} alt="" width={860} height={944} className="site-brand-logo" />
           <span className="site-brand-name">
             Passaport <em>Ibiapaba</em>

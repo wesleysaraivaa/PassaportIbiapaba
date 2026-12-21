@@ -301,6 +301,20 @@
   }
 }
 
+@media (max-width: 760px) {
+  .site-header[data-home="true"] .site-header-row {
+    min-height: 3.5rem;
+  }
+
+  .site-header[data-home="true"] .site-brand-logo {
+    height: 2.625rem;
+  }
+
+  .site-header[data-home="true"] :is(.site-brand-name, .site-brand-local) {
+    display: none;
+  }
+}
+
 @media (min-width: 48rem) {
   .site-menu-nav ul {
     display: grid;
