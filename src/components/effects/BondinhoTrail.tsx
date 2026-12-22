@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import {
   motion,
@@ -93,11 +93,12 @@ function BondinhoSvg({ tone, spotlight }: { tone: Tone; spotlight: boolean }) {
 }
 
 export function BondinhoTrail() {
-  const location = useLocation();
+  const { pathname } = useLocation();
   const prefersReducedMotion = useReducedMotion();
+  const enabled = pathname !== "/" && !prefersReducedMotion;
   const containerRef = useRef<HTMLDivElement>(null);
   const pathRef = useRef<SVGPathElement>(null);
-  const [pathLen, setPathLen] = useState(1000);
+  const pathLength = useRef(0);
   const [pos, setPos] = useState({ x: 0, y: 0, angle: 0 });
   const [tone, setTone] = useState<Tone>("paper");
   const [mode, setMode] = useState<Mode>("show");
@@ -110,28 +111,32 @@ export function BondinhoTrail() {
   const cursorY = useMotionValue(0.12);
   const curso = useSpring(cursorY, { stiffness: 80, damping: 22, mass: 0.6 });
 
-  const place = (progress: number, len: number) => {
-    if (!pathRef.current) return;
+  const place = useCallback((progress: number) => {
+    const path = pathRef.current;
+    const length = pathLength.current;
+    if (!path || length === 0) return;
+
     const clamped = Math.min(1, Math.max(0, progress));
-    const dist = clamped * len;
-    const pt = pathRef.current.getPointAtLength(dist);
-    const ahead = pathRef.current.getPointAtLength(Math.min(len, dist + 2));
+    const dist = clamped * length;
+    const pt = path.getPointAtLength(dist);
+    const ahead = path.getPointAtLength(Math.min(length, dist + 2));
     const angle = (Math.atan2(ahead.y - pt.y, ahead.x - pt.x) * 180) / Math.PI - 90;
     setPos({ x: pt.x, y: pt.y, angle });
-  };
+  }, []);
 
-  // Mede o comprimento do trajeto no início e no redimensionamento
-  useEffect(() => {
+  // Mede o cabo quando o SVG entra no DOM e ao redimensionar a janela.
+  useLayoutEffect(() => {
+    if (!enabled) return;
+
     const measure = () => {
       if (!pathRef.current) return;
-      const len = pathRef.current.getTotalLength();
-      setPathLen(len);
-      place(curso.get(), len);
+      pathLength.current = pathRef.current.getTotalLength();
+      place(curso.get());
     };
     measure();
     window.addEventListener("resize", measure);
     return () => window.removeEventListener("resize", measure);
-  }, [curso]);
+  }, [curso, enabled, place]);
 
   // Onde estiver o mouse, a cabine desliza pelo cabo até essa altura
   useEffect(() => {
@@ -144,11 +149,11 @@ export function BondinhoTrail() {
   }, [cursorY]);
 
   // Posiciona a cabine conforme o cursor sobe e desce
-  useMotionValueEvent(curso, "change", (v) => place(v, pathLen));
+  useMotionValueEvent(curso, "change", place);
 
   // Balanço contínuo sutil
   useEffect(() => {
-    if (prefersReducedMotion) return;
+    if (!enabled) return;
     let raf = 0;
     const start = performance.now();
     const loop = (t: number) => {
@@ -158,10 +163,14 @@ export function BondinhoTrail() {
     };
     raf = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf);
-  }, [prefersReducedMotion]);
+  }, [enabled]);
 
   // Observa as seções para definir o modo e tom do bondinho
   useEffect(() => {
+    if (!enabled) return;
+
+    setMode("show");
+    setTone("paper");
     const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-bondinho-section]"));
     if (!sections.length) return;
 
@@ -181,9 +190,9 @@ export function BondinhoTrail() {
     );
     sections.forEach((s) => obs.observe(s));
     return () => obs.disconnect();
-  }, []);
+  }, [enabled, pathname]);
 
-  if (location.pathname === "/" || prefersReducedMotion) return null;
+  if (!enabled) return null;
 
   // Oculta em telas pequenas — muito poluído no celular
   const visible = mode !== "hide";
