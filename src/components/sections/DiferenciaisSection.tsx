@@ -1,6 +1,6 @@
 import { ArrowUpRight, Compass, HeartHandshake, ShieldCheck, Users } from "lucide-react";
 import { Reveal } from "@/animations";
-import bicaDoIpu from "@/assets/passeios/bicaDoIpu/bica_do_ipu.webp";
+import bicaDoIpu from "@/assets/passeios/ipu/bica_do_ipu/bica_do_ipu-ce.webp";
 import { ABOUT_IMAGE, WHATSAPP_LINK } from "@/data/site";
 import "@/styles/diferenciais.css";
 
@@ -34,7 +34,7 @@ const STEPS = [
   {
     title: "Escolha seus passeios",
     description:
-      "Confira as opções em Ubajara, Tianguá, Viçosa e São Benedito de acordo com os dias da sua viagem.",
+      "Compare as atrações de cada cidade e monte um roteiro para os dias da sua viagem.",
   },
   {
     title: "Fale no WhatsApp",

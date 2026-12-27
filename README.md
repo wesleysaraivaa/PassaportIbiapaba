@@ -1,6 +1,6 @@
 # Passaport Ibiapaba
 
-Site de turismo da Serra da Ibiapaba (Ubajara, Tianguá, Viçosa e São Benedito).
+Site de turismo da Serra da Ibiapaba com passeios em Ubajara, Tianguá, Viçosa do Ceará, São Benedito, Ipu e Cocal (PI).
 
 ## Stack
 

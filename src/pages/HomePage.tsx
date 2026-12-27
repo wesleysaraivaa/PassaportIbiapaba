@@ -17,7 +17,7 @@ export function HomePage() {
       .querySelector('meta[name="description"]')
       ?.setAttribute(
         "content",
-        "Conheça a Serra da Ibiapaba com guias nativos de Ubajara. Passeios pelo Parque Nacional, Gruta de Ubajara, cachoeiras, mirantes e as quatro cidades serranas.",
+        "Conheça a Serra da Ibiapaba com guias nativos de Ubajara. Explore a gruta, os mirantes de Tianguá, a Bica do Ipu e as águas de Cocal, no Piauí.",
       );
   }, []);
 

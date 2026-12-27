@@ -307,6 +307,11 @@
   padding: clamp(1.35rem, 2.3vw, 2.1rem);
 }
 
+.cidade-atracao-ficha:only-child {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
 .cidade-atracao-ficha h2 {
   margin-top: 0.55rem;
   font-size: clamp(1.88rem, 3.35vw, 3rem);
@@ -400,7 +405,7 @@
   position: absolute;
   inset: auto 0.5rem 0.38rem;
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: 2.75rem minmax(0, 1fr) 2.75rem;
   align-items: center;
   gap: 0.25rem;
   pointer-events: none;
@@ -417,10 +422,12 @@
 .cidade-slider-paginacao {
   display: flex;
   grid-column: 2;
+  justify-content: center;
 }
 
 .cidade-slider-paginacao button {
   display: grid;
+  min-width: 0;
   width: clamp(1.55rem, 3vw, 1.85rem);
   height: 2.75rem;
   place-items: center;

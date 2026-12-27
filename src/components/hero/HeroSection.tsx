@@ -607,7 +607,7 @@ export function HeroSection() {
                 <div className="ilha__flutua">
                   <img
                     className="ilha__img"
-                    src="/img/bondinho-ubajara.png"
+                    src="/img/bondinho-ubajara.webp"
                     alt="Cabine amarela real do teleférico de Ubajara suspensa no céu sobre as nuvens da serra"
                     width="574"
                     height="1024"

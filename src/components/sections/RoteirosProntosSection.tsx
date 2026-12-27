@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Check, Clock, MapPin, MessageCircle, X } from "lucide-react";
 import { Reveal } from "@/animations";
-import paisagem from "@/assets/parceiros/serra-de-tiangua.jpg";
+import paisagem from "@/assets/parceiros/serra-de-tiangua.webp";
 import { Button } from "@/components/ui/button";
 import { ROTEIROS_PRONTOS, type RoteiroPronto } from "@/data/roteiros-prontos";
 import { getTourWhatsAppLink } from "@/data/site";

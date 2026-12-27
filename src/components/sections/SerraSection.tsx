@@ -32,7 +32,7 @@ export function SerraSection() {
       <div className="container-editorial">
         <header className="serra-intro">
           <h2 id="serra-titulo" className="serra-titulo">
-            Uma serra, <em>quatro paisagens</em>
+            Uma serra, <em>muitas paisagens</em>
           </h2>
           <p>Passe o cursor ou toque nas cidades destacadas para explorar os passeios.</p>
         </header>

@@ -17,7 +17,7 @@
   background:
     linear-gradient(0deg, var(--depoimentos-floresta) 4%, transparent 64%),
     linear-gradient(103deg, var(--depoimentos-floresta) 26%, #142e257d 70%, #142e25b3),
-    url("/img/1parqueNacional.jpeg") center 49% / cover;
+    url("../assets/passeios/tiangua/lapa_ecoturismo/lapa_ecoturismo (10).webp") center 49% / cover;
   opacity: 0.48;
   content: "";
 }

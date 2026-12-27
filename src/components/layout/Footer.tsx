@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Instagram, Mail, MessageCircle, ArrowUpRight } from "lucide-react";
-import logo from "@/assets/logo_passaport_ibiapaba.png";
+import logo from "@/assets/logo_passaport_ibiapaba.webp";
 import { SITE, WHATSAPP_LINK, CITIES } from "@/data/site";
 import { handleHashLinkClick, smoothScrollToHash } from "@/utils/smooth-scroll";
 
@@ -111,9 +111,7 @@ export function Footer() {
           </div>
 
           <div className="lg:col-span-3 space-y-4">
-            <p className="font-mono text-[10px] tracking-widest uppercase text-fog/70">
-              Destinos na Serra
-            </p>
+            <p className="font-mono text-[10px] tracking-widest uppercase text-fog/70">Destinos</p>
             <ul className="space-y-2.5 text-sm text-white/75">
               {CITIES.map((c) => (
                 <li key={c.slug}>

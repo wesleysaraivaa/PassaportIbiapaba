@@ -1,5 +1,6 @@
-import cachoeira from "@/assets/diferenciais/trilha-pinguruta.jpg";
-import flores from "@/assets/passeios/rota-das-flores.jpg";
+import cachoeira from "@/assets/diferenciais/trilha-pinguruta.webp";
+import flores from "@/assets/passeios/sao_benedito/rota_das_flores/rota-das-flores.webp";
+import bondinho from "@/assets/passeios/ubajara/parque_nacional/Bondinho_Parque_Nacional_Ubajara-CE (1).webp";
 
 /** Exemplos de depoimentos — substituir por relatos reais. */
 export const TESTIMONIALS = [
@@ -7,7 +8,7 @@ export const TESTIMONIALS = [
     name: "Mariana S.",
     from: "Fortaleza, CE",
     text: "Roteiro impecável! O bondinho e a gruta foram de tirar o fôlego, e o guia conhece cada canto da serra.",
-    image: "/img/1parqueNacional.jpeg",
+    image: bondinho,
     imageLabel: "Parque Nacional de Ubajara",
   },
   {

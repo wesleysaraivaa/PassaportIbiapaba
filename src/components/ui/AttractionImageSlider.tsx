@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useInView, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
-import { GRUTA_UBAJARA_IMAGE } from "@/data/site";
 
 interface AttractionImageSliderProps {
   images: string[];
@@ -13,23 +12,31 @@ export function AttractionImageSlider({ images, alt }: AttractionImageSliderProp
   const isInView = useInView(sliderRef, { amount: 0.4 });
   const reducedMotion = useReducedMotion();
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [requestedIndex, setRequestedIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
-  const [failedImages, setFailedImages] = useState<Set<string>>(() => new Set());
-  const slides = images.length ? images : [GRUTA_UBAJARA_IMAGE];
-  const total = slides.length;
-  const isPlaying = total > 1 && isInView && !reducedMotion && !isHovered && !isPaused;
+  const [status, setStatus] = useState<Record<string, "loaded" | "failed">>({});
+  const total = images.length;
+  const nextIndex = (currentIndex + 1) % total;
+  const previousIndex = (currentIndex - 1 + total) % total;
+  const requestedStatus = status[images[requestedIndex]];
+  const isPlaying =
+    total > 1 && isInView && !reducedMotion && !isHovered && !isPaused && !!requestedStatus;
+
+  useEffect(() => {
+    if (requestedStatus) setCurrentIndex(requestedIndex);
+  }, [requestedIndex, requestedStatus]);
 
   useEffect(() => {
     if (!isPlaying) return;
 
-    const timer = window.setInterval(() => setCurrentIndex((index) => (index + 1) % total), 3500);
-    return () => window.clearInterval(timer);
-  }, [isPlaying, total]);
+    const timer = window.setTimeout(() => setRequestedIndex(nextIndex), 3500);
+    return () => window.clearTimeout(timer);
+  }, [isPlaying, nextIndex]);
 
   function moveSlide(step: number) {
     setIsPaused(true);
-    setCurrentIndex((index) => (index + step + total) % total);
+    setRequestedIndex((index) => (index + step + total) % total);
   }
 
   return (
@@ -51,21 +58,32 @@ export function AttractionImageSlider({ images, alt }: AttractionImageSliderProp
         }
       }}
     >
-      {slides.map((src, i) => (
-        <div className="cidade-slider-slide" key={i} aria-hidden={i !== currentIndex}>
-          {failedImages.has(src) ? (
-            <span className="cidade-slider-indisponivel">Foto indisponível</span>
-          ) : (
-            <img
-              src={src}
-              alt={`${alt} — foto ${i + 1}`}
-              loading="lazy"
-              decoding="async"
-              onError={() => setFailedImages((failed) => new Set(failed).add(src))}
-            />
-          )}
-        </div>
-      ))}
+      {images.map((src, i) => {
+        const neighbor = isInView && (i === previousIndex || i === nextIndex);
+        const shouldLoad = i === requestedIndex || i === currentIndex || status[src] || neighbor;
+
+        return (
+          <div
+            className="cidade-slider-slide"
+            key={src}
+            aria-hidden={i !== currentIndex}
+            hidden={!shouldLoad}
+          >
+            {status[src] === "failed" ? (
+              <span className="cidade-slider-indisponivel">Foto indisponível</span>
+            ) : (
+              <img
+                src={src}
+                alt={`${alt} — foto ${i + 1}`}
+                loading="lazy"
+                decoding="async"
+                onLoad={() => setStatus((current) => ({ ...current, [src]: "loaded" }))}
+                onError={() => setStatus((current) => ({ ...current, [src]: "failed" }))}
+              />
+            )}
+          </div>
+        );
+      })}
 
       {total > 1 && (
         <>
@@ -103,15 +121,15 @@ export function AttractionImageSlider({ images, alt }: AttractionImageSliderProp
               </button>
             )}
             <div className="cidade-slider-paginacao">
-              {slides.map((_, i) => (
+              {images.map((src, i) => (
                 <button
-                  key={i}
+                  key={src}
                   type="button"
                   aria-label={`Ver foto ${i + 1}`}
                   aria-pressed={i === currentIndex}
                   onClick={() => {
                     setIsPaused(true);
-                    setCurrentIndex(i);
+                    setRequestedIndex(i);
                   }}
                 />
               ))}

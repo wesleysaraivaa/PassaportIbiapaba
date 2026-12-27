@@ -252,6 +252,35 @@
   font-weight: 600;
 }
 
+.galeria-passeios-atracoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.7rem 1.1rem;
+  margin-bottom: 1.35rem;
+  font-size: 0.89rem;
+  line-height: 1.35;
+}
+
+.galeria-passeios-atracoes a {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 3rem;
+  color: var(--forest-mat);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.galeria-passeios-atracoes img {
+  flex-shrink: 0;
+  width: clamp(3.5rem, 5vw, 4.5rem);
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 2px solid var(--galeria-papel);
+  box-shadow: 0 2px 5px #233b3233;
+}
+
 .galeria-passeios-cta {
   display: inline-flex;
   min-height: 2.75rem;
@@ -278,7 +307,7 @@
 
 @media (min-width: 44rem) {
   .galeria-passeios-indice ul {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -328,6 +357,16 @@
 
   .galeria-passeios-cidade:nth-child(even) .galeria-passeios-foto figcaption {
     text-align: right;
+  }
+}
+
+@media (min-width: 68rem) {
+  .galeria-passeios-indice ul {
+    grid-template-columns: repeat(6, minmax(max-content, 1fr));
+  }
+
+  .galeria-passeios-indice a {
+    padding-inline: clamp(0.8rem, 1.35vw, 1.4rem);
   }
 }
 

@@ -19,7 +19,7 @@
   background:
     linear-gradient(0deg, var(--parceiros-papel) 4%, transparent 66%),
     linear-gradient(105deg, var(--parceiros-papel) 30%, transparent 100%),
-    url("../assets/parceiros/serra-de-tiangua.jpg") right 44% / cover;
+    url("../assets/parceiros/serra-de-tiangua.webp") right 44% / cover;
   opacity: 0.26;
   content: "";
 }

@@ -1,5 +1,5 @@
 import { MessageCircle, Phone, Mail, Instagram, ArrowUpRight } from "lucide-react";
-import sunset from "@/assets/viajantes-mirante.jpg";
+import sunset from "@/assets/viajantes-mirante.webp";
 import { SITE, WHATSAPP_LINK } from "@/data/site";
 import { smoothScrollToHash } from "@/utils/smooth-scroll";
 import { Parallax, Reveal, SplitHeading } from "@/animations";

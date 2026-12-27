@@ -1,7 +1,7 @@
-import cachoeiras from "@/assets/roteiros/cachoeiras-da-ibiapaba.jpg";
-import engenhos from "@/assets/roteiros/rota-dos-engenhos.jpg";
-import pedal from "@/assets/roteiros/rota-do-pedal.jpg";
-import ubajara from "@/assets/roteiros/ubajara-em-um-dia.jpg";
+import cachoeiras from "@/assets/roteiros/cachoeiras-da-ibiapaba.webp";
+import engenhos from "@/assets/roteiros/rota-dos-engenhos.webp";
+import pedal from "@/assets/roteiros/rota-do-pedal.webp";
+import ubajara from "@/assets/roteiros/ubajara-em-um-dia.webp";
 
 const transferServices = ["Guia", "Transfer", "Fotos", "Taxas de visitação"];
 

@@ -1,7 +1,7 @@
-import cafe from "@/assets/parceiros/cafe-com-rosas.jpg";
-import licores from "@/assets/parceiros/casa-dos-licores.jpg";
-import sitio from "@/assets/parceiros/sitio-do-bosco.jpg";
-import serra from "@/assets/parceiros/serra-de-tiangua.jpg";
+import cafe from "@/assets/passeios/sao_benedito/cafe_com_rosas/cafe-com-rosas.webp";
+import licores from "@/assets/passeios/vicosa/casa_dos_licores/casa-dos-licores.webp";
+import sitio from "@/assets/parceiros/sitio-do-bosco.webp";
+import serra from "@/assets/parceiros/serra-de-tiangua.webp";
 
 export type Partner = {
   label: string;

@@ -2,8 +2,8 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Reveal } from "@/animations";
 import { GRUTA_UBAJARA_IMAGE } from "@/data/site";
-import paredoes from "@/assets/passeios/paredoes-de-janeiro.jpg";
-import flores from "@/assets/passeios/rota-das-flores.jpg";
+import paredoes from "@/assets/passeios/tiangua/paredoes_de_janeiro/paredoes-de-janeiro.webp";
+import flores from "@/assets/passeios/sao_benedito/rota_das_flores/rota-das-flores.webp";
 import "@/styles/passeios.css";
 
 export function PasseiosSection() {
@@ -16,8 +16,9 @@ export function PasseiosSection() {
           </h2>
           <div>
             <p className="passeios-resumo">
-              Conheça a Ibiapaba com guias locais. Além do bondinho e das cachoeiras de Ubajara, há
-              visitas à Viçosa histórica e às fazendas de flores de São Benedito.
+              Conheça a Ibiapaba com guias locais. Do bondinho de Ubajara à Bica do Ipu, os passeios
+              incluem cachoeiras, mirantes e uma visita ao Olho d’Água das Frecheiras em Cocal, no
+              Piauí.
             </p>
             <Link to="/passeios" className="passeios-cta">
               Ver todos os passeios

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronRight, Menu, MessageCircle, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
-import logo from "@/assets/logo_passaport_ibiapaba.png";
+import logo from "@/assets/logo_passaport_ibiapaba.webp";
 import { SITE, WHATSAPP_LINK } from "@/data/site";
 import { handleHashLinkClick } from "@/utils/smooth-scroll";
 import "@/styles/header.css";

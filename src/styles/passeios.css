@@ -14,7 +14,7 @@
   inset: 0;
   background:
     linear-gradient(100deg, #132d24 20%, #132d24b3 65%, #132d24d9),
-    url("../assets/passeios/paredoes-de-janeiro.jpg") right 42% / cover;
+    url("../assets/passeios/tiangua/paredoes_de_janeiro/paredoes-de-janeiro.webp") right 42% / cover;
   opacity: 0.64;
   content: "";
 }

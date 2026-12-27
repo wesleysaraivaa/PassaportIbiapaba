@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
+import lapa from "@/assets/passeios/tiangua/lapa_ecoturismo/lapa_ecoturismo (10).webp";
 import { PageShell } from "@/components/layout/PageShell";
 import { Parallax, Reveal, SplitHeading } from "@/animations";
 import { CITIES } from "@/data/site";
@@ -15,7 +16,7 @@ export function PasseiosPage() {
       .querySelector('meta[name="description"]')
       ?.setAttribute(
         "content",
-        "Conheça as atrações de Ubajara, Tianguá, Viçosa do Ceará e São Benedito, na Serra da Ibiapaba.",
+        "Conheça os passeios de Ubajara, Tianguá, Viçosa do Ceará, São Benedito, Ipu e Cocal, no Piauí.",
       );
   }, []);
 
@@ -31,7 +32,7 @@ export function PasseiosPage() {
         <section className="galeria-passeios-intro" aria-labelledby="galeria-passeios-titulo">
           <Parallax className="galeria-passeios-paisagem" speed={5} scale={1.06}>
             <img
-              src="/img/1parqueNacional.jpeg"
+              src={lapa}
               alt=""
               width={960}
               height={1280}
@@ -51,9 +52,9 @@ export function PasseiosPage() {
                 <br />
                 <em>Ibiapaba</em>
               </SplitHeading>
-              <p>Explore as atrações da Serra da Ibiapaba por cidade.</p>
+              <p>Explore os passeios da Serra da Ibiapaba e de Cocal, no Piauí, por cidade.</p>
             </div>
-            <p className="galeria-passeios-local">Parque Nacional de Ubajara</p>
+            <p className="galeria-passeios-local">Lapa Ecoturismo, Tianguá</p>
           </div>
         </section>
 
@@ -114,14 +115,38 @@ export function PasseiosPage() {
 
                   <dl className="galeria-passeios-dados">
                     <div>
-                      <dt>Atrações</dt>
+                      <dt>Estado</dt>
+                      <dd>{city.state}</dd>
+                    </div>
+                    <div>
+                      <dt>{city.attractions.length === 1 ? "Atração" : "Atrações"}</dt>
                       <dd>{city.attractions.length}</dd>
                     </div>
                     <div>
                       <dt>Duração</dt>
-                      <dd>1–3 dias</dd>
+                      <dd>{city.duration}</dd>
                     </div>
                   </dl>
+
+                  <ul className="galeria-passeios-atracoes" aria-label={`Atrações em ${city.name}`}>
+                    {city.attractions.map((attraction, index) => (
+                      <li key={attraction.title}>
+                        <Link to={`/passeios/${city.slug}#a-${index}`}>
+                          {attraction.thumbnail && (
+                            <img
+                              src={attraction.thumbnail}
+                              alt=""
+                              width={240}
+                              height={180}
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          )}
+                          <span>{attraction.title}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
 
                   <Link to={`/passeios/${city.slug}`} className="galeria-passeios-cta">
                     <span>Ver passeios em {city.name}</span>

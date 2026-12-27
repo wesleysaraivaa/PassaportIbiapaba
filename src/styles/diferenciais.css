@@ -18,7 +18,7 @@
   background:
     linear-gradient(0deg, var(--diferenciais-papel) 0%, transparent 68%),
     linear-gradient(104deg, var(--diferenciais-papel) 27%, transparent 92%),
-    url("../assets/diferenciais/trilha-pinguruta.jpg") right 27% / cover;
+    url("../assets/diferenciais/trilha-pinguruta.webp") right 27% / cover;
   opacity: 0.25;
   content: "";
 }

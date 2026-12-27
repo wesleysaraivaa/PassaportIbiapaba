@@ -62,9 +62,12 @@ export function CidadePage() {
           image={city.cover}
           meta={[
             { label: "Estado", value: city.state },
-            { label: "Atrações", value: String(city.attractions.length) },
-            { label: "Altitude", value: "~900m" },
-            { label: "Duração", value: "1–3 dias" },
+            {
+              label: city.attractions.length === 1 ? "Atração" : "Atrações",
+              value: String(city.attractions.length),
+            },
+            { label: "Altitude", value: city.altitude },
+            { label: "Duração", value: city.duration },
           ]}
         />
 
@@ -111,12 +114,11 @@ export function CidadePage() {
                 data-bondinho-tone="paper"
                 className="cidade-atracao"
               >
-                <div className="cidade-atracao-foto">
-                  <AttractionImageSlider
-                    images={a.images?.length ? a.images : [a.image]}
-                    alt={a.title}
-                  />
-                </div>
+                {a.images.length > 0 && (
+                  <div className="cidade-atracao-foto">
+                    <AttractionImageSlider images={a.images} alt={a.title} />
+                  </div>
+                )}
                 <div className="cidade-atracao-ficha">
                   <p className="cidade-rotulo">Atração {String(i + 1).padStart(2, "0")}</p>
                   <h2 id={`a-${i}-titulo`}>{a.title}</h2>

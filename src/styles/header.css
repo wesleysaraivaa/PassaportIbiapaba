@@ -262,7 +262,7 @@
   border-radius: 0.62rem;
   background:
     linear-gradient(105deg, #193e37fa 14%, #204439dc 66%, #183a3391),
-    url("/img/1parqueNacional.jpeg") center 49% / cover;
+    url("../assets/passeios/tiangua/lapa_ecoturismo/lapa_ecoturismo (10).webp") center 49% / cover;
   box-shadow: 0 9px 23px #1a3a302e;
   color: var(--nav-paper);
   font-size: 0.75rem;

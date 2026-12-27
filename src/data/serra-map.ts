@@ -9,7 +9,7 @@ type MapRegion = {
   destination?: { slug: City["slug"]; x: number; y: number };
 };
 
-// Contornos traçados a partir do mapa ilustrado em public/img/IMG_1239.JPG.jpeg.
+// Contornos traçados a partir do mapa ilustrado da Serra da Ibiapaba.
 export const SERRA_MAP: {
   bounds: { x: number; y: number; width: number; height: number };
   outline: string;
@@ -97,6 +97,11 @@ export const SERRA_MAP: {
     {
       name: "Ipu",
       label: [680, 926],
+      destination: {
+        slug: "ipu",
+        x: 713,
+        y: 893,
+      },
       shape:
         "M691 875L702 881L714 876L720 880L736 878L742 884L753 884L797 872L795 884L778 888L774 894L774 910L761 917L751 929L751 940L746 943L741 956L742 964L750 974L728 997L730 1011L717 1041L724 1059L710 1054L704 1041L696 1035L689 1021L688 1008L673 987L662 962L656 963L655 971L645 981L639 1001L584 966L582 963L590 954L585 940L595 933L594 919L600 916L599 904L590 901L586 911L571 911L573 895L583 886L581 862L572 845L588 824L620 814L624 801L651 806L645 810L646 821L640 826L645 832L646 844L637 858L638 863L655 867L670 880L679 871Z",
     },
