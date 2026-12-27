@@ -3,6 +3,7 @@ import { Reveal } from "@/animations";
 import bicaDoIpu from "@/assets/passeios/ipu/bica_do_ipu/bica_do_ipu-ce.webp";
 import { ABOUT_IMAGE, WHATSAPP_LINK } from "@/data/site";
 import "@/styles/diferenciais.css";
+import { useSectionImages } from "./useSectionImages";
 
 const DIFFERENTIALS = [
   {
@@ -48,8 +49,12 @@ const STEPS = [
 ];
 
 export function DiferenciaisSection() {
+  const { ref, near } = useSectionImages();
+
   return (
     <section
+      ref={ref}
+      data-fundo={near}
       id="diferenciais"
       aria-labelledby="diferenciais-titulo"
       className="diferenciais scroll-mt-16"

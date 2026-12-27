@@ -1,11 +1,11 @@
 @import "tailwindcss" source(none);
 @source "../../src";
-@import "@fontsource/fraunces/400.css";
-@import "@fontsource/fraunces/400-italic.css";
-@import "@fontsource/fraunces/600.css";
-@import "@fontsource-variable/inter";
-@import "@fontsource/geist-mono/400.css";
-@import "@fontsource/geist-mono/500.css";
+@import "@fontsource/fraunces/latin-400.css";
+@import "@fontsource/fraunces/latin-400-italic.css";
+@import "@fontsource/fraunces/latin-600.css";
+@import "@fontsource-variable/inter/wght.css";
+@import "@fontsource/geist-mono/latin-400.css";
+@import "@fontsource/geist-mono/latin-500.css";
 
 @theme inline {
   --radius-sm: 0px;

@@ -10,7 +10,7 @@
   color: var(--paper);
 }
 
-.depoimentos::before {
+.depoimentos[data-fundo="true"]::before {
   position: absolute;
   z-index: -1;
   inset: 0;

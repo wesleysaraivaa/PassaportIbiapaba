@@ -34,7 +34,13 @@ export function Header() {
         : [];
 
     const onScroll = () => {
-      setScrolled(window.scrollY > 30);
+      const scrollY = window.scrollY;
+      setScrolled(scrollY > 30);
+      if (!scrollY || !sections.length) {
+        setActiveHash(null);
+        return;
+      }
+
       const line = (headerRef.current?.getBoundingClientRect().height ?? 64) + 60;
       let current: string | null = null;
 
@@ -42,7 +48,7 @@ export function Header() {
         if (section.getBoundingClientRect().top <= line) current = section.id;
       }
 
-      if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 8) {
+      if (window.innerHeight + scrollY >= document.body.offsetHeight - 8) {
         current = sections.at(-1)?.id ?? null;
       }
 
@@ -143,9 +149,9 @@ export function Header() {
           to="/#inicio"
           onClick={handleHashLinkClick("inicio")}
           className="site-brand"
-          aria-label={SITE.name}
+          aria-label={`${SITE.name} CE`}
         >
-          <img src={logo} alt="" width={860} height={944} className="site-brand-logo" />
+          <img src={logo} alt="" width={175} height={192} className="site-brand-logo" />
           <span className="site-brand-name">
             Passaport <em>Ibiapaba</em>
           </span>

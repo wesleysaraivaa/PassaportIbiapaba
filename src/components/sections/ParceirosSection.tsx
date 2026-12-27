@@ -4,8 +4,10 @@ import { Reveal } from "@/animations";
 import { PARTNERS } from "@/data/partners";
 import { WHATSAPP_LINK } from "@/data/site";
 import "@/styles/parceiros.css";
+import { useSectionImages } from "./useSectionImages";
 
 export function ParceirosSection() {
+  const { ref, near } = useSectionImages();
   const [active, setActive] = useState(0);
   const partner = PARTNERS[active];
 
@@ -17,6 +19,8 @@ export function ParceirosSection() {
 
   return (
     <section
+      ref={ref}
+      data-fundo={near}
       id="parceiros"
       data-bondinho-section
       data-bondinho="show"

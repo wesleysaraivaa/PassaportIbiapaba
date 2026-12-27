@@ -6,15 +6,8 @@ import {
   type HTMLAttributes,
   type ReactNode,
 } from "react";
-import {
-  DUR,
-  EASE,
-  gsap,
-  prefersReducedMotion,
-  registerGsap,
-  ScrollTrigger,
-  SplitText,
-} from "./presets";
+import { gsap } from "gsap";
+import { DUR, EASE, useScrollPlugins } from "./presets";
 
 type SplitHeadingProps = {
   children: ReactNode;
@@ -43,14 +36,14 @@ export function SplitHeading({
   ...rest
 }: SplitHeadingProps) {
   const ref = useRef<HTMLElement>(null);
+  const plugins = useScrollPlugins(ref);
 
   useLayoutEffect(() => {
     const el = ref.current;
-    if (!el) return;
-    if (prefersReducedMotion()) return;
-    registerGsap();
+    if (!el || !plugins) return;
+    const { ScrollTrigger, SplitText } = plugins;
 
-    let split: SplitText | null = null;
+    let split: InstanceType<typeof SplitText> | null = null;
     let anim: ReturnType<typeof gsap.from> | null = null;
     let st: ReturnType<typeof ScrollTrigger.create> | null = null;
     let revelado = false;
@@ -98,7 +91,7 @@ export function SplitHeading({
       anim?.kill();
       split?.revert();
     };
-  }, [delay, duration, stagger, start]);
+  }, [plugins, delay, duration, stagger, start]);
 
   return (
     <Tag ref={ref} className={className} style={style} {...rest}>

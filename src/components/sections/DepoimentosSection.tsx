@@ -4,8 +4,10 @@ import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { Reveal } from "@/animations";
 import { TESTIMONIALS } from "@/data/testimonials";
 import "@/styles/depoimentos.css";
+import { useSectionImages } from "./useSectionImages";
 
 export function DepoimentosSection() {
+  const { ref, near } = useSectionImages();
   const [active, setActive] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const [isHovered, setIsHovered] = useState(false);
@@ -41,6 +43,8 @@ export function DepoimentosSection() {
 
   return (
     <section
+      ref={ref}
+      data-fundo={near}
       id="depoimentos"
       aria-labelledby="depoimentos-titulo"
       className="depoimentos scroll-mt-16"

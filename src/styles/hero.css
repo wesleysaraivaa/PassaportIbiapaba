@@ -1,6 +1,6 @@
 /* Estilos do Hero Atmosférico (Arquitetura Zênite) */
-@import "@fontsource-variable/archivo/wdth.css";
-@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource-variable/archivo/wght.css";
+@import "@fontsource/ibm-plex-mono/latin-400.css";
 
 @font-face {
   font-family: "Jost";
@@ -246,8 +246,8 @@
 .ilha__ar {
   position: absolute;
   inset: 0;
-  -webkit-mask: var(--ilha-mascara, url(/img/bondinho-ubajara.webp)) center / 100% 100% no-repeat;
-  mask: var(--ilha-mascara, url(/img/bondinho-ubajara.webp)) center / 100% 100% no-repeat;
+  -webkit-mask: url(/img/bondinho-ubajara.webp) center / 100% 100% no-repeat;
+  mask: url(/img/bondinho-ubajara.webp) center / 100% 100% no-repeat;
   background:
     linear-gradient(
       135deg,
@@ -497,7 +497,7 @@
 
   .palco .texto {
     z-index: 7;
-    padding-bottom: calc(var(--recuo-inferior) + var(--altura-chamada, 0px) + 1rem);
+    padding-bottom: calc(var(--recuo-inferior) + var(--altura-chamada, 7.5rem) + 1rem);
   }
 
   .marca {

@@ -2,13 +2,23 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Reveal } from "@/animations";
 import { GRUTA_UBAJARA_IMAGE } from "@/data/site";
+import gruta1600 from "@/assets/expedicoes/gruta-ubajara-1600.avif";
 import paredoes from "@/assets/passeios/tiangua/paredoes_de_janeiro/paredoes-de-janeiro.webp";
 import flores from "@/assets/passeios/sao_benedito/rota_das_flores/rota-das-flores.webp";
 import "@/styles/passeios.css";
+import { useSectionImages } from "./useSectionImages";
 
 export function PasseiosSection() {
+  const { ref, near } = useSectionImages();
+
   return (
-    <section id="passeios" aria-labelledby="passeios-titulo" className="passeios scroll-mt-16">
+    <section
+      ref={ref}
+      data-fundo={near}
+      id="passeios"
+      aria-labelledby="passeios-titulo"
+      className="passeios scroll-mt-16"
+    >
       <div className="container-editorial">
         <div className="passeios-cabecalho">
           <h2 id="passeios-titulo" className="passeios-titulo">
@@ -44,14 +54,17 @@ export function PasseiosSection() {
           </figure>
 
           <figure className="passeios-foto passeios-foto--gruta">
-            <img
-              src={GRUTA_UBAJARA_IMAGE}
-              alt="Formações rochosas iluminadas no interior da Gruta de Ubajara"
-              width={2560}
-              height={1707}
-              loading="lazy"
-              decoding="async"
-            />
+            <picture>
+              <source type="image/avif" srcSet={gruta1600} />
+              <img
+                src={GRUTA_UBAJARA_IMAGE}
+                alt="Formações rochosas iluminadas no interior da Gruta de Ubajara"
+                width={2560}
+                height={1707}
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
             <figcaption>
               <span>Ubajara</span>
               <strong>Gruta e bondinho</strong>

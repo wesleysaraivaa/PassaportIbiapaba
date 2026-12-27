@@ -15,6 +15,8 @@ export function CtaFinalSection() {
         <img
           src={sunset}
           alt="Pôr do sol na Serra da Ibiapaba"
+          width={1024}
+          height={1280}
           className="h-full w-full object-cover brightness-[0.35] saturate-[1.1]"
           loading="lazy"
         />

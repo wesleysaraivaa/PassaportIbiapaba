@@ -10,7 +10,7 @@ export type RoteiroPronto = {
   title: string;
   location: string;
   schedule: string;
-  image: string;
+  image: { src: string; width: number; height: number };
   imagePosition: string;
   imageScale?: number;
   summary: string;
@@ -24,7 +24,7 @@ export const ROTEIROS_PRONTOS: RoteiroPronto[] = [
     title: "Ubajara em um dia",
     location: "Ubajara",
     schedule: "Das 9h às 16h",
-    image: ubajara,
+    image: { src: ubajara, width: 910, height: 1600 },
     imagePosition: "center 29%",
     summary: "Bondinho, gruta, cachoeira e mirantes em um roteiro com saída de Ubajara.",
     stops: [
@@ -49,7 +49,7 @@ export const ROTEIROS_PRONTOS: RoteiroPronto[] = [
     title: "Rota dos Engenhos",
     location: "Viçosa do Ceará",
     schedule: "Das 9h às 17h",
-    image: engenhos,
+    image: { src: engenhos, width: 900, height: 1600 },
     imagePosition: "center 29.5%",
     imageScale: 1.08,
     summary: "Conheça as tradições dos engenhos e as cachaças produzidas na região de Viçosa.",
@@ -74,7 +74,7 @@ export const ROTEIROS_PRONTOS: RoteiroPronto[] = [
     title: "Cachoeiras da Ibiapaba",
     location: "Ubajara",
     schedule: "Horário a combinar",
-    image: cachoeiras,
+    image: { src: cachoeiras, width: 900, height: 1600 },
     imagePosition: "center 29%",
     summary: "Um percurso pela Pinguruta e pelas quedas d’água da trilha da Cachoeira do Frade.",
     stops: [
@@ -98,7 +98,7 @@ export const ROTEIROS_PRONTOS: RoteiroPronto[] = [
     title: "Rota do Pedal",
     location: "Serra da Ibiapaba",
     schedule: "Horário a combinar",
-    image: pedal,
+    image: { src: pedal, width: 900, height: 1600 },
     imagePosition: "center 34%",
     imageScale: 1.15,
     summary: "Pedale pelas trilhas da serra com guia, com passagem por mirantes e cachoeiras.",

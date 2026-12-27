@@ -260,13 +260,16 @@
   padding: 0.85rem 0.95rem;
   border: 1px solid #2a4a4070;
   border-radius: 0.62rem;
-  background:
-    linear-gradient(105deg, #193e37fa 14%, #204439dc 66%, #183a3391),
-    url("../assets/passeios/tiangua/lapa_ecoturismo/lapa_ecoturismo (10).webp") center 49% / cover;
   box-shadow: 0 9px 23px #1a3a302e;
   color: var(--nav-paper);
   font-size: 0.75rem;
   line-height: 1.5;
+}
+
+.site-menu[open] .site-menu-contact {
+  background:
+    linear-gradient(105deg, #193e37fa 14%, #204439dc 66%, #183a3391),
+    url("../assets/passeios/tiangua/lapa_ecoturismo/lapa_ecoturismo (10).webp") center 49% / cover;
 }
 
 .site-menu-contact .site-nav-contact {

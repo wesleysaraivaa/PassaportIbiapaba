@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, type HTMLAttributes, type ReactNode } from "react";
-import { DUR, EASE, gsap, prefersReducedMotion, registerGsap, ScrollTrigger } from "./presets";
+import { gsap } from "gsap";
+import { DUR, EASE, useScrollPlugins } from "./presets";
 
 type Variante = "up" | "fade" | "scale" | "mask";
 
@@ -31,12 +32,12 @@ export function Reveal({
   ...rest
 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const plugins = useScrollPlugins(ref);
 
   useLayoutEffect(() => {
     const el = ref.current;
-    if (!el) return;
-    if (prefersReducedMotion()) return;
-    registerGsap();
+    if (!el || !plugins) return;
+    const { ScrollTrigger } = plugins;
 
     const filhos = stagger ? Array.from(el.children) : null;
     const alvos = filhos && filhos.length > 0 ? filhos : el;
@@ -86,7 +87,7 @@ export function Reveal({
       st.kill();
       tween.kill();
     };
-  }, [variante, delay, duration, y, stagger, start]);
+  }, [plugins, variante, delay, duration, y, stagger, start]);
 
   return (
     <div ref={ref} className={className} {...rest}>

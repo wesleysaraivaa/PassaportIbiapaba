@@ -10,7 +10,7 @@
   color: var(--petrol);
 }
 
-.diferenciais::before {
+.diferenciais[data-fundo="true"]::before {
   position: absolute;
   z-index: -1;
   inset: 0 0 auto;

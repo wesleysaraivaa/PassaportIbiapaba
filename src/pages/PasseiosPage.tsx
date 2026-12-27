@@ -4,7 +4,7 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import lapa from "@/assets/passeios/tiangua/lapa_ecoturismo/lapa_ecoturismo (10).webp";
 import { PageShell } from "@/components/layout/PageShell";
 import { Parallax, Reveal, SplitHeading } from "@/animations";
-import { CITIES } from "@/data/site";
+import { CITIES_WITH_PHOTOS } from "@/data/attraction-photos";
 import "@/styles/galeria-passeios.css";
 
 export function PasseiosPage() {
@@ -63,7 +63,7 @@ export function PasseiosPage() {
           aria-label="Destinos da galeria"
         >
           <ul>
-            {CITIES.map((city) => (
+            {CITIES_WITH_PHOTOS.map((city) => (
               <li key={city.slug}>
                 <Link to={`/passeios#destino-${city.slug}`}>
                   {city.name}
@@ -75,7 +75,7 @@ export function PasseiosPage() {
         </nav>
 
         <div className="container-editorial galeria-passeios-lista">
-          {CITIES.map((city) => {
+          {CITIES_WITH_PHOTOS.map((city) => {
             const foto = city.cover;
             const id = `destino-${city.slug}`;
             const tituloId = `${id}-titulo`;

@@ -11,7 +11,7 @@ export function Footer() {
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-8 pb-16 border-b border-white/15">
           <div className="lg:col-span-5 space-y-6">
             <Link to="/" className="inline-flex items-center gap-2.5">
-              <img src={logo} alt="" width={860} height={944} className="h-16 w-auto shrink-0" />
+              <img src={logo} alt="" width={175} height={192} className="h-16 w-auto shrink-0" />
               <span className="font-serif text-xl tracking-tight text-white sm:text-2xl">
                 Passaport <span className="italic font-light">Ibiapaba</span>
               </span>
@@ -120,7 +120,7 @@ export function Footer() {
                     className="hover:text-fog transition-colors flex items-center justify-between"
                   >
                     <span>{c.name}</span>
-                    <span className="font-mono text-[10px] text-white/40 uppercase">
+                    <span className="font-mono text-[10px] text-white/60 uppercase">
                       {c.nickname}
                     </span>
                   </Link>

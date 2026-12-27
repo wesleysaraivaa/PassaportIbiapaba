@@ -1,12 +1,21 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useParams } from "react-router-dom";
-import { BondinhoTrail } from "@/components/effects/BondinhoTrail";
 import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
-import { CidadePage } from "@/pages/CidadePage";
 import { HomePage } from "@/pages/HomePage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
-import { PasseiosPage } from "@/pages/PasseiosPage";
 import { scrollToHash } from "@/utils/smooth-scroll";
+
+const PasseiosPage = lazy(() =>
+  import("@/pages/PasseiosPage").then(({ PasseiosPage }) => ({ default: PasseiosPage })),
+);
+const CidadePage = lazy(() =>
+  import("@/pages/CidadePage").then(({ CidadePage }) => ({ default: CidadePage })),
+);
+const BondinhoTrail = lazy(() =>
+  import("@/components/effects/BondinhoTrail").then(({ BondinhoTrail }) => ({
+    default: BondinhoTrail,
+  })),
+);
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -34,11 +43,12 @@ function RedirecionarPasseios() {
   return <Navigate to={{ pathname, search, hash }} replace />;
 }
 
-export function App() {
+function SiteRoutes() {
+  const { pathname } = useLocation();
+
   return (
-    <BrowserRouter>
+    <Suspense fallback={null}>
       <ScrollManager />
-      <BondinhoTrail />
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/passeios" element={<PasseiosPage />} />
@@ -48,6 +58,19 @@ export function App() {
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
       <WhatsAppFloat />
+      {pathname !== "/" && (
+        <Suspense fallback={null}>
+          <BondinhoTrail />
+        </Suspense>
+      )}
+    </Suspense>
+  );
+}
+
+export function App() {
+  return (
+    <BrowserRouter>
+      <SiteRoutes />
     </BrowserRouter>
   );
 }

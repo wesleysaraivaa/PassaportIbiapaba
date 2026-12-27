@@ -1,6 +1,5 @@
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { SplitText } from "gsap/SplitText";
+import { useEffect, useState, type RefObject } from "react";
+import { useInView } from "framer-motion";
 
 /** Easing e durações compartilhados com a hero (mesma linguagem de movimento). */
 export const EASE = {
@@ -16,23 +15,28 @@ export const DUR = {
   cinema: 2.2,
 } as const;
 
-let iniciado = false;
-
-/** Registra os plugins do GSAP e recalcula após fontes/imagens carregarem. */
-export function registerGsap() {
-  if (iniciado || typeof window === "undefined") return;
-  iniciado = true;
-  gsap.registerPlugin(ScrollTrigger, SplitText);
-
-  const refresh = () => ScrollTrigger.refresh();
-  window.addEventListener("load", refresh);
-  if (document.fonts?.ready) document.fonts.ready.then(refresh).catch(() => {});
-}
-
 export function prefersReducedMotion() {
   return (
     typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
   );
 }
 
-export { gsap, ScrollTrigger, SplitText };
+export function useScrollPlugins(ref: RefObject<HTMLElement | null>) {
+  const near = useInView(ref, { margin: "320px 0px", once: true });
+  const [plugins, setPlugins] = useState<typeof import("./plugins") | null>(null);
+
+  useEffect(() => {
+    if (!near || prefersReducedMotion()) return;
+    let active = true;
+    import("./plugins").then((module) => {
+      if (!active) return;
+      module.registerGsap();
+      setPlugins(module);
+    });
+    return () => {
+      active = false;
+    };
+  }, [near]);
+
+  return plugins;
+}

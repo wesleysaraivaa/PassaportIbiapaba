@@ -11,7 +11,7 @@
   color: var(--parceiros-tinta);
 }
 
-.parceiros::before {
+.parceiros[data-fundo="true"]::before {
   position: absolute;
   z-index: -1;
   inset: 0 0 auto;

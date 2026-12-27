@@ -34,7 +34,6 @@ export function HeroSection() {
   const heroRef = useRef<HTMLElement>(null);
   const palcoRef = useRef<HTMLDivElement>(null);
   const chamadaRef = useRef<HTMLDivElement>(null);
-  const [mounted, setMounted] = useState(false);
   const [horaTexto, setHoraTexto] = useState("10:40");
 
   useLayoutEffect(() => {
@@ -42,12 +41,9 @@ export function HeroSection() {
     const chamada = chamadaRef.current;
     if (!hero || !chamada) return;
 
-    const medirChamada = () => {
-      hero.style.setProperty("--altura-chamada", `${chamada.offsetHeight}px`);
-    };
-
-    medirChamada();
-    const observer = new ResizeObserver(medirChamada);
+    const observer = new ResizeObserver(([entry]) => {
+      hero.style.setProperty("--altura-chamada", `${entry.contentRect.height}px`);
+    });
     observer.observe(chamada);
     return () => observer.disconnect();
   }, []);
@@ -66,32 +62,13 @@ export function HeroSection() {
   }, []);
 
   useEffect(() => {
-    setMounted(true);
     const hero = heroRef.current;
     const palco = palcoRef.current;
     if (!hero || !palco) return;
 
     const reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    // 1. Gerador de grão de filme uma vez em canvas
-    if (!document.documentElement.style.getPropertyValue("--grao")) {
-      const c = document.createElement("canvas");
-      c.width = c.height = 180;
-      const ctx = c.getContext("2d");
-      if (ctx) {
-        const img = ctx.createImageData(180, 180);
-        const d = img.data;
-        for (let i = 0; i < d.length; i += 4) {
-          const v = 128 + (Math.random() + Math.random() - 1) * 120;
-          d[i] = d[i + 1] = d[i + 2] = v;
-          d[i + 3] = 255;
-        }
-        ctx.putImageData(img, 0, 0);
-        document.documentElement.style.setProperty("--grao", `url(${c.toDataURL("image/png")})`);
-      }
-    }
-
-    // 2. Posicionamento e loop de deriva das nuvens
+    // Posicionamento e deriva das nuvens
     const itensNuvens: Array<{
       el: HTMLDivElement;
       img: HTMLImageElement;
@@ -136,11 +113,14 @@ export function HeroSection() {
       });
     });
 
+    let H = 0;
+    let curso = 0;
     const posicionarNuvens = () => {
       const tela = telaAtual();
       const L = palco.clientWidth;
-      const A = palco.clientHeight;
-      const u = UNIDADE[tela](L, A);
+      H = palco.clientHeight;
+      curso = hero.offsetHeight - window.innerHeight;
+      const u = UNIDADE[tela](L, H);
 
       itensNuvens.forEach((n) => {
         n.el.hidden = n.tela !== tela;
@@ -154,7 +134,7 @@ export function HeroSection() {
         const s = n.el.style;
         s.width = `${w}px`;
         s.height = `${h}px`;
-        s.top = `${n.y * A - h / 2}px`;
+        s.top = `${n.y * H - h / 2}px`;
         s.setProperty("--de", `${inicio}px`);
         s.setProperty("--ate", `${inicio + percurso}px`);
         s.setProperty("--x", `${n.x * L}px`);
@@ -165,62 +145,42 @@ export function HeroSection() {
     };
 
     posicionarNuvens();
-    const onResize = () => posicionarNuvens();
-    window.addEventListener("resize", onResize);
-
-    // 3. Mascara no bondinho
-    const ilhaImg = palco.querySelector<HTMLImageElement>(".ilha__img");
-    const ilhaCaixa = palco.querySelector<HTMLElement>(".ilha");
-    if (ilhaImg && ilhaCaixa) {
-      ilhaCaixa.style.aspectRatio = "574 / 1024";
-      ilhaCaixa.style.setProperty("--ilha-mascara", `url("${ilhaImg.src}")`);
+    const limparNuvens = () => {
+      for (const { el, img } of itensNuvens) el.replaceWith(img);
+    };
+    if (reduzido) {
+      window.addEventListener("resize", posicionarNuvens);
+      return () => {
+        window.removeEventListener("resize", posicionarNuvens);
+        limparNuvens();
+      };
     }
 
-    if (reduzido) return;
-
-    // 4. Orquestração da Entrada (GSAP Timeline)
+    // A cabine fica visível desde o primeiro quadro, inclusive durante a entrada.
     const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
-
-    // Estado inicial invisível
-    gsap.set('[data-camada="ceu"] > .camada__in', { autoAlpha: 0 });
-    gsap.set('[data-camada="fundo"] > .camada__in', { autoAlpha: 0, y: 40 });
-    gsap.set('[data-camada="horizonte"] > .camada__in', { autoAlpha: 0, y: 70 });
-    gsap.set('[data-camada="ilha"] > .camada__in', {
-      autoAlpha: 0,
-      y: -30,
-      scale: 0.96,
-    });
-    gsap.set('[data-camada="frente"] > .camada__in', { autoAlpha: 0, y: 130 });
-    gsap.set(".sombra-in", { autoAlpha: 0 });
-    gsap.set(".marca__letra", { yPercent: 115, visibility: "hidden" });
-    gsap.set(".linha > span", { yPercent: 115, visibility: "hidden" });
-    gsap.set(".chamada__botoes", { autoAlpha: 0, y: 18 });
-    gsap.set(".hud p", { autoAlpha: 0 });
-    gsap.set(".dica", { autoAlpha: 0 });
-
-    tl.to(
-      '[data-camada="ceu"] > .camada__in',
-      { autoAlpha: 1, duration: 1.4, ease: "power2.inOut" },
+    tl.from(
+      '[data-camada="ilha"] > .camada__in',
+      { y: -30, scale: 0.96, duration: 2.8, ease: "power3.out" },
       0,
     )
-      .to('[data-camada="fundo"] > .camada__in', { autoAlpha: 1, y: 0, duration: 2.2 }, 0.3)
-      .to('[data-camada="horizonte"] > .camada__in', { autoAlpha: 1, y: 0, duration: 2.2 }, 0.45)
-      .to(
-        '[data-camada="ilha"] > .camada__in',
-        { autoAlpha: 1, y: 0, scale: 1, duration: 2.8, ease: "power3.out" },
-        0.6,
-      )
-      .to('[data-camada="frente"] > .camada__in', { autoAlpha: 1, y: 0, duration: 2.4 }, 0.8)
-      .to(".sombra-in", { autoAlpha: 1, duration: 1.6, ease: "power1.out" }, 0.9)
-      .set(".marca__letra", { visibility: "visible" }, 1.15)
-      .to(".marca__letra", { yPercent: 0, duration: 1.4, stagger: 0.05 }, 1.15)
-      .set(".linha > span", { visibility: "visible" }, 1.4)
-      .to(".linha > span", { yPercent: 0, duration: 1.2, stagger: 0.09 }, 1.4)
-      .to(".chamada__botoes", { autoAlpha: 1, y: 0, duration: 1.1 }, 1.7)
-      .to(".hud p", { autoAlpha: 1, duration: 0.6, stagger: 0.12, ease: "power1.out" }, 1.3)
-      .to(".dica", { autoAlpha: 0.85, duration: 1.2, ease: "power1.out" }, 2.3);
+      .from('[data-camada="fundo"] > .camada__in', { autoAlpha: 0, y: 40, duration: 2.2 }, 0.3)
+      .from('[data-camada="horizonte"] > .camada__in', { autoAlpha: 0, y: 70, duration: 2.2 }, 0.45)
+      .from('[data-camada="frente"] > .camada__in', { autoAlpha: 0, y: 130, duration: 2.4 }, 0.8);
 
-    // 5. Parallax do cursor + Saída da rolagem sincronizada
+    if (telaAtual() === "computador") {
+      tl.from(
+        '[data-camada="ceu"] > .camada__in',
+        { autoAlpha: 0, duration: 1.4, ease: "power2.inOut" },
+        0,
+      )
+        .from(".sombra-in", { autoAlpha: 0, duration: 1.6, ease: "power1.out" }, 0.9)
+        .from(".marca__letra", { yPercent: 115, duration: 1.4, stagger: 0.05 }, 1.15)
+        .from(".linha > span", { yPercent: 115, duration: 1.2, stagger: 0.09 }, 1.4)
+        .from(".chamada__botoes", { autoAlpha: 0, y: 18, duration: 1.1 }, 1.7)
+        .from(".hud p", { autoAlpha: 0, duration: 0.6, stagger: 0.12, ease: "power1.out" }, 1.3);
+    }
+
+    // Parallax do cursor + saída da rolagem sincronizada
     const RATO = { x: 38, y: 22 };
     const camadas = [...palco.querySelectorAll<HTMLElement>(".camada[data-camada]")]
       .filter((el) => el.dataset.camada !== "muro")
@@ -243,28 +203,33 @@ export function HeroSection() {
     const alvo = { x: 0, y: 0 };
     const rato = { x: 0, y: 0 };
     let prog = 0;
-    const H = palco.clientHeight;
     let frameId = 0;
+    let antes = 0;
 
     const onPointerMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
       alvo.x = (e.clientX / window.innerWidth) * 2 - 1;
       alvo.y = (e.clientY / window.innerHeight) * 2 - 1;
+      solicitarQuadro();
     };
 
     const onPointerLeave = () => {
       alvo.x = 0;
       alvo.y = 0;
+      solicitarQuadro();
     };
 
-    window.addEventListener("pointermove", onPointerMove);
-    document.documentElement.addEventListener("pointerleave", onPointerLeave);
-
-    const alvoProg = () => {
-      const curso = hero.offsetHeight - window.innerHeight;
-      return curso > 0 ? limitar(window.scrollY / curso) : 0;
+    const onResize = () => {
+      posicionarNuvens();
+      solicitarQuadro();
     };
 
-    let antes = performance.now();
+    const solicitarQuadro = () => {
+      if (frameId) return;
+      antes = performance.now();
+      frameId = requestAnimationFrame(animarQuadro);
+    };
+
     const animarQuadro = (agora: number) => {
       const dt = Math.min(0.05, (agora - antes) / 1000);
       antes = agora;
@@ -272,7 +237,7 @@ export function HeroSection() {
       const kProg = 1 - Math.pow(1 - 0.16, dt * 60);
       rato.x += (alvo.x - rato.x) * kRato;
       rato.y += (alvo.y - rato.y) * kRato;
-      const p = alvoProg();
+      const p = curso > 0 ? limitar(window.scrollY / curso) : 0;
       prog += (p - prog) * kProg;
       if (Math.abs(p - prog) < 0.0004) prog = p;
 
@@ -327,17 +292,24 @@ export function HeroSection() {
         veu.style.opacity = suave(SAIDA.veu[0], SAIDA.veu[1], prog).toFixed(3);
       }
 
-      frameId = requestAnimationFrame(animarQuadro);
+      const movendo = Math.abs(alvo.x - rato.x) > 0.001 || Math.abs(alvo.y - rato.y) > 0.001;
+      frameId = movendo || prog !== p ? requestAnimationFrame(animarQuadro) : 0;
     };
 
-    frameId = requestAnimationFrame(animarQuadro);
+    window.addEventListener("resize", onResize);
+    window.addEventListener("scroll", solicitarQuadro, { passive: true });
+    window.addEventListener("pointermove", onPointerMove);
+    document.documentElement.addEventListener("pointerleave", onPointerLeave);
+    solicitarQuadro();
 
     return () => {
       window.removeEventListener("resize", onResize);
+      window.removeEventListener("scroll", solicitarQuadro);
       window.removeEventListener("pointermove", onPointerMove);
       document.documentElement.removeEventListener("pointerleave", onPointerLeave);
       cancelAnimationFrame(frameId);
-      tl.kill();
+      tl.revert();
+      limparNuvens();
     };
   }, []);
 
@@ -348,8 +320,6 @@ export function HeroSection() {
 
   return (
     <>
-      <div className="grao" aria-hidden="true" />
-
       <header ref={heroRef} className="hero-zenite" id="inicio">
         <div ref={palcoRef} className="palco">
           {/* 1. Céu, Serra e Cabo do Teleférico */}
@@ -608,6 +578,7 @@ export function HeroSection() {
                   <img
                     className="ilha__img"
                     src="/img/bondinho-ubajara.webp"
+                    crossOrigin="anonymous"
                     alt="Cabine amarela real do teleférico de Ubajara suspensa no céu sobre as nuvens da serra"
                     width="574"
                     height="1024"

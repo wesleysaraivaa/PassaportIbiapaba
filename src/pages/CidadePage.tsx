@@ -5,7 +5,8 @@ import { PageShell } from "@/components/layout/PageShell";
 import { PageHero } from "@/components/hero/PageHero";
 import { Parallax, prefersReducedMotion } from "@/animations";
 import { AttractionImageSlider } from "@/components/ui/AttractionImageSlider";
-import { CITIES, WHATSAPP_LINK } from "@/data/site";
+import { CITIES_WITH_PHOTOS } from "@/data/attraction-photos";
+import { WHATSAPP_LINK } from "@/data/site";
 import { smoothScrollToHash } from "@/utils/smooth-scroll";
 import "@/styles/cidade-passeios.css";
 
@@ -21,8 +22,8 @@ function irParaAtracao(event: MouseEvent<HTMLAnchorElement>, id: string) {
 export function CidadePage() {
   const { cidade } = useParams<{ cidade: string }>();
   const { search } = useLocation();
-  const cityIndex = CITIES.findIndex((c) => c.slug === cidade);
-  const city = CITIES[cityIndex];
+  const cityIndex = CITIES_WITH_PHOTOS.findIndex((c) => c.slug === cidade);
+  const city = CITIES_WITH_PHOTOS[cityIndex];
 
   useEffect(() => {
     if (!city) return;
@@ -49,14 +50,14 @@ export function CidadePage() {
     );
   }
 
-  const next = CITIES[(cityIndex + 1) % CITIES.length];
+  const next = CITIES_WITH_PHOTOS[(cityIndex + 1) % CITIES_WITH_PHOTOS.length];
 
   return (
     <PageShell>
       <div className="cidade-passeios" key={city.slug}>
         <PageHero
           eyebrow={city.nickname}
-          index={`Destino ${cityIndex + 1} de ${CITIES.length}`}
+          index={`Destino ${cityIndex + 1} de ${CITIES_WITH_PHOTOS.length}`}
           title={city.name}
           subtitle={city.intro}
           image={city.cover}

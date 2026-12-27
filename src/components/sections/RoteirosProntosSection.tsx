@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { ROTEIROS_PRONTOS, type RoteiroPronto } from "@/data/roteiros-prontos";
 import { getTourWhatsAppLink } from "@/data/site";
 import "@/styles/roteiros-prontos.css";
+import { useSectionImages } from "./useSectionImages";
 
 function ReservaRoteiroLink({ title, compact = false }: { title: string; compact?: boolean }) {
   return (
@@ -32,6 +33,7 @@ function ReservaRoteiroLink({ title, compact = false }: { title: string; compact
 }
 
 export function RoteirosProntosSection() {
+  const { ref, near } = useSectionImages();
   const [selected, setSelected] = useState<RoteiroPronto | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -49,12 +51,15 @@ export function RoteirosProntosSection() {
 
   return (
     <section
+      ref={ref}
       id="roteiros-prontos"
       aria-labelledby="roteiros-prontos-titulo"
       className="roteiros-prontos scroll-mt-16"
     >
       <div className="roteiros-prontos-paisagem" aria-hidden="true">
-        <img src={paisagem} alt="" width={580} height={382} loading="lazy" decoding="async" />
+        {near && (
+          <img src={paisagem} alt="" width={580} height={382} loading="lazy" decoding="async" />
+        )}
       </div>
 
       <div className="container-editorial roteiros-prontos-conteudo">
@@ -77,13 +82,17 @@ export function RoteirosProntosSection() {
             >
               <Reveal y={10} duration={0.55} start="top 94%" aria-hidden="true">
                 <div className="roteiros-prontos-foto">
-                  <img
-                    src={roteiro.image}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                    style={{ objectPosition: roteiro.imagePosition, scale: roteiro.imageScale }}
-                  />
+                  {near && (
+                    <img
+                      src={roteiro.image.src}
+                      width={roteiro.image.width}
+                      height={roteiro.image.height}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      style={{ objectPosition: roteiro.imagePosition, scale: roteiro.imageScale }}
+                    />
+                  )}
                 </div>
               </Reveal>
 

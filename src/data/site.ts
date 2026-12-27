@@ -37,27 +37,9 @@ export type City = {
   attractions: {
     title: string;
     description: string;
-    images: string[];
-    thumbnail?: string;
+    folder: string;
   }[];
 };
-
-const attractionPhotos = import.meta.glob<string>("../assets/passeios/*/*/*.webp", {
-  eager: true,
-  import: "default",
-  query: "?url&no-inline",
-});
-
-function photosFor(folder: string) {
-  const prefix = `../assets/passeios/${folder}/`;
-  const thumbnailPath = `${prefix}miniatura.webp`;
-  const images = Object.keys(attractionPhotos)
-    .filter((path) => path.startsWith(prefix) && path !== thumbnailPath)
-    .sort((a, b) => a.localeCompare(b, "pt-BR", { numeric: true }))
-    .map((path) => attractionPhotos[path]);
-
-  return { images, thumbnail: attractionPhotos[thumbnailPath] ?? images[0] };
-}
 
 export const CITIES: City[] = [
   {
@@ -81,19 +63,19 @@ export const CITIES: City[] = [
         title: "Visita ao Parque Nacional",
         description:
           "Com uma beleza extraordinária, a Gruta do Parque Nacional de Ubajara é a grande atração dos visitantes. A gruta tem 1.120 metros de extensão já mapeados, dos quais 450 metros estão abertos para visitação. Da plataforma do teleférico (Bondinho) para a gruta tem aproximadamente 535 metros de altura, onde seu acesso pode ser feito por teleférico ou pela trilha no parque.",
-        ...photosFor("ubajara/parque_nacional"),
+        folder: "ubajara/parque_nacional",
       },
       {
         title: "Mirante da Pinguruta",
         description:
           "O Mirante da Pinguruta tem uma das vistas mais encantadoras da Serra da Ibiapaba, com uma trilha de aproximadamente 1.600 metros entre ida e volta. Sua cachoeira tem em torno de 100 metros de queda livre.",
-        ...photosFor("ubajara/mirante_da_pinguruta"),
+        folder: "ubajara/mirante_da_pinguruta",
       },
       {
         title: "Cachoeira do Frade",
         description:
           "A cachoeira do Frade fica localizada na zona rural de Ubajara-CE, abastecida pelo maior açude do mundo em cima de serra, o açude Jaburu. A aventura começa pela vegetação de caatinga e segue por três pontos de banho: Cachoeira Pulo do Bêbado, Lajeiro e, por fim, a Cachoeira do Frade — com queda d'água de aproximadamente 12 metros de altura.",
-        ...photosFor("ubajara/cachoeira_do_frade"),
+        folder: "ubajara/cachoeira_do_frade",
       },
     ],
   },
@@ -118,37 +100,37 @@ export const CITIES: City[] = [
         title: "Reserva Natureza Divina",
         description:
           "A Reserva Natureza Divina é uma área de preservação ambiental com 230 hectares de floresta nativa com lindas cachoeiras, trilhas, mirantes, piscina natural, lago, cascatas, restaurante e camping.",
-        ...photosFor("tiangua/reserva_natureza_divina"),
+        folder: "tiangua/reserva_natureza_divina",
       },
       {
         title: "Sítio do Bosco",
         description:
           "O Sítio do Bosco Park teve início em 2003, em um local na época pouco habitável, e atualmente é considerado um dos pontos com mais atrativos turísticos da Serra da Ibiapaba — uma empresa indutora do turismo na região.",
-        ...photosFor("tiangua/sitio_do_bosco"),
+        folder: "tiangua/sitio_do_bosco",
       },
       {
         title: "Lapa Ecoturismo",
         description:
           "Um lugar tranquilo com vista linda, ótimo para descansar, apreciar a natureza e curtir um banho de piscina natural. No local há restaurante e trilhas para quem gosta de aventura.",
-        ...photosFor("tiangua/lapa_ecoturismo"),
+        folder: "tiangua/lapa_ecoturismo",
       },
       {
         title: "Paredões de Janeiro",
         description:
           "Os Paredões de Janeiro reúnem algumas das mais espetaculares feições geomorfológicas — escarpas e fendas — da região. Nesta experiência também é possível apreciar o Mirante do Espia.",
-        ...photosFor("tiangua/paredoes_de_janeiro"),
+        folder: "tiangua/paredoes_de_janeiro",
       },
       {
         title: "Mirante Pôr do Sol",
         description:
           "No alto da serra, as pedras do mirante oferecem uma vista aberta para o vale. Ao fim da tarde, a luz do sol desenha os contornos das encostas.",
-        ...photosFor("tiangua/mirante_por_do_sol"),
+        folder: "tiangua/mirante_por_do_sol",
       },
       {
         title: "Pôr do sol no Mirante Cabeça da Nega",
         description:
           "O passeio leva à formação rochosa conhecida como Cabeça da Nega. Do mirante, você acompanha o pôr do sol sobre a serra de Tianguá.",
-        ...photosFor("tiangua/por_do_sol_mirante_cabeca_da_nega"),
+        folder: "tiangua/por_do_sol_mirante_cabeca_da_nega",
       },
     ],
   },
@@ -173,37 +155,37 @@ export const CITIES: City[] = [
         title: "Igreja do Céu",
         description:
           "A Capela de Nossa Senhora das Vitórias, parte do complexo turístico da Igreja do Céu, foi esculpida pelo italiano Agostinho Odísio Balmes em 1937 e inaugurada pelo Bispo José Tupinambá da Frota em 14 de agosto de 1938. Possui dois acessos, um deles com escadaria de mais de 330 degraus.",
-        ...photosFor("vicosa/igreja_do_ceu"),
+        folder: "vicosa/igreja_do_ceu",
       },
       {
         title: "Casa dos Licores",
         description:
           "Ponto turístico e cultural com mais de 56 anos de tradição — parada obrigatória em Viçosa do Ceará. Mais de 90 produtos: licores artesanais, cachaças envelhecidas, doces, geleias, petas e muito mais.",
-        ...photosFor("vicosa/casa_dos_licores"),
+        folder: "vicosa/casa_dos_licores",
       },
       {
         title: "Pedra do Machado",
         description:
           "Mirante nativo com trilha de aproximadamente 400 metros até a chegada. Vista exuberante a cerca de 700 metros de altitude — leitura obrigatória para quem ama ecoturismo.",
-        ...photosFor("vicosa/pedra_do_machado"),
+        folder: "vicosa/pedra_do_machado",
       },
       {
         title: "Cachoeira Engenho Velho — PI",
         description:
           "Uma experiência que ficará gravada na memória. O local traz peculiaridades e belezas naturais admiráveis que tornam o passeio inesquecível.",
-        ...photosFor("vicosa/cachoeira_engenho_velho"),
+        folder: "vicosa/cachoeira_engenho_velho",
       },
       {
         title: "Cachaçaria Almendra",
         description:
           "Conheça a história da família Almendra e da produção de cachaça artesanal em Viçosa do Ceará. Um vagão de trem com bancos de madeira faz parte do espaço de visitação.",
-        ...photosFor("vicosa/cachacaria_amendra"),
+        folder: "vicosa/cachacaria_amendra",
       },
       {
         title: "Cachoeira Grota da Velha",
         description:
           "A trilha pela mata de Viçosa do Ceará leva a uma queda d’água entre paredões de pedra. Na base da cachoeira, a água forma um poço cercado pela vegetação.",
-        ...photosFor("vicosa/grota_da_velha"),
+        folder: "vicosa/grota_da_velha",
       },
     ],
   },
@@ -228,37 +210,37 @@ export const CITIES: City[] = [
         title: "Santuário Nossa Senhora de Fátima",
         description:
           "Maior santuário da região norte do Ceará — local de muita paz e beleza, que atrai fiéis de diversos lugares do mundo.",
-        ...photosFor("sao_benedito/santuario_nossa_senhora_de_fatima"),
+        folder: "sao_benedito/santuario_nossa_senhora_de_fatima",
       },
       {
         title: "Ipê Park",
         description:
           "Parque ecológico com 20 hectares de muito verde na Chapada da Ibiapaba, a 2,5 km de São Benedito e 320 km de Fortaleza. Tirolesa Kids, Arvorismo, Tirolesa Adulto, Trilha da Barriguda e Mirante das Guaribas.",
-        ...photosFor("sao_benedito/ipe_park"),
+        folder: "sao_benedito/ipe_park",
       },
       {
         title: "Fazendas de flores Flora Fogaça e Reijers",
         description:
           "Na Rota das Flores, conheça duas fazendas especializadas na produção de flores naturais em São Benedito.",
-        ...photosFor("sao_benedito/rota_das_flores"),
+        folder: "sao_benedito/rota_das_flores",
       },
       {
         title: "Naturi's",
         description:
           "Empresa familiar de geleias e licores artesanais sem conservantes nem aditivos químicos, situada em Ibiapina-CE.",
-        ...photosFor("sao_benedito/naturis"),
+        folder: "sao_benedito/naturis",
       },
       {
         title: "Café com Rosas",
         description:
           "Ambiente aconchegante ideal para encontros de negócios ou familiares: vinho, cerveja, café da tarde, pratos quentes e sobremesas em um cenário inesquecível.",
-        ...photosFor("sao_benedito/cafe_com_rosas"),
+        folder: "sao_benedito/cafe_com_rosas",
       },
       {
         title: "Cachoeira da Lapa",
         description:
           "Em São Benedito, a Cachoeira da Lapa desce por uma encosta coberta de mata. De perto, dá para ver a água se espalhar pelas pedras ao pé da queda.",
-        ...photosFor("sao_benedito/cachoeira_da_lapa"),
+        folder: "sao_benedito/cachoeira_da_lapa",
       },
     ],
   },
@@ -283,7 +265,7 @@ export const CITIES: City[] = [
         title: "Bica do Ipu",
         description:
           "Conhecida como Véu de Noiva, a queda d’água tem cerca de 130 metros de altura. O passeio pelas trilhas da Bica do Ipu revela o paredão rochoso e a vista do vale.",
-        ...photosFor("ipu/bica_do_ipu"),
+        folder: "ipu/bica_do_ipu",
       },
     ],
   },
@@ -308,7 +290,7 @@ export const CITIES: City[] = [
         title: "Olho d’Água das Frecheiras",
         description:
           "A nascente fica em uma propriedade particular, em meio à vegetação. Depois de conhecer as águas calmas e cristalinas do olho d’água, o roteiro segue para a Igreja de Nossa Senhora do Rosário.",
-        ...photosFor("cocal-pi/olho_dagua"),
+        folder: "cocal-pi/olho_dagua",
       },
     ],
   },

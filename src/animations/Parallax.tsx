@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, type ReactNode } from "react";
-import { gsap, prefersReducedMotion, registerGsap, ScrollTrigger } from "./presets";
+import { gsap } from "gsap";
+import { useScrollPlugins } from "./presets";
 
 type ParallaxProps = {
   children: ReactNode;
@@ -16,12 +17,12 @@ type ParallaxProps = {
  */
 export function Parallax({ children, className, speed = 12, scale = 1 }: ParallaxProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const plugins = useScrollPlugins(ref);
 
   useLayoutEffect(() => {
     const el = ref.current;
-    if (!el) return;
-    if (prefersReducedMotion()) return;
-    registerGsap();
+    if (!el || !plugins) return;
+    const { ScrollTrigger } = plugins;
 
     const alvo = el.firstElementChild as HTMLElement | null;
     if (!alvo) return;
@@ -41,7 +42,7 @@ export function Parallax({ children, className, speed = 12, scale = 1 }: Paralla
       st.kill();
       gsap.set(alvo, { clearProps: "transform" });
     };
-  }, [speed, scale]);
+  }, [plugins, speed, scale]);
 
   return (
     <div ref={ref} className={className}>
