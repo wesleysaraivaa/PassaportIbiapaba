@@ -4,7 +4,7 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import lapa from "@/assets/passeios/tiangua/lapa_ecoturismo/lapa_ecoturismo (10).webp";
 import { PageShell } from "@/components/layout/PageShell";
 import { Parallax, Reveal, SplitHeading } from "@/animations";
-import { CITIES_WITH_PHOTOS } from "@/data/attraction-photos";
+import { CITIES } from "@/data/site";
 import "@/styles/galeria-passeios.css";
 
 export function PasseiosPage() {
@@ -63,7 +63,7 @@ export function PasseiosPage() {
           aria-label="Destinos da galeria"
         >
           <ul>
-            {CITIES_WITH_PHOTOS.map((city) => (
+            {CITIES.map((city) => (
               <li key={city.slug}>
                 <Link to={`/passeios#destino-${city.slug}`}>
                   {city.name}
@@ -75,7 +75,7 @@ export function PasseiosPage() {
         </nav>
 
         <div className="container-editorial galeria-passeios-lista">
-          {CITIES_WITH_PHOTOS.map((city) => {
+          {CITIES.map((city) => {
             const foto = city.cover;
             const id = `destino-${city.slug}`;
             const tituloId = `${id}-titulo`;
@@ -128,25 +128,17 @@ export function PasseiosPage() {
                     </div>
                   </dl>
 
-                  <ul className="galeria-passeios-atracoes" aria-label={`Atrações em ${city.name}`}>
+                  <ol className="galeria-passeios-atracoes" aria-label={`Atrações em ${city.name}`}>
                     {city.attractions.map((attraction, index) => (
                       <li key={attraction.title}>
                         <Link to={`/passeios/${city.slug}#a-${index}`}>
-                          {attraction.thumbnail && (
-                            <img
-                              src={attraction.thumbnail}
-                              alt=""
-                              width={240}
-                              height={180}
-                              loading="lazy"
-                              decoding="async"
-                            />
-                          )}
+                          <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
                           <span>{attraction.title}</span>
+                          <ArrowUpRight size={16} strokeWidth={1.6} aria-hidden="true" />
                         </Link>
                       </li>
                     ))}
-                  </ul>
+                  </ol>
 
                   <Link to={`/passeios/${city.slug}`} className="galeria-passeios-cta">
                     <span>Ver passeios em {city.name}</span>
