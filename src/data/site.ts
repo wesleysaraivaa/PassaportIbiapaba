@@ -121,12 +121,6 @@ export const CITIES: City[] = [
         folder: "tiangua/paredoes_de_janeiro",
       },
       {
-        title: "Mirante Pôr do Sol",
-        description:
-          "No alto da serra, as pedras do mirante oferecem uma vista aberta para o vale. Ao fim da tarde, a luz do sol desenha os contornos das encostas.",
-        folder: "tiangua/mirante_por_do_sol",
-      },
-      {
         title: "Pôr do sol no Mirante Cabeça da Nega",
         description:
           "O passeio leva à formação rochosa conhecida como Cabeça da Nega. Do mirante, você acompanha o pôr do sol sobre a serra de Tianguá.",
@@ -211,12 +205,6 @@ export const CITIES: City[] = [
         description:
           "Maior santuário da região norte do Ceará — local de muita paz e beleza, que atrai fiéis de diversos lugares do mundo.",
         folder: "sao_benedito/santuario_nossa_senhora_de_fatima",
-      },
-      {
-        title: "Ipê Park",
-        description:
-          "Parque ecológico com 20 hectares de muito verde na Chapada da Ibiapaba, a 2,5 km de São Benedito e 320 km de Fortaleza. Tirolesa Kids, Arvorismo, Tirolesa Adulto, Trilha da Barriguda e Mirante das Guaribas.",
-        folder: "sao_benedito/ipe_park",
       },
       {
         title: "Fazendas de flores Flora Fogaça e Reijers",
