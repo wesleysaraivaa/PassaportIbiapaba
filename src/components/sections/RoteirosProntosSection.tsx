@@ -137,7 +137,7 @@ export function RoteirosProntosSection() {
         id="roteiro-pronto-detalhes"
         ref={dialogRef}
         aria-labelledby="roteiro-pronto-detalhes-titulo"
-        className="roteiros-prontos-dialog m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto overscroll-contain border border-forest-mat/20 p-0 text-petrol shadow-2xl backdrop:bg-petrol/70"
+        className="roteiros-prontos-dialog"
         onCancel={(event) => {
           event.preventDefault();
           closeRoteiro();
@@ -148,7 +148,7 @@ export function RoteirosProntosSection() {
       >
         {selected && (
           <div>
-            <div className="roteiros-prontos-dialog-cabecalho flex items-start justify-between gap-3 border-b border-petrol/15 p-5 sm:p-8">
+            <div className="roteiros-prontos-dialog-cabecalho">
               <div>
                 <p className="eyebrow mb-2">{selected.location}</p>
                 <h3 id="roteiro-pronto-detalhes-titulo" className="font-serif text-3xl sm:text-4xl">
@@ -171,7 +171,7 @@ export function RoteirosProntosSection() {
               </Button>
             </div>
 
-            <div className="space-y-6 p-5 sm:p-8">
+            <div className="roteiros-prontos-dialog-corpo space-y-6">
               <p className="text-sm leading-relaxed text-sage-text">{selected.summary}</p>
               <div>
                 <h4 className="font-serif text-xl">Paradas do roteiro</h4>

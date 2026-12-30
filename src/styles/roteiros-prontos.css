@@ -1,3 +1,5 @@
+@reference "./index.css";
+
 .roteiros-prontos {
   --roteiros-fundo: var(--fundo-claro, #e6eade);
   --roteiros-papel: #faf8ee;
@@ -176,10 +178,31 @@
 }
 
 .roteiros-prontos-dialog {
+  @apply max-w-2xl border border-forest-mat/20 text-petrol shadow-2xl;
+  width: calc(100% - 2rem);
+  max-height: 90dvh;
+  margin: auto;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   background: var(--roteiros-papel);
 }
 
+.roteiros-prontos-dialog::backdrop {
+  @apply bg-petrol/70;
+}
+
+.roteiros-prontos-dialog-cabecalho,
+.roteiros-prontos-dialog-corpo {
+  @apply p-5 sm:p-8;
+}
+
 .roteiros-prontos-dialog-cabecalho {
+  @apply border-b border-petrol/15;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
   background: linear-gradient(130deg, var(--papel-sombreado, #eef1e7), var(--roteiros-papel));
 }
 

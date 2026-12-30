@@ -5,6 +5,8 @@
   --cidade-recuo: clamp(1rem, 4vw, 3.5rem);
   --cidade-fundo: var(--fundo-escuro-rgb, 23 52 44);
   --cidade-linha: var(--linha-rgb, 35 59 50);
+  --cidade-foto-transicao: transform 850ms cubic-bezier(0.2, 0.65, 0.3, 1);
+  --cidade-foto-zoom: scale(1.035);
   background:
     radial-gradient(ellipse at 0 33%, rgb(var(--luz-rgb, 171 194 163) / 37%), transparent 59%),
     radial-gradient(ellipse at 100% 74%, #dfc69866, transparent 62%),
@@ -357,138 +359,6 @@
   line-height: 1.65;
 }
 
-.cidade-slider {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  border: clamp(0.25rem, 0.52vw, 0.42rem) solid var(--cidade-papel);
-  background: var(--fundo-medio, #294c3e);
-  box-shadow:
-    0 2px 6px rgb(var(--sombra-rgb, 38 58 44) / 16%),
-    0 8px 20px rgb(var(--sombra-rgb, 34 58 40) / 25%);
-}
-
-.cidade-slider-slide,
-.cidade-slider-sombra {
-  position: absolute;
-  inset: 0;
-}
-
-.cidade-slider-slide {
-  opacity: 0;
-}
-
-.cidade-slider-slide[aria-hidden="false"] {
-  opacity: 1;
-}
-
-.cidade-slider-slide img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.cidade-slider-indisponivel {
-  display: grid;
-  height: 100%;
-  place-items: center;
-  background: radial-gradient(
-    ellipse at 25% 10%,
-    var(--fundo-medio, #426153),
-    var(--fundo-escuro, #244335)
-  );
-  color: var(--cidade-creme);
-  font-size: 0.86rem;
-}
-
-.cidade-slider-sombra {
-  background: linear-gradient(0deg, rgb(var(--sombra-rgb, 16 38 31) / 91%) 1%, transparent 37%);
-  pointer-events: none;
-}
-
-.cidade-slider-seta,
-.cidade-slider-pausa {
-  display: grid;
-  width: 2.75rem;
-  height: 2.75rem;
-  place-items: center;
-  border: 1px solid #efe4c973;
-  border-radius: 50%;
-  background: rgb(var(--fundo-escuro-rgb, 24 54 45) / 91%);
-  box-shadow: 0 3px 9px rgb(var(--sombra-rgb, 21 41 35) / 30%);
-  color: var(--cidade-creme);
-  cursor: pointer;
-}
-
-.cidade-slider-seta {
-  position: absolute;
-  top: 50%;
-  translate: 0 -50%;
-}
-
-.cidade-slider-anterior {
-  left: 0.5rem;
-}
-
-.cidade-slider-seguinte {
-  right: 0.5rem;
-}
-
-.cidade-slider-barra {
-  position: absolute;
-  inset: auto 0.5rem 0.38rem;
-  display: grid;
-  grid-template-columns: 2.75rem minmax(0, 1fr) 2.75rem;
-  align-items: center;
-  gap: 0.25rem;
-  pointer-events: none;
-}
-
-.cidade-slider-barra button {
-  pointer-events: auto;
-}
-
-.cidade-slider-pausa {
-  grid-column: 1;
-}
-
-.cidade-slider-paginacao {
-  display: flex;
-  grid-column: 2;
-  justify-content: center;
-}
-
-.cidade-slider-paginacao button {
-  display: grid;
-  min-width: 0;
-  width: clamp(1.55rem, 3vw, 1.85rem);
-  height: 2.75rem;
-  place-items: center;
-  cursor: pointer;
-}
-
-.cidade-slider-paginacao button::after {
-  width: 0.36rem;
-  height: 0.36rem;
-  border-radius: 999px;
-  background: #faf7eec4;
-  content: "";
-}
-
-.cidade-slider-paginacao button[aria-pressed="true"]::after {
-  width: 0.95rem;
-  background: var(--cidade-dourado);
-}
-
-.cidade-slider-contagem {
-  grid-column: 3;
-  justify-self: end;
-  color: var(--cidade-creme);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  white-space: nowrap;
-}
-
 .cidade-proximo {
   padding-bottom: clamp(3rem, 7vw, 6rem);
 }
@@ -565,7 +435,7 @@
   outline-offset: -3px;
 }
 
-.cidade-passeios :is(.cidade-reserva a, .cidade-slider button):focus-visible {
+.cidade-passeios .cidade-reserva a:focus-visible {
   outline-color: var(--cidade-dourado);
   outline-offset: 2px;
 }
@@ -615,8 +485,7 @@
     background: var(--primary-hover, var(--fundo-acao, #315e4e));
   }
 
-  .cidade-proximo-link:hover .cidade-proximo-acao,
-  .cidade-slider :is(.cidade-slider-seta, .cidade-slider-pausa):hover {
+  .cidade-proximo-link:hover .cidade-proximo-acao {
     background: var(--fundo-acao, #315e4e);
   }
 }
@@ -624,18 +493,12 @@
 @media (prefers-reduced-motion: no-preference) {
   .cidade-sumario a,
   .cidade-reserva a,
-  .cidade-proximo-acao,
-  .cidade-slider button {
+  .cidade-proximo-acao {
     transition: background-color 220ms ease;
   }
 
-  .cidade-slider-slide {
-    transition: opacity 540ms ease-in-out;
-  }
-
-  .cidade-proximo-foto img,
-  .cidade-slider-slide img {
-    transition: transform 850ms cubic-bezier(0.2, 0.65, 0.3, 1);
+  .cidade-proximo-foto img {
+    transition: var(--cidade-foto-transicao);
   }
 
   .cidade-sumario svg,
@@ -645,9 +508,8 @@
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .cidade-proximo-link:hover img,
-  .cidade-slider:hover img {
-    transform: scale(1.035);
+  .cidade-proximo-link:hover img {
+    transform: var(--cidade-foto-zoom);
   }
 
   .cidade-sumario a:hover svg {
