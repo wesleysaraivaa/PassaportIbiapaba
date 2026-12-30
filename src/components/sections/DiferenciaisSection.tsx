@@ -56,6 +56,7 @@ export function DiferenciaisSection() {
       ref={ref}
       data-fundo={near}
       id="diferenciais"
+      data-tom="verde"
       aria-labelledby="diferenciais-titulo"
       className="diferenciais scroll-mt-16"
     >
@@ -114,7 +115,11 @@ export function DiferenciaisSection() {
           </ul>
         </div>
 
-        <section aria-labelledby="diferenciais-reserva-titulo" className="diferenciais-reserva">
+        <section
+          aria-labelledby="diferenciais-reserva-titulo"
+          className="diferenciais-reserva"
+          data-tom="azul"
+        >
           <h3 id="diferenciais-reserva-titulo">Como agendar sua experiência</h3>
           <Reveal y={12} duration={0.5}>
             <ol role="list" className="diferenciais-passos">

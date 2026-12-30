@@ -9,7 +9,7 @@
   align-items: end;
   gap: 1rem 2rem;
   margin-block-end: clamp(1.75rem, 4vw, 3rem);
-  border-block-end: 1px solid rgb(23 50 57 / 0.17);
+  border-block-end: 1px solid rgb(var(--linha-rgb, 23 50 57) / 17%);
   padding-block-end: clamp(1.25rem, 3vw, 2.5rem);
 }
 
@@ -51,24 +51,24 @@
 }
 
 .serra-contorno {
-  fill: #86a697;
+  fill: var(--mapa-contorno, #86a697);
 }
 
 .serra-municipio path {
-  fill: #e5eee5;
+  fill: var(--fundo-claro, #e5eee5);
 }
 
 .serra-municipio[data-destino="true"] path {
-  fill: #b5d6be;
+  fill: var(--mapa-destino, #b5d6be);
   cursor: pointer;
 }
 
 .serra-municipio[data-ativo="true"] path {
-  fill: #21644c;
+  fill: var(--marca, #21644c);
 }
 
 .serra-municipio text {
-  fill: #264b3e;
+  fill: var(--fundo-escuro, #264b3e);
   font-family: var(--font-sans);
   font-size: 26px;
   font-weight: 600;
@@ -96,13 +96,13 @@
 .serra-pino {
   width: clamp(0.75rem, 2.35vw, 1rem);
   aspect-ratio: 1;
-  border: 2px solid #194f3b;
+  border: 2px solid var(--fundo-escuro, #194f3b);
   border-radius: 50%;
   background: #fffaf0;
 }
 
 .serra-marcador[aria-pressed="true"] .serra-pino {
-  border-color: #1c4736;
+  border-color: var(--fundo-escuro, #1c4736);
   background: #f6cc79;
   box-shadow: 0 0 0 2px #fffaf0;
 }

@@ -46,6 +46,7 @@ export function DepoimentosSection() {
       ref={ref}
       data-fundo={near}
       id="depoimentos"
+      data-tom="verde"
       aria-labelledby="depoimentos-titulo"
       className="depoimentos scroll-mt-16"
     >

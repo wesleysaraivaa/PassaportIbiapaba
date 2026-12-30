@@ -1,12 +1,14 @@
 .depoimentos {
-  --depoimentos-floresta: #142e25;
+  --depoimentos-fundo: var(--fundo-escuro-rgb, 20 46 37);
   --depoimentos-areia: #efd7a4;
-  --depoimentos-tinta: #20382c;
+  --depoimentos-tinta: var(--fundo-escuro, #20382c);
+  --depoimentos-linha: var(--linha-rgb, 32 56 44);
+  --depoimentos-nota: var(--texto-secundario, #4a5d50);
   position: relative;
   isolation: isolate;
   overflow: clip;
   padding-block: clamp(3.5rem, 7vw, 6.5rem);
-  background: var(--depoimentos-floresta);
+  background: rgb(var(--depoimentos-fundo));
   color: var(--paper);
 }
 
@@ -15,8 +17,13 @@
   z-index: -1;
   inset: 0;
   background:
-    linear-gradient(0deg, var(--depoimentos-floresta) 4%, transparent 64%),
-    linear-gradient(103deg, var(--depoimentos-floresta) 26%, #142e257d 70%, #142e25b3),
+    linear-gradient(0deg, rgb(var(--depoimentos-fundo)) 4%, transparent 64%),
+    linear-gradient(
+      103deg,
+      rgb(var(--depoimentos-fundo)) 26%,
+      rgb(var(--depoimentos-fundo) / 49%) 70%,
+      rgb(var(--depoimentos-fundo) / 70%)
+    ),
     url("../assets/passeios/tiangua/lapa_ecoturismo/lapa_ecoturismo (10).webp") center 49% / cover;
   opacity: 0.48;
   content: "";
@@ -48,13 +55,13 @@
   padding: clamp(1rem, 4vw, 3.25rem);
   background: linear-gradient(125deg, #f9f4e8, #eee6d5);
   box-shadow:
-    0 20px 38px -18px rgb(5 22 15 / 0.6),
-    0 2px 8px rgb(5 22 15 / 0.22);
+    0 20px 38px -18px rgb(var(--sombra-rgb, 5 22 15) / 60%),
+    0 2px 8px rgb(var(--sombra-rgb, 5 22 15) / 22%);
   color: var(--depoimentos-tinta);
 }
 
 .depoimentos-nota {
-  color: #4a5d50;
+  color: var(--depoimentos-nota);
   font-size: 0.8125rem;
   font-weight: 500;
 }
@@ -97,7 +104,7 @@
 }
 
 .depoimentos-relato figcaption span {
-  color: #4a5d50;
+  color: var(--depoimentos-nota);
   font-size: 0.875rem;
 }
 
@@ -107,7 +114,7 @@
   justify-content: space-between;
   gap: 0.375rem 0.5rem;
   margin-block-start: clamp(1rem, 2.5vw, 1.75rem);
-  border-block-start: 1px solid rgb(32 56 44 / 0.24);
+  border-block-start: 1px solid rgb(var(--depoimentos-linha) / 24%);
   padding-block-start: 0.5rem;
 }
 
@@ -145,7 +152,7 @@
 }
 
 .depoimentos-botao {
-  border: 1px solid rgb(32 56 44 / 0.26);
+  border: 1px solid rgb(var(--depoimentos-linha) / 26%);
 }
 
 .depoimentos-controles button:focus-visible {
@@ -165,7 +172,7 @@
   z-index: -1;
   inset: 0.375rem -0.375rem -0.375rem 0.375rem;
   border: 1px solid rgb(239 215 164 / 0.32);
-  background: #31473a;
+  background: var(--fundo-medio, #31473a);
   transform: rotate(1.75deg);
   content: "";
 }
@@ -174,14 +181,14 @@
   position: relative;
   overflow: hidden;
   aspect-ratio: 5 / 3;
-  background: #30483b;
+  background: var(--fundo-medio, #30483b);
   box-shadow: 0 14px 28px -18px rgb(0 0 0 / 0.55);
 }
 
 .depoimentos-moldura::after {
   position: absolute;
   inset: 45% 0 0;
-  background: linear-gradient(0deg, #0d251cf0, transparent);
+  background: linear-gradient(0deg, rgb(var(--sombra-rgb, 13 37 28) / 94%), transparent);
   pointer-events: none;
   content: "";
 }
@@ -213,7 +220,7 @@
 
 @media (hover: hover) {
   .depoimentos-botoes button:hover {
-    background: rgb(32 56 44 / 0.1);
+    background: rgb(var(--depoimentos-linha) / 10%);
   }
 }
 

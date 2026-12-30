@@ -1,6 +1,7 @@
 .roteiros-prontos {
-  --roteiros-fundo: #e6eade;
+  --roteiros-fundo: var(--fundo-claro, #e6eade);
   --roteiros-papel: #faf8ee;
+  --roteiros-sombra: var(--sombra-rgb, 27 59 39);
   position: relative;
   isolation: isolate;
   padding-block: clamp(3.25rem, 7vw, 6.75rem) clamp(3.75rem, 7vw, 7rem);
@@ -15,7 +16,7 @@
   height: clamp(25rem, 45vw, 42rem);
   overflow: hidden;
   pointer-events: none;
-  background: #18372f;
+  background: var(--fundo-escuro, #18372f);
   mask-image: linear-gradient(#000 52%, transparent);
 }
 
@@ -29,11 +30,23 @@
 }
 
 .roteiros-prontos-paisagem::after {
+  --paisagem: var(--fundo-escuro-rgb, 20 47 40);
+  --sombra-paisagem: var(--fundo-escuro-rgb, 23 55 47);
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, #17372f1a 23%, #17372f80 86%),
-    linear-gradient(90deg, #142f28 17%, #142f28e8 34%, #142f2870 68%, #142f281f);
+    linear-gradient(
+      180deg,
+      rgb(var(--sombra-paisagem) / 10%) 23%,
+      rgb(var(--sombra-paisagem) / 50%) 86%
+    ),
+    linear-gradient(
+      90deg,
+      rgb(var(--paisagem)) 17%,
+      rgb(var(--paisagem) / 91%) 34%,
+      rgb(var(--paisagem) / 44%) 68%,
+      rgb(var(--paisagem) / 12%)
+    );
   content: "";
 }
 
@@ -62,7 +75,7 @@
 .roteiros-prontos-cabecalho p {
   max-width: 34rem;
   margin-top: clamp(0.9rem, 2vw, 1.5rem);
-  color: #edf0e7;
+  color: var(--texto-inverso, #edf0e7);
   font-size: clamp(0.95rem, 1.35vw, 1.1rem);
   line-height: 1.65;
 }
@@ -83,15 +96,15 @@
   position: relative;
   aspect-ratio: 1.85;
   overflow: hidden;
-  background: #667d65;
-  box-shadow: 0 10px 28px #152b2630;
+  background: var(--fundo-medio, #667d65);
+  box-shadow: 0 10px 28px rgb(var(--sombra-rgb, 21 43 38) / 19%);
 }
 
 .roteiros-prontos-foto::after {
   position: absolute;
   inset: 0;
   border: 1px solid #fff6;
-  background: linear-gradient(180deg, transparent 57%, #132b2440);
+  background: linear-gradient(180deg, transparent 57%, rgb(var(--sombra-rgb, 19 43 36) / 25%));
   pointer-events: none;
   content: "";
 }
@@ -110,12 +123,12 @@
   margin-top: clamp(-1.4rem, -1.75vw, -0.75rem);
   margin-inline: clamp(0.5rem, 1.3vw, 1.2rem);
   padding: clamp(1rem, 2.25vw, 1.85rem);
-  border: 1px solid #17372f26;
-  background: linear-gradient(155deg, var(--roteiros-papel) 32%, #f0f2e8);
+  border: 1px solid rgb(var(--linha-rgb, 23 55 47) / 15%);
+  background: linear-gradient(155deg, var(--roteiros-papel) 32%, var(--papel-sombreado, #f0f2e8));
   box-shadow:
-    0 2px 3px #1b3b271a,
-    0 7px 0 -3px #c5ccbb,
-    0 16px 30px #1b3b2724;
+    0 2px 3px rgb(var(--roteiros-sombra) / 10%),
+    0 7px 0 -3px var(--moldura, #c5ccbb),
+    0 16px 30px rgb(var(--roteiros-sombra) / 14%);
 }
 
 .roteiros-prontos-meta,
@@ -159,7 +172,7 @@
   gap: 0.55rem;
   margin-top: auto;
   padding-top: 0.9rem;
-  border-top: 1px solid #17372f21;
+  border-top: 1px solid rgb(var(--linha-rgb, 23 55 47) / 13%);
 }
 
 .roteiros-prontos-dialog {
@@ -167,7 +180,7 @@
 }
 
 .roteiros-prontos-dialog-cabecalho {
-  background: linear-gradient(130deg, #eef1e7, var(--roteiros-papel));
+  background: linear-gradient(130deg, var(--papel-sombreado, #eef1e7), var(--roteiros-papel));
 }
 
 @media (max-width: 39.999rem) {
@@ -178,8 +191,8 @@
 
   .roteiros-prontos-paisagem::after {
     background:
-      linear-gradient(180deg, #142f28e0 2%, #142f28c2 55%),
-      linear-gradient(85deg, #142f2870, transparent 80%);
+      linear-gradient(180deg, rgb(var(--paisagem) / 88%) 2%, rgb(var(--paisagem) / 76%) 55%),
+      linear-gradient(85deg, rgb(var(--paisagem) / 44%), transparent 80%);
   }
 }
 
@@ -214,9 +227,9 @@
 @media (hover: hover) and (pointer: fine) {
   .roteiros-prontos-cartao:hover .roteiros-prontos-ficha {
     box-shadow:
-      0 3px 5px #1b3b2724,
-      0 7px 0 -3px #c5ccbb,
-      0 20px 36px #1b3b2738;
+      0 3px 5px rgb(var(--roteiros-sombra) / 14%),
+      0 7px 0 -3px var(--moldura, #c5ccbb),
+      0 20px 36px rgb(var(--roteiros-sombra) / 22%);
   }
 }
 

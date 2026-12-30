@@ -83,6 +83,108 @@
   --ring: var(--forest-mat);
 }
 
+/* O azul dos botões acompanha a navegação, inclusive sobre fundos verdes. */
+:root[data-paleta="mista"] {
+  --ink: #16262e;
+  --forest: #275068;
+  --mineral: #f6f7f2;
+  --fog: #e5eeed;
+  --border: #cbd7d5;
+  --input: var(--border);
+  --primary-hover: var(--forest-deep);
+}
+
+/* O próximo destino e o painel de reserva podem ter um tom próprio. */
+:root[data-paleta="mista"],
+:root[data-paleta="mista"] [data-tom="azul"] {
+  --forest-mat: #265a7e;
+  --forest-deep: #183649;
+  --petrol: #19343d;
+  --sage-text: #4a6066;
+  --fundo-escuro-rgb: 23 51 68;
+  --fundo-medio-rgb: 36 70 88;
+  --fundo-claro: #edf0ed;
+  --fundo-ativo: #dde8ec;
+  --fundo-acao: #346787;
+  --papel-sombreado: #f3f4f0;
+  --moldura: #c8d5d5;
+  --moldura-clara: #d9e3df;
+  --texto-secundario: #354e57;
+  --texto-inverso: var(--fog);
+  --linha-rgb: 32 61 76;
+  --sombra-rgb: 14 33 43;
+  --luz-rgb: 158 186 192;
+}
+
+:root[data-paleta="mista"] [data-tom="verde"] {
+  --forest-mat: #2a5e4f;
+  --forest-deep: #193c34;
+  --petrol: #1b3634;
+  --sage-text: #4a6259;
+  --fundo-escuro-rgb: 26 53 45;
+  --fundo-medio-rgb: 40 73 61;
+  --fundo-claro: #edf1e8;
+  --fundo-ativo: #dce8dc;
+  --fundo-acao: #336853;
+  --papel-sombreado: #f1f4ed;
+  --moldura: #c7d5c4;
+  --moldura-clara: #d8e3d5;
+  --texto-secundario: #354e46;
+  --texto-inverso: #e4eee6;
+  --linha-rgb: 35 66 51;
+  --sombra-rgb: 16 35 27;
+  --luz-rgb: 159 184 153;
+  --mapa-contorno: #86a498;
+  --mapa-destino: #bcd5c5;
+}
+
+:root[data-paleta="mista"],
+:root[data-paleta="mista"] [data-tom] {
+  --fundo-escuro: rgb(var(--fundo-escuro-rgb));
+  --fundo-medio: rgb(var(--fundo-medio-rgb));
+  --marca: var(--forest-mat);
+}
+
+/* O azul da logo aparece na abertura e na navegação sobre o céu. */
+:root[data-paleta="azul"],
+:root[data-paleta="mista"] .hero-zenite,
+:root[data-paleta="mista"] .site-header[data-home="true"][data-solid="false"] {
+  --forest-mat: #024b99;
+  --forest-deep: #0d3159;
+  --forest: #164576;
+  --ink: #101f33;
+  --petrol: #122e4c;
+  --sage-text: #465e78;
+  --mineral: #f5f7fa;
+  --fog: #e3eefb;
+  --border: #c8d8e9;
+  --input: var(--border);
+
+  --fundo-escuro-rgb: 16 46 80;
+  --fundo-medio-rgb: 26 68 113;
+  --fundo-escuro: rgb(var(--fundo-escuro-rgb));
+  --fundo-medio: rgb(var(--fundo-medio-rgb));
+  --fundo-claro: #e8eff7;
+  --fundo-ativo: #d8e8f9;
+  --fundo-acao: #1b61a8;
+  --papel-sombreado: #f0f4f9;
+  --moldura: #c4d6e9;
+  --moldura-clara: #d6e4f2;
+  --texto-secundario: #304965;
+  --texto-inverso: var(--fog);
+  --marca: var(--forest-mat);
+  --mapa-contorno: #7fa3c8;
+  --mapa-destino: #b7d5f2;
+  --linha-rgb: 23 59 99;
+  --sombra-rgb: 11 32 58;
+  --luz-rgb: 143 188 236;
+}
+
+:root[data-paleta="mista"] :is(.wa-pulse, .bg-forest-deep a.bg-forest-mat):not(:focus-visible) {
+  outline: 1px solid #f9f6ec55;
+  outline-offset: -1px;
+}
+
 @layer base {
   * {
     border-color: var(--color-border);

@@ -32,7 +32,14 @@ export type City = {
   nickname: string;
   altitude: string;
   duration: string;
-  cover: { src: string; alt: string; legenda: string; width: number; height: number };
+  cover: {
+    src: string;
+    alt: string;
+    legenda: string;
+    width: number;
+    height: number;
+    tom: "azul" | "verde";
+  };
   intro: string;
   attractions: {
     title: string;
@@ -51,6 +58,7 @@ export const CITIES: City[] = [
     duration: "1–3 dias",
     cover: {
       src: GRUTA_UBAJARA_IMAGE,
+      tom: "azul",
       alt: "Passarela entre as formações rochosas iluminadas no interior da gruta",
       legenda: "Gruta de Ubajara",
       width: 2560,
@@ -88,6 +96,7 @@ export const CITIES: City[] = [
     duration: "1–3 dias",
     cover: {
       src: paredoes,
+      tom: "verde",
       alt: "Visitante sobre um paredão de pedra com vista para o vale",
       legenda: "Paredões de Janeiro",
       width: 733,
@@ -137,6 +146,7 @@ export const CITIES: City[] = [
     duration: "1–3 dias",
     cover: {
       src: licores,
+      tom: "azul",
       alt: "Garrafas e peças artesanais diante de um retrato na Casa dos Licores",
       legenda: "Casa dos Licores",
       width: 733,
@@ -192,6 +202,7 @@ export const CITIES: City[] = [
     duration: "1–3 dias",
     cover: {
       src: flores,
+      tom: "verde",
       alt: "Fileiras de orquídeas amarelas, brancas e roxas em uma estufa",
       legenda: "Rota das Flores",
       width: 733,
@@ -241,6 +252,7 @@ export const CITIES: City[] = [
     duration: "A combinar",
     cover: {
       src: bicaDoIpu,
+      tom: "verde",
       alt: "Visitante sobre uma rocha diante do paredão da Bica do Ipu",
       legenda: "Bica do Ipu",
       width: 3024,
@@ -266,6 +278,7 @@ export const CITIES: City[] = [
     duration: "A combinar",
     cover: {
       src: olhoDagua,
+      tom: "verde",
       alt: "Águas transparentes do Olho d’Água das Frecheiras entre as árvores",
       legenda: "Olho d’Água das Frecheiras",
       width: 2268,

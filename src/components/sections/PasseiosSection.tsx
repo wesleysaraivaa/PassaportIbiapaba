@@ -16,6 +16,7 @@ export function PasseiosSection() {
       ref={ref}
       data-fundo={near}
       id="passeios"
+      data-tom="verde"
       aria-labelledby="passeios-titulo"
       className="passeios scroll-mt-16"
     >

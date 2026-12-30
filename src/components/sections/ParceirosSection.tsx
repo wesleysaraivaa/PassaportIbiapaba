@@ -22,6 +22,7 @@ export function ParceirosSection() {
       ref={ref}
       data-fundo={near}
       id="parceiros"
+      data-tom="verde"
       data-bondinho-section
       data-bondinho="show"
       data-bondinho-tone="paper"

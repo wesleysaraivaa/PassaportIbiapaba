@@ -13,7 +13,7 @@ type Mode = "hide" | "show" | "spotlight";
 
 function BondinhoSvg({ tone, spotlight }: { tone: Tone; spotlight: boolean }) {
   // Paleta adaptativa
-  const bodyFill = tone === "paper" ? "#1a201c" : tone === "gold" ? "#1a201c" : "#f5efe1";
+  const bodyFill = tone === "ink" ? "#f5efe1" : "var(--fundo-escuro, #1a201c)";
   const bodyStroke = tone === "gold" ? "#d4a24a" : tone === "paper" ? "#d4a24a" : "#d4a24a";
   const windowFill = spotlight ? "#f3c46a" : tone === "paper" ? "#d4a24a" : "#f5efe1";
 
@@ -196,7 +196,8 @@ export function BondinhoTrail() {
 
   // Oculta em telas pequenas — muito poluído no celular
   const visible = mode !== "hide";
-  const cableColor = tone === "paper" ? "rgba(20,28,24,0.35)" : "rgba(245,239,225,0.35)";
+  const cableColor =
+    tone === "paper" ? "rgb(var(--sombra-rgb, 20 28 24) / 35%)" : "rgba(245,239,225,0.35)";
 
   return (
     <>

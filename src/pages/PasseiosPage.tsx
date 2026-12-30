@@ -85,6 +85,7 @@ export function PasseiosPage() {
                 key={city.slug}
                 id={id}
                 aria-labelledby={tituloId}
+                data-tom={foto.tom}
                 data-bondinho-section
                 data-bondinho="show"
                 data-bondinho-tone="paper"

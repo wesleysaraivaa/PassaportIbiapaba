@@ -54,7 +54,7 @@ export function CidadePage() {
 
   return (
     <PageShell>
-      <div className="cidade-passeios" key={city.slug}>
+      <div className="cidade-passeios" data-tom={city.cover.tom} key={city.slug}>
         <PageHero
           eyebrow={city.nickname}
           index={`Destino ${cityIndex + 1} de ${CITIES_WITH_PHOTOS.length}`}
@@ -137,7 +137,11 @@ export function CidadePage() {
           data-bondinho="show"
           data-bondinho-tone="ink"
         >
-          <Link to={`/passeios/${next.slug}`} className="cidade-proximo-link">
+          <Link
+            to={`/passeios/${next.slug}`}
+            className="cidade-proximo-link"
+            data-tom={next.cover.tom}
+          >
             <Parallax speed={6} scale={1.07} className="cidade-proximo-foto">
               <div>
                 <img

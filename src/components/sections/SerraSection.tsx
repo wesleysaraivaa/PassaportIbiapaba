@@ -21,6 +21,7 @@ export function SerraSection() {
   return (
     <section
       id="serra"
+      data-tom="verde"
       data-bondinho-section
       data-bondinho="show"
       data-bondinho-tone="paper"

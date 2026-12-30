@@ -22,7 +22,7 @@
 
   /* Papéis e tintas da cena */
   --cor-papel: #faf6ee;
-  --cor-papel-2: #f5f6f2; /* casa com o fundo mineral da página */
+  --cor-papel-2: var(--mineral);
   --cor-transicao: var(--cor-papel-2);
   --cor-tinta: #14233a;
   --cor-tinta-2: #3b4a60;
@@ -224,7 +224,7 @@
   width: var(--ilha-w);
   aspect-ratio: 574 / 1024;
   transform: translate(-50%, -50%);
-  filter: drop-shadow(0 20px 32px rgba(18, 60, 51, 0.42));
+  filter: drop-shadow(0 20px 32px rgb(var(--sombra-rgb, 18 60 51) / 42%));
   pointer-events: none;
 }
 
@@ -358,7 +358,7 @@
   font-weight: 900;
   line-height: 0.94;
   letter-spacing: -0.005em;
-  color: #276a56;
+  color: var(--marca, #276a56);
 }
 
 .marca__linha {
@@ -386,6 +386,17 @@
 
 .marca__letra {
   display: inline-block;
+}
+
+/* Contraste das duas linhas sobre as nuvens claras e escuras. */
+:root:is([data-paleta="azul"], [data-paleta="mista"]) .marca__linha--passaport {
+  text-shadow: none;
+  filter: drop-shadow(0 2px 3px rgb(var(--sombra-rgb) / 55%))
+    drop-shadow(0 0 0.18em rgb(var(--sombra-rgb) / 45%));
+}
+
+:root:is([data-paleta="azul"], [data-paleta="mista"]) .marca__linha + .marca__linha {
+  text-shadow: 0 0 0.12em #fff9ec80;
 }
 
 .chamada {
@@ -616,6 +627,16 @@
     var(--cor-transicao) 100%
   );
   pointer-events: none;
+}
+
+/* Mantém o azul da marca visível até a névoa da seção seguinte. */
+:root:is([data-paleta="azul"], [data-paleta="mista"]) .hero-zenite + section::before {
+  background: linear-gradient(
+    180deg,
+    transparent 42%,
+    color-mix(in srgb, var(--cor-transicao) 28%, transparent) 76%,
+    var(--cor-transicao) 100%
+  );
 }
 
 @media (max-width: 760px) {

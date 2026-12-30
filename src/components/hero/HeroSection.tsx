@@ -342,9 +342,17 @@ export function HeroSection() {
               >
                 <defs>
                   <linearGradient id="caboAcoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#1a2e26" stopOpacity="0.75" />
-                    <stop offset="50%" stopColor="#455e53" stopOpacity="0.95" />
-                    <stop offset="100%" stopColor="#1a2e26" stopOpacity="0.75" />
+                    <stop offset="0%" stopColor="var(--fundo-escuro, #1a2e26)" stopOpacity="0.75" />
+                    <stop
+                      offset="50%"
+                      stopColor="var(--texto-secundario, #455e53)"
+                      stopOpacity="0.95"
+                    />
+                    <stop
+                      offset="100%"
+                      stopColor="var(--fundo-escuro, #1a2e26)"
+                      stopOpacity="0.75"
+                    />
                   </linearGradient>
                 </defs>
                 {/* Cabo de sustentação do teleférico alinhado exatamente ao braço mecânico da cabine */}
@@ -358,7 +366,7 @@ export function HeroSection() {
                 {/* Cabo auxiliar de tração */}
                 <path
                   d="M 335 -76 L 1065 549"
-                  stroke="#15201B"
+                  stroke="var(--fundo-escuro, #15201b)"
                   strokeWidth="1.4"
                   fill="none"
                   opacity="0.45"
