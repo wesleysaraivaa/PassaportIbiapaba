@@ -5,19 +5,20 @@ import { WHATSAPP_LINK } from "@/data/site";
 import { getScrollOffset } from "@/utils/smooth-scroll";
 
 export function WhatsAppFloat() {
-  const inicio = useLocation().pathname === "/";
-  const [depoisDaHero, setDepoisDaHero] = useState(false);
+  const { pathname } = useLocation();
+  const [visivel, setVisivel] = useState(false);
 
   useEffect(() => {
-    if (!inicio) return;
-
     const expedicoes = document.getElementById("expedicoes");
-    if (!expedicoes) return;
+    const contatos = document.getElementById("contato") ?? document.getElementById("rodape");
 
     const atualizar = () => {
-      setDepoisDaHero(
-        window.scrollY > 0 && expedicoes.getBoundingClientRect().top <= getScrollOffset() + 1,
-      );
+      const depoisDaHero =
+        !expedicoes ||
+        (window.scrollY > 0 && expedicoes.getBoundingClientRect().top <= getScrollOffset() + 1);
+      const antesDosContatos =
+        !contatos || contatos.getBoundingClientRect().top >= window.innerHeight;
+      setVisivel(depoisDaHero && antesDosContatos);
     };
 
     atualizar();
@@ -28,9 +29,9 @@ export function WhatsAppFloat() {
       window.removeEventListener("scroll", atualizar);
       window.removeEventListener("resize", atualizar);
     };
-  }, [inicio]);
+  }, [pathname]);
 
-  if (inicio && !depoisDaHero) return null;
+  if (!visivel) return null;
 
   return (
     <a

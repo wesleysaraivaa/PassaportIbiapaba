@@ -1,167 +1,132 @@
 import { Link } from "react-router-dom";
-import { Instagram, Mail, MessageCircle, ArrowUpRight } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Instagram, Mail, MessageCircle } from "lucide-react";
+import { Parallax } from "@/animations";
 import logo from "@/assets/logo_passaport_ibiapaba.webp";
+import serra from "@/assets/parceiros/serra-de-tiangua.webp";
 import { SITE, WHATSAPP_LINK, CITIES } from "@/data/site";
-import { handleHashLinkClick, smoothScrollToHash } from "@/utils/smooth-scroll";
+import { handleHashLinkClick } from "@/utils/smooth-scroll";
+import "@/styles/rodape.css";
+
+const secoes = [
+  { hash: "inicio", label: "Início" },
+  { hash: "roteiros-prontos", label: "Roteiros prontos" },
+  { hash: "serra", label: "Mapa da serra" },
+  { hash: "passeios", label: "Passeios na serra" },
+  { hash: "diferenciais", label: "Diferenciais" },
+  { hash: "depoimentos", label: "Depoimentos" },
+  { hash: "contato", label: "Contato e reservas" },
+];
 
 export function Footer() {
   return (
-    <footer className="bg-forest-deep text-white border-t border-white/10">
-      <div className="container-editorial pt-24 pb-12">
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-8 pb-16 border-b border-white/15">
-          <div className="lg:col-span-5 space-y-6">
-            <Link to="/" className="inline-flex items-center gap-2.5">
-              <img src={logo} alt="" width={175} height={192} className="h-16 w-auto shrink-0" />
-              <span className="font-serif text-xl tracking-tight text-white sm:text-2xl">
-                Passaport <span className="italic font-light">Ibiapaba</span>
-              </span>
-              <sup className="font-mono text-[9px] tracking-wider text-fog/80">°CE</sup>
-            </Link>
+    <footer id="rodape" className="rodape" data-bondinho-section data-bondinho="hide">
+      <Parallax className="rodape-paisagem" speed={5} scale={1.06}>
+        <img
+          src={serra}
+          alt=""
+          width={580}
+          height={382}
+          loading="lazy"
+          decoding="async"
+          fetchPriority="low"
+        />
+      </Parallax>
+      <div className="grain-overlay" aria-hidden="true" />
 
-            <p className="text-sm text-white/75 max-w-sm leading-relaxed">
-              Roteiros turísticos guiados na Serra da Ibiapaba, Ceará. Conduzindo viajantes com
-              segurança, respeito à natureza e hospitalidade ubajarense há mais de 11 anos.
+      <div className="container-editorial">
+        <div className="rodape-colunas">
+          <div className="rodape-apresentacao">
+            <Link to="/#inicio" onClick={handleHashLinkClick("inicio")} className="rodape-marca">
+              <img src={logo} alt="" width={175} height={192} loading="lazy" />
+              <span>
+                Passaport <em>Ibiapaba</em>
+              </span>
+            </Link>
+            <p>
+              De Ubajara, no Ceará, guiamos viajantes pela Serra da Ibiapaba há mais de 11 anos.
             </p>
 
-            <div className="pt-2">
+            <div className="rodape-contato">
               <a
                 href={WHATSAPP_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-forest-mat text-white font-mono text-xs uppercase tracking-wider font-semibold hover:bg-fog hover:text-forest-deep transition-colors"
+                className="rodape-whatsapp"
               >
-                <MessageCircle className="size-3.5" />
-                <span>Conversar no WhatsApp</span>
+                <MessageCircle size={17} aria-hidden="true" />
+                Conversar no WhatsApp
               </a>
+              <div className="flex gap-6 text-sm text-fog">
+                <a
+                  href={SITE.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center gap-2"
+                >
+                  <Instagram size={16} aria-hidden="true" />
+                  Instagram
+                </a>
+                <a
+                  href={`mailto:${SITE.email}`}
+                  className="inline-flex min-h-11 items-center gap-2"
+                >
+                  <Mail size={16} aria-hidden="true" />
+                  E-mail
+                </a>
+              </div>
             </div>
           </div>
 
-          <div className="lg:col-span-3 lg:col-start-7 space-y-4">
-            <p className="font-mono text-[10px] tracking-widest uppercase text-fog/70">Navegação</p>
-            <ul className="space-y-2.5 text-sm text-white/75">
-              <li>
-                <Link to="/" className="hover:text-fog transition-colors">
-                  Início
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/#roteiros-prontos"
-                  onClick={handleHashLinkClick("roteiros-prontos")}
-                  className="hover:text-fog transition-colors"
-                >
-                  Roteiros prontos
-                </Link>
-              </li>
-              <li>
-                <a
-                  href="#serra"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    smoothScrollToHash("serra");
-                  }}
-                  className="hover:text-fog transition-colors"
-                >
-                  O Destino (Cidades)
-                </a>
-              </li>
-              <li>
-                <Link
-                  to="/#passeios"
-                  onClick={handleHashLinkClick("passeios")}
-                  className="hover:text-fog transition-colors"
-                >
-                  Passeios na serra
-                </Link>
-              </li>
-              <li>
-                <a
-                  href="#diferenciais"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    smoothScrollToHash("diferenciais");
-                  }}
-                  className="hover:text-fog transition-colors"
-                >
-                  Diferenciais & Como Funciona
-                </a>
-              </li>
-              <li>
-                <Link
-                  to="/passeios"
-                  className="hover:text-fog transition-colors inline-flex items-center gap-1"
-                >
-                  <span>Todos os passeios</span>
-                  <ArrowUpRight className="size-3" />
-                </Link>
-              </li>
-              <li>
-                <a
-                  href="#contato"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    smoothScrollToHash("contato");
-                  }}
-                  className="hover:text-fog transition-colors"
-                >
-                  Contato & Reservas
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          <div className="lg:col-span-3 space-y-4">
-            <p className="font-mono text-[10px] tracking-widest uppercase text-fog/70">Destinos</p>
-            <ul className="space-y-2.5 text-sm text-white/75">
-              {CITIES.map((c) => (
-                <li key={c.slug}>
+          <nav aria-labelledby="rodape-explore">
+            <h2 id="rodape-explore">Explore</h2>
+            <ul>
+              {secoes.map(({ hash, label }) => (
+                <li key={hash}>
                   <Link
-                    to={`/passeios/${c.slug}`}
-                    className="hover:text-fog transition-colors flex items-center justify-between"
+                    to={`/#${hash}`}
+                    onClick={handleHashLinkClick(hash)}
+                    className="rodape-link"
                   >
-                    <span>{c.name}</span>
-                    <span className="font-mono text-[10px] text-white/60 uppercase">
-                      {c.nickname}
-                    </span>
+                    {label}
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
+
+          <nav aria-labelledby="rodape-destinos">
+            <h2 id="rodape-destinos">Destinos</h2>
+            <ul>
+              {CITIES.map(({ slug, name, nickname }) => (
+                <li key={slug}>
+                  <Link to={`/passeios/${slug}`} className="rodape-link justify-between">
+                    <span>{name}</span>
+                    <small className="hidden text-xs text-fog sm:inline">{nickname}</small>
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link to="/passeios" className="rodape-link rodape-todos">
+                  Todos os passeios
+                  <ArrowUpRight size={16} className="hidden min-[23rem]:block" aria-hidden="true" />
+                </Link>
+              </li>
+            </ul>
+          </nav>
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-6 text-xs text-white/60 font-mono">
+        <div className="rodape-base">
           <p>
-            © {new Date().getFullYear()} {SITE.name} · CNPJ e Guia Cadastur Ubajara, CE.
+            © {new Date().getFullYear()} {SITE.name}
+            <span className="hidden sm:inline"> · </span>
+            <span className="block sm:inline">CNPJ e Guia Cadastur · Ubajara, CE</span>
           </p>
-
-          <div className="flex items-center gap-6">
-            <a
-              href={WHATSAPP_LINK}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-fog transition-colors inline-flex items-center gap-1.5"
-            >
-              <MessageCircle className="size-3.5" />
-              <span>WhatsApp</span>
-            </a>
-            <a
-              href={SITE.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-fog transition-colors inline-flex items-center gap-1.5"
-            >
-              <Instagram className="size-3.5" />
-              <span>Instagram</span>
-            </a>
-            <a
-              href={`mailto:${SITE.email}`}
-              className="hover:text-fog transition-colors inline-flex items-center gap-1.5"
-            >
-              <Mail className="size-3.5" />
-              <span>E-mail</span>
-            </a>
-          </div>
+          <a href="#topo" onClick={handleHashLinkClick("topo")} className="rodape-topo">
+            <span className="sr-only sm:not-sr-only">Voltar ao topo</span>
+            <span className="grid size-11 place-items-center rounded-full border border-current/40">
+              <ArrowUp size={20} aria-hidden="true" />
+            </span>
+          </a>
         </div>
       </div>
     </footer>

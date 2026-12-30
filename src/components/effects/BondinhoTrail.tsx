@@ -174,17 +174,22 @@ export function BondinhoTrail() {
     const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-bondinho-section]"));
     if (!sections.length) return;
 
+    const visiveis = new Map<HTMLElement, number>();
     const obs = new IntersectionObserver(
       (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (!visible) return;
-        const el = visible.target as HTMLElement;
-        const m = (el.dataset.bondinho as Mode) || "show";
-        const t = (el.dataset.bondinhoTone as Tone) || "paper";
-        setMode(m);
-        setTone(t);
+        for (const entry of entries) {
+          const el = entry.target as HTMLElement;
+          if (entry.isIntersecting) visiveis.set(el, entry.intersectionRatio);
+          else visiveis.delete(el);
+        }
+
+        // O rodapé tem prioridade enquanto estiver visível, mesmo em telas altas.
+        const secoes = Array.from(visiveis)
+          .sort((a, b) => b[1] - a[1])
+          .map(([el]) => el);
+        const secao = secoes.find((el) => el.dataset.bondinho === "hide") ?? secoes[0];
+        setMode((secao?.dataset.bondinho as Mode) || "show");
+        setTone((secao?.dataset.bondinhoTone as Tone) || "paper");
       },
       { threshold: [0.15, 0.4, 0.7] },
     );
@@ -201,9 +206,14 @@ export function BondinhoTrail() {
 
   return (
     <>
-      <div ref={containerRef} className="pointer-events-none fixed inset-0 z-40 hidden lg:block">
+      <div
+        ref={containerRef}
+        inert={!visible}
+        className="pointer-events-none fixed inset-0 z-40 hidden lg:block"
+      >
         <svg
-          className="absolute inset-0 h-full w-full"
+          className="absolute inset-0 h-full w-full transition-opacity duration-300"
+          opacity={visible ? 1 : 0}
           viewBox="0 0 100 100"
           preserveAspectRatio="none"
           aria-hidden
