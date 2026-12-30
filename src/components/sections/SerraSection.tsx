@@ -25,8 +25,6 @@ export function SerraSection() {
       data-bondinho-section
       data-bondinho="show"
       data-bondinho-tone="paper"
-      data-section-number="02"
-      data-section-label="A serra por dentro"
       aria-labelledby="serra-titulo"
       className="serra-destinos scroll-mt-16"
     >

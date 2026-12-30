@@ -192,7 +192,6 @@ export function HeroSection() {
         ilha: el.dataset.camada === "ilha",
       }));
 
-    const ilhaElemento = palco.querySelector<HTMLElement>(".ilha");
     const muro = palco.querySelector<HTMLElement>('[data-camada="muro"]');
     const textos = hero.querySelectorAll<HTMLElement>(".texto");
     const chamada = chamadaRef.current;
@@ -261,12 +260,6 @@ export function HeroSection() {
         }
       }
 
-      // Inclinação física pendular do bondinho reagindo dinamicamente ao mouse
-      if (ilhaElemento) {
-        const balancoMouse = -rato.x * 3.8;
-        ilhaElemento.style.setProperty("--balanco-mouse", `${balancoMouse.toFixed(2)}deg`);
-      }
-
       if (muro) {
         const ty = (SAIDA.muro[0] - prog * SAIDA.muro[1]) * H;
         muro.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0)`;
@@ -323,7 +316,7 @@ export function HeroSection() {
       <header ref={heroRef} className="hero-zenite" id="inicio">
         <div ref={palcoRef} className="palco">
           {/* 1. Céu, Serra e Cabo do Teleférico */}
-          <div className="camada camada--ceu" data-camada="ceu" data-prof="0.05" data-saida="0.06">
+          <div className="camada" data-camada="ceu" data-prof="0.05" data-saida="0.06">
             <div className="camada__in">
               <div className="ceu" />
               <svg
@@ -577,7 +570,6 @@ export function HeroSection() {
             className="camada camada--ilha"
             data-camada="ilha"
             data-prof="0.58"
-            data-saida="0.6"
             data-escala="-0.14"
           >
             <div className="camada__in">

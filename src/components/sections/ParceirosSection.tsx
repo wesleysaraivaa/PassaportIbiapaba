@@ -26,8 +26,6 @@ export function ParceirosSection() {
       data-bondinho-section
       data-bondinho="show"
       data-bondinho-tone="paper"
-      data-section-number="06"
-      data-section-label="Conexões locais"
       aria-labelledby="parceiros-titulo"
       className="parceiros scroll-mt-16"
     >

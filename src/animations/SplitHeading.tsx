@@ -1,24 +1,20 @@
 import {
   useLayoutEffect,
   useRef,
-  type CSSProperties,
   type ElementType,
   type HTMLAttributes,
   type ReactNode,
 } from "react";
 import { gsap } from "gsap";
-import { DUR, EASE, useScrollPlugins } from "./presets";
+import { DEFAULT_DURATION, DEFAULT_EASE, useScrollPlugins } from "./presets";
 
 type SplitHeadingProps = {
   children: ReactNode;
   as?: ElementType;
-  className?: string;
-  style?: CSSProperties;
-  delay?: number;
   duration?: number;
   stagger?: number;
   start?: string;
-} & Omit<HTMLAttributes<HTMLElement>, "children" | "className" | "style">;
+} & Omit<HTMLAttributes<HTMLElement>, "children">;
 
 /**
  * Título com revelação linha a linha (mesma assinatura de movimento da hero):
@@ -27,10 +23,7 @@ type SplitHeadingProps = {
 export function SplitHeading({
   children,
   as: Tag = "h2",
-  className,
-  style,
-  delay = 0,
-  duration = DUR.base,
+  duration = DEFAULT_DURATION,
   stagger = 0.11,
   start = "top 88%",
   ...rest
@@ -64,9 +57,8 @@ export function SplitHeading({
           anim = gsap.from(self.lines, {
             yPercent: 130,
             duration,
-            ease: EASE.out,
+            ease: DEFAULT_EASE,
             stagger,
-            delay,
             paused: true,
           });
           st = ScrollTrigger.create({
@@ -91,10 +83,10 @@ export function SplitHeading({
       anim?.kill();
       split?.revert();
     };
-  }, [plugins, delay, duration, stagger, start]);
+  }, [plugins, duration, stagger, start]);
 
   return (
-    <Tag ref={ref} className={className} style={style} {...rest}>
+    <Tag ref={ref} {...rest}>
       {children}
     </Tag>
   );

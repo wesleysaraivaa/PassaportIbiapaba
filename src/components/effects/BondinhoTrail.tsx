@@ -8,13 +8,13 @@ import {
   useMotionValueEvent,
 } from "framer-motion";
 import { BondinhoModal } from "./BondinhoModal";
-type Tone = "ink" | "paper" | "gold";
-type Mode = "hide" | "show" | "spotlight";
+type Tone = "ink" | "paper";
+type Mode = "hide" | "show";
 
 function BondinhoSvg({ tone, spotlight }: { tone: Tone; spotlight: boolean }) {
   // Paleta adaptativa
   const bodyFill = tone === "ink" ? "#f5efe1" : "var(--fundo-escuro, #1a201c)";
-  const bodyStroke = tone === "gold" ? "#d4a24a" : tone === "paper" ? "#d4a24a" : "#d4a24a";
+  const bodyStroke = "#d4a24a";
   const windowFill = spotlight ? "#f3c46a" : tone === "paper" ? "#d4a24a" : "#f5efe1";
 
   return (
@@ -96,7 +96,6 @@ export function BondinhoTrail() {
   const { pathname } = useLocation();
   const prefersReducedMotion = useReducedMotion();
   const enabled = pathname !== "/" && !prefersReducedMotion;
-  const containerRef = useRef<HTMLDivElement>(null);
   const pathRef = useRef<SVGPathElement>(null);
   const pathLength = useRef(0);
   const [pos, setPos] = useState({ x: 0, y: 0, angle: 0 });
@@ -206,11 +205,7 @@ export function BondinhoTrail() {
 
   return (
     <>
-      <div
-        ref={containerRef}
-        inert={!visible}
-        className="pointer-events-none fixed inset-0 z-40 hidden lg:block"
-      >
+      <div inert={!visible} className="pointer-events-none fixed inset-0 z-40 hidden lg:block">
         <svg
           className="absolute inset-0 h-full w-full transition-opacity duration-300"
           opacity={visible ? 1 : 0}
@@ -266,7 +261,7 @@ export function BondinhoTrail() {
                 hovered ? { duration: 0.3 } : { duration: 2.4, repeat: Infinity, ease: "easeInOut" }
               }
             />
-            <BondinhoSvg tone={tone} spotlight={mode === "spotlight" || hovered} />
+            <BondinhoSvg tone={tone} spotlight={hovered} />
 
             {/* Dica flutuante (tooltip) */}
             <motion.span

@@ -35,5 +35,3 @@ export function HomePage() {
     </PageShell>
   );
 }
-
-export default HomePage;

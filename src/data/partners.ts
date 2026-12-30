@@ -3,7 +3,7 @@ import licores from "@/assets/passeios/vicosa/casa_dos_licores/casa-dos-licores.
 import sitio from "@/assets/parceiros/sitio-do-bosco.webp";
 import serra from "@/assets/parceiros/serra-de-tiangua.webp";
 
-export type Partner = {
+type Partner = {
   label: string;
   description: string;
   image: string;

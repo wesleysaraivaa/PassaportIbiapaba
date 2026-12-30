@@ -25,7 +25,6 @@
   --cor-papel-2: var(--mineral);
   --cor-transicao: var(--cor-papel-2);
   --cor-tinta: #14233a;
-  --cor-tinta-2: #3b4a60;
 
   /* Tons calibrados da cena */
   --cor-serra: #9cb0c9;
@@ -35,7 +34,6 @@
   --cor-bruma-frente: #e2d2ca;
   --cor-bruma-pe: #e8d8c8;
   --cor-nevoa-quente: #f8ead6;
-  --cor-ceu-sombra: #5680ba;
   --cor-sombra: #16243c;
   --cor-halo: #463c46;
 
@@ -44,10 +42,8 @@
   --mono: "IBM Plex Mono", "Geist Mono", monospace;
 
   --t-marca: min(9.5vw, 24svh);
-  --t-titulo: clamp(2rem, 4.4vw, 4.6rem);
   --t-texto: clamp(1.07rem, 1.68vw, 1.65rem);
   --t-hud: 0.78rem;
-  --t-micro: 0.72rem;
 
   --sombra-texto:
     0 1px 2px color-mix(in srgb, var(--cor-tinta) 72%, transparent),
@@ -442,20 +438,6 @@
   display: block;
 }
 
-.dica {
-  position: absolute;
-  left: 50%;
-  bottom: 2.6svh;
-  transform: translateX(-50%);
-  font-family: var(--mono);
-  font-size: var(--t-micro);
-  letter-spacing: 0.02em;
-  color: var(--cor-papel);
-  text-shadow: 0 1px 8px color-mix(in srgb, var(--cor-tinta) 50%, transparent);
-  white-space: nowrap;
-  opacity: 0.85;
-}
-
 /* ---------- HUD ---------- */
 .hud {
   position: absolute;
@@ -546,7 +528,6 @@
     flex-shrink: 0;
   }
 
-  .dica,
   .hud {
     display: none;
   }
@@ -591,11 +572,6 @@
   .ilha__flutua {
     animation: none;
   }
-}
-
-.palco--parado .nuvem,
-.palco--parado .ilha__flutua {
-  animation-play-state: paused;
 }
 
 .camada--ilha {

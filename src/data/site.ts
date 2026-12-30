@@ -10,7 +10,6 @@ export const GRUTA_UBAJARA_IMAGE = gruta;
 
 export const SITE = {
   name: "Passaport Ibiapaba",
-  tagline: "Tudo para sua melhor viagem",
   whatsapp: "5588000000000",
   email: "contato@passaportibiapaba.com.br",
   instagram: "https://instagram.com/passaportibiapaba",
@@ -305,7 +304,6 @@ export const BONDINHO_INFO = {
   description:
     "Único teleférico do Nordeste em operação, o bondinho de Ubajara desce mais de 500 metros de desnível ligando o alto da chapada à boca da Gruta de Ubajara. A vista atravessa a mata atlântica, os paredões da serra e revela um dos cenários mais imponentes do Ceará.",
   videoId: "veUAOr3yqWA",
-  videoUrl: "https://www.youtube.com/shorts/veUAOr3yqWA",
   meta: [
     { label: "Desnível", value: "≈ 535 m" },
     { label: "Duração", value: "≈ 4 min" },
